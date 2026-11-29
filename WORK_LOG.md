@@ -2,6 +2,10 @@
 
 Chronological record of merged PRs and closed issues. Maintained by the Guide role; newest first.
 
+### 2026-11-29
+
+- **PR #151**: chore: resync installed Loom surfaces
+
 ### 2026-11-23
 
 - **PR #148**: chore: make package.json npm scripts honest
