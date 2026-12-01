@@ -1,12 +1,12 @@
 {
-  "_comment": "Pinned RTL-to-GDS toolchain versions, as observed on the dispatch worker when the layout runners were first run. Each runner refuses to run if a binary on PATH reports a different version. Nothing here is installed by this repo; a missing or different tool is a worker-spec gap (2AMLogic/2am infra/aws/loom-worker/).",
+  "_comment": "Pinned RTL-to-GDS toolchain versions, as observed on the dispatch worker when the layout runners were first run. Each runner refuses to run if a binary on PATH reports a different version. Nothing here is installed by this repo; a missing or different tool is a worker-spec gap (2AMLogic/2am infra/aws/loom-worker/). klayout_python is not on PATH: it is the klayout wheel klayout-tools pulls into its uvx environment, forced to that exact version with `--with` (klayout-tools itself declares only klayout>=0.30) and asserted by require_klt.",
   "klayout_tools": {
     "package": "klayout-tools",
     "version": "0.9.1",
     "invocation": "uvx --from \"klayout-tools==0.9.1\" klt ...",
-    "note": "PyPI release, tracking the fleet klt version (2AMLogic/2am#7038). The runners resolve it with uvx and exit 2 if `klt --version` reports anything else; they never fall back to klt on PATH. Replaces the unresolvable 0.8.1.dev413+g9165bae2fc5e (issue #45); the committed reports from that version stay as append-only evidence."
+    "note": "PyPI release, tracking the fleet klt version (2AMLogic/2am#7038). The runners resolve it with uvx and exit 2 if `klt --version` reports anything else; they never fall back to klt on PATH. Replaces the unresolvable 0.8.1.dev413+g9165bae2fc5e (issue #45); the committed reports from that version stay as append-only evidence. It does not pin its own klayout dependency, so the wheel recorded in envelopes' provenance.klayout_version is whatever PyPI resolved that day; klayout_python below now forces it (issue #159)."
   },
-  "klayout_python": "0.30.12",
+  "klayout_python": "0.30.14",
   "yosys": { "version_prefix": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159" },
   "openroad": { "version": "26Q3-1510-g6cb3f2b704" },
   "icarus": { "version_prefix": "Icarus Verilog version 13.0 (stable) (v13_0)" },
