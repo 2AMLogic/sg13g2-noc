@@ -40,14 +40,17 @@ mkdir -p "$OUT" "$REP"
 # --- request (generated) ----------------------------------------------------
 python3 -I "$TILE/gen_request.py" > "$REQ/place-and-route.json" || die "gen_request.py failed"
 
-# --- netlist: re-synthesize (about 40 s) and require it to be the committed one
+# --- netlist: re-synthesize (about 40 s) and require it to be the committed one.
+# The gate hashes the netlist below yosys's build banner (line 1 names the compiler
+# of the host that built yosys, so the klt envelope's whole-file netlist_sha256 is
+# host-dependent: issue #161) against reports/netlist-body.sha256, and requires the
+# synthesis inputs to be the committed report's. The envelope is scratch: a failing
+# gate removes it too.
 if [ "$fresh" = 1 ]; then rm -rf "$REQ/.klt/place-and-route"; fi
 rm -rf "$REQ/.klt/synthesize"   # klt refuses a populated run dir; the netlist hash is checked below
 klt synthesize "$REQ/synthesize.json" --format json > "$REQ/.synth.json" || { cat "$REQ/.synth.json" >&2; die "klt synthesize failed"; }
-got="$(sha256sum "$REQ/.klt/synthesize/tile/noc_tile_synth.v" | cut -d' ' -f1)"
-want="$(jq -r .netlist_sha256 "$REP/synthesize-klt0.9.1-src-only.json")"
+( netlist_gate "$REQ/.klt/synthesize/tile/noc_tile_synth.v" "$REQ/.synth.json" "$REP/synthesize-klt0.9.1-src-only.json" "$REP/netlist-body.sha256" ) || { rm -f "$REQ/.synth.json"; exit 2; }
 rm -f "$REQ/.synth.json"
-[ "$got" = "${want#sha256:}" ] || die "netlist sha256 $got != committed reports/synthesize-klt0.9.1-src-only.json $want (RTL changed: re-run klt synthesize and commit its report first)"
 
 # --- place and route (one unit, serial, resumable) --------------------------
 resume=""; [ -d "$REQ/.klt/place-and-route" ] && resume="--resume"
