@@ -4,6 +4,12 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ### 2026-12-01
 
+- **PR #166**: chore: drop stale sim/flow/*.raw ignore rules and redundant layout .gitignore files
+- **PR #165**: fix: gate the tile netlist on its banner-stripped body hash instead of the klt byte hash
+- **PR #162**: fix: pin the klayout wheel klt resolves via uvx --with and assert it in require_klt
+- **Issue #163** (closed): Remove stale analog-template rules from .gitignore and redundant layout .gitignore files
+- **Issue #161** (closed): [title redacted]
+- **Issue #159** (closed): Nothing pins the klayout version uvx resolves: committed synthesis envelopes record 0.30.13 and 0.30.14 while layout/tools.json says 0.30.12
 - **PR #157**: fix: set TCHK_KEY_SRC_ONLY=1 in the tile synthesis request
 - **Issue #156** (closed): Set TCHK_KEY_SRC_ONLY=1 in layout/tile/requests/synthesize.json: remove 3,840 unused exp_seq flops (~45% of tile area) from tile P&R
 
