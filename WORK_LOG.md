@@ -2,6 +2,11 @@
 
 Chronological record of merged PRs and closed issues. Maintained by the Guide role; newest first.
 
+### 2026-12-01
+
+- **PR #157**: fix: set TCHK_KEY_SRC_ONLY=1 in the tile synthesis request
+- **Issue #156** (closed): Set TCHK_KEY_SRC_ONLY=1 in layout/tile/requests/synthesize.json: remove 3,840 unused exp_seq flops (~45% of tile area) from tile P&R
+
 ### 2026-11-30
 
 - **PR #152**: chore(loom): resync installed Loom to v0.20.59
