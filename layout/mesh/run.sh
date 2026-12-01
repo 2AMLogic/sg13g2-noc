@@ -80,9 +80,13 @@ klt synthesize "$MESH/requests/synthesize.json" --format json > "$tmp" || { cat 
 net="$MESH/requests/.klt/synthesize/mesh/noc_mesh_synth.v"
 [ -s "$net" ] || die "no netlist produced"
 
+# Compare body hashes, not bytes: line 1 of a yosys netlist names the compiler of the
+# host that built yosys, so a differently-built yosys on the pinned sha1 emits a netlist
+# that differs in line 1 only (issue #167). The committed netlist keeps its banner;
+# check.sh hashes the whole file against reports/synthesize.json.
 if [ "$mode" = check ]; then
   rc=0
-  cmp -s "$net" "$MESH/netlist/noc_mesh.v" || { echo "run.sh: committed netlist differs from a fresh synthesis" >&2; rc=3; }
+  [ "$(netlist_body_sha256 "$net")" = "$(netlist_body_sha256 "$MESH/netlist/noc_mesh.v")" ] || { echo "run.sh: committed netlist differs from a fresh synthesis" >&2; rc=3; }
   exit $rc
 fi
 
