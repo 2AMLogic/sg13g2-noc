@@ -8,6 +8,9 @@
     "../../../rtl/noc_tchk.v"
   ],
   "hdl_toplevel": "noc_tile",
+  "parameters": {
+    "TCHK_KEY_SRC_ONLY": 1
+  },
   "pdk": {
     "cell_library": "sg13g2_stdcell"
   },

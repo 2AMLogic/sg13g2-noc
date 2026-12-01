@@ -45,9 +45,9 @@ if [ "$fresh" = 1 ]; then rm -rf "$REQ/.klt/place-and-route"; fi
 rm -rf "$REQ/.klt/synthesize"   # klt refuses a populated run dir; the netlist hash is checked below
 klt synthesize "$REQ/synthesize.json" --format json > "$REQ/.synth.json" || { cat "$REQ/.synth.json" >&2; die "klt synthesize failed"; }
 got="$(sha256sum "$REQ/.klt/synthesize/tile/noc_tile_synth.v" | cut -d' ' -f1)"
-want="$(jq -r .netlist_sha256 "$REP/synthesize-klt0.9.1.json")"
+want="$(jq -r .netlist_sha256 "$REP/synthesize-klt0.9.1-src-only.json")"
 rm -f "$REQ/.synth.json"
-[ "$got" = "${want#sha256:}" ] || die "netlist sha256 $got != committed reports/synthesize-klt0.9.1.json $want (RTL changed: re-run klt synthesize and commit its report first)"
+[ "$got" = "${want#sha256:}" ] || die "netlist sha256 $got != committed reports/synthesize-klt0.9.1-src-only.json $want (RTL changed: re-run klt synthesize and commit its report first)"
 
 # --- place and route (one unit, serial, resumable) --------------------------
 resume=""; [ -d "$REQ/.klt/place-and-route" ] && resume="--resume"
