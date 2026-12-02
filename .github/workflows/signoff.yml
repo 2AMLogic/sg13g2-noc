@@ -68,6 +68,13 @@ jobs:
           # simulator, no cocotb, no klt, no network.
           python3 -I verification/check_fv_requests.py
 
+      - name: Tile netlist gate self-test holds
+        run: |
+          # Hermetic: jq, sed, and sha256sum only -- no synthesis, klt, yosys,
+          # or PDK. Guards shared netlist_body_sha256 / netlist_gate helpers in
+          # layout/lib.sh and committed tile synthesis metadata (issue #161).
+          bash layout/tile/selftest.sh
+
       - name: Install pinned klayout-tools
         run: pip install "klayout-tools==$(cat .github/klt-version)"
 
