@@ -2,6 +2,11 @@
 
 Chronological record of merged PRs and closed issues. Maintained by the Guide role; newest first.
 
+### 2026-12-02
+
+- **PR #171**: feat(layout): shrink the tile outline to 840 um per decision 0007
+- **Issue #158** (closed): Decide decision record 0007: the 1120 um tile outline is now 33.2 % utilized after TCHK_KEY_SRC_ONLY=1 (#156)
+
 ### 2026-12-01
 
 - **PR #169**: fix: compare the mesh netlist by body hash in --check, not bytes
