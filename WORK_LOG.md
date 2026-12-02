@@ -4,6 +4,10 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ### 2026-12-02
 
+- **PR #182**: fix(verification): require a named trip from every negative control in run.sh
+- **Issue #181** (closed): Use one negative-control verdict in verification/run.sh so a mesh launcher error fails the cold start
+- **PR #179**: chore: wire tile netlist gate self-test into signoff workflow
+- **Issue #176** (closed): Wire layout/tile/selftest.sh into CI or delete it: a 101-line hermetic netlist-gate self-test with no caller
 - **PR #171**: feat(layout): shrink the tile outline to 840 um per decision 0007
 - **Issue #158** (closed): Decide decision record 0007: the 1120 um tile outline is now 33.2 % utilized after TCHK_KEY_SRC_ONLY=1 (#156)
 
