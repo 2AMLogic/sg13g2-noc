@@ -4,6 +4,9 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ### 2026-12-01
 
+- **PR #169**: fix: compare the mesh netlist by body hash in --check, not bytes
+- **Issue #167** (closed): layout/mesh/run.sh --check byte-compares a fresh netlist against the committed one, so it fails on a host with a differently-built yosys
+- **Issue #164** (closed): Live check: run layout/tile/run.sh on a Clang-built yosys host and confirm the #161 body-hash gate passes
 - **PR #166**: chore: drop stale sim/flow/*.raw ignore rules and redundant layout .gitignore files
 - **PR #165**: fix: gate the tile netlist on its banner-stripped body hash instead of the klt byte hash
 - **PR #162**: fix: pin the klayout wheel klt resolves via uvx --with and assert it in require_klt
