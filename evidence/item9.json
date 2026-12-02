@@ -80,7 +80,7 @@
         "role": "testbench",
         "path": "verification/run.sh",
         "passed": true,
-        "content_hash": "sha256:9aca0bebd22922e6522d5cf88c474752625754f3ec297b1414b2cdef33d366d5"
+        "content_hash": "sha256:5dfa393d949a612432b1bb6879a3201fa0466090d0489421bd57c165e3d9289c"
       },
       {
         "check": "command",
