@@ -16,9 +16,11 @@ loops, exactly as the cold start runs them.
 The verdict (issue #181): a negative control has tripped only if it exits 1
 *and* prints a line `tripped: <check>` naming a check that invocation
 observed -- the contract both drivers already keep (endpoints/run_bench.py,
-mesh/run_bench.py). The endpoints loop always required both. The mesh loop in
-`run.sh all` discarded the control's output and took any non-zero status as a
-trip, so a launcher that died with exit 2 before the bench started -- no check
+mesh/run_bench.py). At 0c0f95c the endpoints loop (run.sh:50) accepted any
+non-zero status whose output contained the substring `tripped:`, a weaker test
+than exit 1 plus a `tripped: <check>` line; this change tightens both parts.
+The mesh loop in `run.sh all` discarded the control's output and took any
+non-zero status as a trip, so a launcher that died with exit 2 before the bench started -- no check
 run, nothing tripped -- passed all three mesh controls, and the item-9 cold
 start with them. The cases below are that reproduction and its siblings, for
 both loops: a control that exits 0, one that exits 1 without naming a check,
@@ -139,8 +141,10 @@ def run_sh(bin_dir, command, scenario):
     """Run the real dispatcher under `scenario`; -> (CompletedProcess, launches)."""
     log = bin_dir / "launches.log"
     log.write_text("")
-    env = dict(os.environ,
-               PATH=f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
+    # The caller's NEG selects a control inside run.sh's mesh/router launches; an
+    # inherited value would turn the clean cases into an `unknown NEG` failure.
+    env = {k: v for k, v in os.environ.items() if k != "NEG"}
+    env.update(PATH=f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
                **{SCENARIO_ENV: scenario, LOG_ENV: str(log)})
     proc = subprocess.run(["bash", str(RUN_SH), *command], cwd=ROOT, env=env,
                           capture_output=True, text=True)
@@ -207,6 +211,17 @@ def main():
         bin_dir = Path(tmp) / "bin"
         bin_dir.mkdir()
         write_stubs(bin_dir)
+        # A noexec mount makes bash skip the stand-ins and fall through to the
+        # installed iverilog/uvx; refuse to run rather than call ambient tools.
+        try:
+            probe = subprocess.run([str(bin_dir / "iverilog")], capture_output=True, text=True)
+            usable = (probe.returncode == 0
+                      and TOOLS["icarus"]["version_prefix"] in probe.stdout)
+        except OSError:
+            usable = False
+        if not usable:
+            sys.exit(f"selftest: cannot execute scripts in {tmp} (noexec mount?); "
+                     "set TMPDIR to an executable directory and rerun")
         for what, command, scenario, want_rc, stderr_must, launches in CASES:
             print(f"{what}  [{scenario}]")
             broken = len(FAILURES)
