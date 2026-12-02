@@ -49,6 +49,15 @@ jobs:
           # cold start below is local_only and carries its committed outcome.
           python3 -I verification/selftest_lib_bench.py
 
+      - name: Negative-control verdict of run.sh holds
+        run: |
+          # Hermetic: iverilog and uvx are stand-ins on PATH, so this needs
+          # neither Icarus nor cocotb. It drives the real dispatcher (`run.sh
+          # all`, `run.sh endpoints-selftest`) and asserts that a negative
+          # control counts only when it exits 1 and names a tripped check --
+          # a launcher that dies before the bench ran must not pass (issue #181).
+          python3 -I verification/selftest_run_sh.py
+
       - name: Mesh build declarations agree (bench vs klt request)
         run: |
           # Hermetic: run_bench.py is imported with cocotb_tools stubbed and

@@ -42,6 +42,29 @@ python3 -I verification/selftest_lib_bench.py   # exit 0 = both invariants hold
 It runs on every pull request (`.github/workflows/signoff.yml`), which the
 benches themselves cannot: item 9's cold start is `local_only`.
 
+`selftest_run_sh.py` is the committed guard on the verdict one layer up: how
+`run.sh` itself judges a negative control. It runs the real dispatcher
+(`run.sh all`, `run.sh endpoints-selftest`) with `iverilog` and `uvx` replaced
+by stand-ins on PATH that report the pinned versions and play each bench launch
+from a scenario, so it needs no simulator, no cocotb and no network, and what
+is under test is the shell verdict alone -- the bench chain and the two control
+loops, exactly as the cold start runs them:
+
+```
+python3 -I verification/selftest_run_sh.py   # exit 0 = every case holds
+```
+
+Both control loops use one rule (`expect_trip` in `run.sh`): a control counts
+as tripped only if it exits 1 *and* prints a line `tripped: <check>` naming a
+check that invocation observed, which is what both drivers print. Before
+issue #181 the mesh loop in `run.sh all` discarded the output and took any
+non-zero status as a trip, so a launcher that died with exit 2 before the
+bench started passed all three mesh controls -- and the item-9 cold start with
+them. The self-test plays that case and its siblings for both loops (a control
+that exits 0, one that exits 1 without naming a check, one that never
+launches) plus the positive benches, and runs on every pull request beside the
+`lib_bench` selftest.
+
 `check_mesh_build_agreement.py` is the committed guard on the other
 duplication in this directory: the mesh build is declared twice -- by
 `mesh/run_bench.py` (its `SOURCES` plus what `run()` passes to
@@ -67,7 +90,7 @@ python3 -I verification/check_mesh_build_agreement.py   # exit 0 = all seven fie
 verification/run.sh endpoints                 # exit 0 = every run clean; writes endpoints/results.json
 verification/run.sh endpoints --neg corrupt   # negative control: exits non-zero, names the check
 verification/run.sh endpoints --neg skipseq
-verification/run.sh endpoints-selftest        # both controls; exit 0 only if both trip
+verification/run.sh endpoints-selftest        # both controls; exit 0 only if each exits 1 and names its check
 ```
 
 `endpoints/` holds `loopback.v` (generator -> link register -> checker, credit
@@ -152,7 +175,8 @@ verification/run.sh mesh                          # DEPTH=4 then DEPTH=1; exit 0
 NEG=NEG_DROP_CREDIT verification/run.sh mesh      # negative control, must exit 1 and name the check
 NEG=NEG_CORRUPT     verification/run.sh mesh
 NEG=NEG_SKIPSEQ     verification/run.sh mesh
-verification/run.sh all                           # every bench plus the mesh controls (item-9 cold start)
+verification/run.sh all                           # every bench plus the mesh controls (item-9 cold start);
+                                                  # each control must exit 1 and name its check
 ```
 
 `mesh/` holds the cocotb bench `test_mesh.py` and the driver `run_bench.py`. The

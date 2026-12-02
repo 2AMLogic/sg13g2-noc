@@ -12,7 +12,9 @@
 #   verification/run.sh mesh                   2 x 2 mesh scoreboard bench (issue #25), DEPTH=4 then DEPTH=1
 #   NEG=NEG_DROP_CREDIT|NEG_CORRUPT|NEG_SKIPSEQ verification/run.sh mesh
 #                                              negative control; exits 1 and names the check
-#   verification/run.sh all                    every bench behind a claimed number (item-9 cold start)
+#   verification/run.sh all                    every bench behind a claimed number, then the
+#                                              mesh controls (item-9 cold start); expect_trip()
+#                                              judges each control: exit 1 and a named trip
 #
 # cocotb is never installed on the host. It is provisioned per run in a
 # throwaway uvx environment at the version pinned in layout/tools.json;
@@ -40,16 +42,30 @@ endpoints() {
   cocotb_py "$ROOT/verification/endpoints/run_bench.py" "$@"
 }
 
+# expect_trip NAME COMMAND...: run one negative control and judge it by the
+# drivers' contract (endpoints/run_bench.py, mesh/run_bench.py): exit 1, and a
+# line `tripped: <check>` naming a check this invocation observed. Exit 0 is a
+# control that did not trip; any other status is a launcher that failed before
+# the bench ran. Both fail the self-test -- a control that never ran must not
+# pass by failing -- and the verdict says which, with everything it printed.
+expect_trip() {
+  local name="$1" out r trips; shift
+  out="$("$@" 2>&1)"; r=$?
+  echo "$out" | grep -E 'NEGATIVE CONTROL|tripped:'
+  trips="$(echo "$out" | grep -cE '^[[:space:]]*tripped:[[:space:]]*[^[:space:]]')"
+  if [ "$r" -ne 1 ] || [ "$trips" -eq 0 ]; then
+    { echo "selftest: negative control '$name' must exit 1 and name a tripped check; got exit $r, $trips tripped line(s)"
+      echo "$out" | sed 's/^/  | /'; } >&2
+    return 1
+  fi
+}
+
 case "${1:-}" in
   endpoints) shift; endpoints "$@" ;;
   endpoints-selftest)
     rc=0
     for k in corrupt skipseq; do
-      out="$(endpoints --neg "$k" 2>&1)"; r=$?
-      echo "$out" | grep -E 'NEGATIVE CONTROL|tripped'
-      if [ $r -eq 0 ] || ! echo "$out" | grep -q 'tripped:'; then
-        echo "selftest: control '$k' did not trip the checker" >&2; rc=1
-      fi
+      expect_trip "endpoints --neg $k" endpoints --neg "$k" || rc=1
     done
     exit $rc ;;
   router)
@@ -74,9 +90,7 @@ case "${1:-}" in
     bash "$self" endpoints && bash "$self" endpoints-selftest && bash "$self" router \
       && bash "$self" mesh || exit 1
     for n in NEG_DROP_CREDIT NEG_CORRUPT NEG_SKIPSEQ; do
-      if NEG="$n" bash "$self" mesh >/dev/null 2>&1; then
-        echo "all: mesh negative control $n did not trip" >&2; exit 1
-      fi
+      expect_trip "mesh $n" env NEG="$n" bash "$self" mesh || exit 1
     done
     exit 0 ;;
   *) echo "usage: $0 endpoints [--neg corrupt|skipseq] | endpoints-selftest | router | mesh | all" >&2; exit 2 ;;
