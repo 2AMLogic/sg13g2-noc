@@ -13,7 +13,7 @@ edge d meets the receiver's pin at slot i on edge (d+2)%4:
 
 Every other pin (clk, rst_n, my_x/my_y, cfg_*, status) forms one unordered band
 on the west edge, away from the link range (decision 0004, "cfg / status
-pins"). Sizes are decision 0005: 1120 um x 1120 um outline, 4 um core margin.
+pins"). Sizes are decision 0007: 840 um x 840 um outline, 4 um core margin.
 """
 import argparse
 import json
@@ -86,10 +86,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--netlist", default=".klt/synthesize/tile/noc_tile_synth.v")
     ap.add_argument("--top", default="noc_tile")
-    ap.add_argument("--die", type=float, default=1120.0)
+    ap.add_argument("--die", type=float, default=840.0)
     ap.add_argument("--core-margin", type=float, default=4.0)
     ap.add_argument("--link-start", type=float, default=100.0)
     ap.add_argument("--band-lo", type=float, default=200.0)
-    ap.add_argument("--band-hi", type=float, default=1100.0)
+    ap.add_argument("--band-hi", type=float, default=820.0)
     json.dump(build(ap.parse_args()), sys.stdout, indent=2)
     sys.stdout.write("\n")

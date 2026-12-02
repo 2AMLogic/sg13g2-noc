@@ -8,3 +8,4 @@
 | 0004 | [Tile identity: node id as a port](0004-tile-identity.md) | Proposed |
 | 0005 | [Tile size and pitch](0005-tile-size-pitch.md) | Proposed |
 | 0006 | [Tile orientation and the cfg/status pin exit](0006-tile-orientation-pin-exit.md) | Proposed |
+| 0007 | [Tile outline shrunk to 840 um](0007-tile-outline-shrink.md) | Decided (operator ruling 2026-12-01) |

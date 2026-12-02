@@ -32,9 +32,9 @@ On the README's maturity ladder the block is at **mesh verified under traffic**
 (simulated RTL). The next rung, tiles placed and routed, has been started and
 not finished:
 
-- Spec ratified (`spec/noc.md`, PR #6); decisions 0001 to 0005 in
+- Spec ratified (`spec/noc.md`, PR #6); decisions 0001 to 0007 in
   `spec/decisions/`, including one tile master with the node id as a port
-  (0004, PR #50) and a 1120 um x 1120 um tile (0005, PR #48).
+  (0004, PR #50) and an 840 um x 840 um tile (0007, shrinking 0005's 1120 um).
 - Router, endpoint loopback and 2 x 2 mesh benches with negative controls, all
   driven by `verification/run.sh` (PRs #21, #20, #43).
 - Toolchain smoke through synth, P&R, DRC, LVS and STA on a placeholder counter
@@ -81,7 +81,7 @@ Each is unblocked by a named item above or by one of the blockers below.
 
 - **Routed tile GDS and LEF abstract** (#45). Needs Now item 2, then a run that
   outlasts the `route` stage. Done per its acceptance criteria: 0 route DRC
-  violations, utilization and area matching decision 0005, abutment checked
+  violations, utilization and area matching decision 0007, abutment checked
   from the LEF/DEF.
 - **Gate-level run of the mesh scoreboard on the committed netlist** (#69).
   Needs the scope ruling under Blocked. Done when `verification/run.sh mesh-gl`
