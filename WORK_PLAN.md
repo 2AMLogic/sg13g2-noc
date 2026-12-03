@@ -3,7 +3,7 @@
 Roadmap generated from GitHub label state by the Guide role. Only the region between the markers is machine-generated.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-03T05:42:12Z (snapshot; compare against live labels)_
+_Generated: 2026-12-03T08:32:54Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -46,7 +46,7 @@ _None._
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#190**: chore(loom): resync installed Loom to v0.20.77
+- **#193**: chore(loom): resync installed Loom to v0.20.78
 
 ## Approved (Awaiting Merge)
 
