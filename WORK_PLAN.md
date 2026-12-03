@@ -3,12 +3,12 @@
 The [project roadmap](ROADMAP.md) describes the T1 milestones. The Guide generates the backlog snapshot between the markers below from GitHub labels.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-03T10:08:28Z (snapshot; compare against live labels)_
+_Generated: 2026-12-03T19:53:00Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-- **#193**: chore(loom): resync installed Loom to v0.20.78 *(held: champion merge-risk hold)*
+_None._
 
 ## Very Important
 
@@ -52,7 +52,7 @@ _None._
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-- **#193**: chore(loom): resync installed Loom to v0.20.78 *(held: champion merge-risk hold)*
+- **#195**: chore(loom): resync installed Loom to v0.20.82
 
 ## Proposed
 
@@ -75,7 +75,7 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 1 |
+| Operator merge-risk holds | 0 |
 | Very important | 1 |
 | Important | 3 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
