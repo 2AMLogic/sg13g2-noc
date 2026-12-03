@@ -282,8 +282,8 @@ functional half of T1 item 5 and need no routed layout. About 3 min.
 command (`verification/run.sh all`) and the PDK and tool pins. Regenerate and check:
 
 ```
-uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff --attest 9 --inventory attest/item9.json -o evidence/item9.json
-uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff --attest 9 --inventory attest/item9.json --check evidence/item9.json
+uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" klt signoff --attest 9 --inventory attest/item9.json -o evidence/item9.json
+uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" klt signoff --attest 9 --inventory attest/item9.json --check evidence/item9.json
 ```
 
 The cold start is `local_only` (CI has no Icarus or cocotb worker), so `--check`

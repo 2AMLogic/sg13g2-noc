@@ -85,7 +85,7 @@ jobs:
           bash layout/tile/selftest.sh
 
       - name: Install pinned klayout-tools
-        run: pip install "klayout-tools==$(cat .github/klt-version)"
+        run: pip install "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)"
 
       - name: Committed verdict of record still reproduces
         run: |

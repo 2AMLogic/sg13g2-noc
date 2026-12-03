@@ -24,7 +24,7 @@
     "tools": {
       "cocotb": "2.0.1",
       "icarus": "Icarus Verilog version 13.0 (stable) (v13_0)",
-      "klayout-tools": "0.8.0"
+      "klayout-tools": "0.9.1"
     }
   }
 }

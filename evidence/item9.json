@@ -111,13 +111,13 @@
         "value": {
           "cocotb": "2.0.1",
           "icarus": "Icarus Verilog version 13.0 (stable) (v13_0)",
-          "klayout-tools": "0.8.0"
+          "klayout-tools": "0.9.1"
         }
       }
     ]
   },
   "provenance": {
-    "klt_version": "0.8.0",
+    "klt_version": "0.9.1",
     "klayout_version": null,
     "pdk": null,
     "deck": null,
@@ -126,7 +126,7 @@
         "path": "attest/item9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:517aeb968d924452a2cb0a06b4be67dac37cc78b042588f5240a8df5f4760d18"
+      "content_hash": "sha256:d605217df6af58a404e62bf8aa3d5591061721e4bb276ece8ef02316c168a087"
     }
   }
 }

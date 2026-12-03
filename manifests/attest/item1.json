@@ -76,16 +76,70 @@
     ]
   },
   "provenance": {
-    "klt_version": "0.8.0",
+    "klt_version": "0.9.1",
     "klayout_version": null,
     "pdk": null,
     "deck": null,
     "input": {
-      "path": {
-        "path": "manifests/attest/item1-inventory.json",
-        "scope": "repo"
-      },
-      "content_hash": "sha256:e16250bc50f1f084ec30b81793ce91e03fc37432312a901708019f73a8b0b5ac"
+      "paths": [
+        {
+          "path": {
+            "path": "layout/mesh/netlist/noc_mesh.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:ad4187963c84476667766246a62f2f49202391793626485c5ddbeefc1e9a30d6"
+        },
+        {
+          "path": {
+            "path": "manifests/attest/item1-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:e16250bc50f1f084ec30b81793ce91e03fc37432312a901708019f73a8b0b5ac"
+        },
+        {
+          "path": {
+            "path": "rtl/noc_mesh.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:b08db5223cea50a483f7e065cbe1d65882a58a0194f4cb56d41c9a00e334adb3"
+        },
+        {
+          "path": {
+            "path": "rtl/noc_payload.vh",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:642a04d621256107b3504a09c7b661ed74a42ec7587d16a3826fb67e324b944f"
+        },
+        {
+          "path": {
+            "path": "rtl/noc_router.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:9cc4a3ee0ae18813b31b6b92dff610708ea9193a5cac2b4fd1e39d28d04149cd"
+        },
+        {
+          "path": {
+            "path": "rtl/noc_tchk.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:84b46f9a556e1688d5bcf177f344aaf8077e8f39ea3ea2a1edce113abc9abf05"
+        },
+        {
+          "path": {
+            "path": "rtl/noc_tgen.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:f1cd71a91b9bacd59c8cb7643c37045597e2a34e63562b5b90a03f3ccf20ce61"
+        },
+        {
+          "path": {
+            "path": "rtl/noc_tile.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:5ad1ffd0ee59693de8ec46e042b0ab39917de0d6e9687542db43d35263fc2d06"
+        }
+      ],
+      "content_hash": "sha256:62ac000165bfd56f55192a9541c418df97bad1c2487299c03c15e999676e2828"
     }
   }
 }
