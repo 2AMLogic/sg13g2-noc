@@ -2,8 +2,17 @@
 
 Chronological record of merged PRs and closed issues. Maintained by the Guide role; newest first.
 
+## Entries
+
+### 2026-12-03
+
+- **PR #188**: chore: drop .github/klt-version; re-grade signoff under klt 0.9.1
+- **Issue #87** (closed): Remove .github/klt-version: second klayout-tools pin that has drifted from layout/tools.json
+
 ### 2026-12-02
 
+- **PR #184**: ci: drop redundant Grade the manifest step from signoff workflow
+- **Issue #183** (closed): Remove the redundant Grade the manifest step from signoff.yml
 - **PR #182**: fix(verification): require a named trip from every negative control in run.sh
 - **Issue #181** (closed): Use one negative-control verdict in verification/run.sh so a mesh launcher error fails the cold start
 - **PR #179**: chore: wire tile netlist gate self-test into signoff workflow
