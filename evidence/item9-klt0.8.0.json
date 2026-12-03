@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 9,
+  "summary": "T1 item 9 (Testbenches shipped): 13/13 attestation checks passed (klt signoff --attest)",
+  "source": "attest/item9.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 13,
+    "passed_count": 13,
+    "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/common/bench_vocab.py",
+        "passed": true,
+        "content_hash": "sha256:fa170c12759d3928afea66c80c22147c32af14c7a93952e0ad138fdde74f4331"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/endpoints/loopback.v",
+        "passed": true,
+        "content_hash": "sha256:b2b12c693c2a26679d9b7592dd03db1ac9b1290695be53505870f68d16af8da2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/endpoints/run_bench.py",
+        "passed": true,
+        "content_hash": "sha256:d87257fced19de2e09f9e2d89f5e2f532ca689fd847e3efd0c11a3705574b90c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/endpoints/test_endpoints.py",
+        "passed": true,
+        "content_hash": "sha256:9c9c0649d863c19c1b89cc9b47e4e782fd4375906e456da0efe8dcfbae28bc76"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/lib_bench.py",
+        "passed": true,
+        "content_hash": "sha256:59fc93bc8282d21e8d562a05101ff60ac519f83130ce01235935bc3d080b98f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/mesh/run_bench.py",
+        "passed": true,
+        "content_hash": "sha256:a1314132b1f811d5f86a912fa6f5dbdb0593a5225974a5cde043d207efaa9c5d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/mesh/test_mesh.py",
+        "passed": true,
+        "content_hash": "sha256:12b91c7b060f10d99fb2de9c137efa589d7d30e04d5087d00bb84cde3eeae319"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/router/runner.py",
+        "passed": true,
+        "content_hash": "sha256:3b2dbf21ea355356d04342f5789fc52aa58fafcfdd650b3c58ca752e35e4efa3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/router/test_noc_router.py",
+        "passed": true,
+        "content_hash": "sha256:91661f311b45c7a115f71626765e64cf4d8fa1d15a5d3da4c7922a9c81c946ad"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/run.sh",
+        "passed": true,
+        "content_hash": "sha256:5dfa393d949a612432b1bb6879a3201fa0466090d0489421bd57c165e3d9289c"
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "argv": [
+          "bash",
+          "verification/run.sh",
+          "all"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "pin",
+        "role": "pdk",
+        "passed": true,
+        "value": {
+          "name": "IHP-Open-PDK ihp-sg13g2",
+          "revision": "v0.3.0"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tools",
+        "passed": true,
+        "value": {
+          "cocotb": "2.0.1",
+          "icarus": "Icarus Verilog version 13.0 (stable) (v13_0)",
+          "klayout-tools": "0.8.0"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.8.0",
+    "klayout_version": null,
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "attest/item9.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:517aeb968d924452a2cb0a06b4be67dac37cc78b042588f5240a8df5f4760d18"
+    }
+  }
+}

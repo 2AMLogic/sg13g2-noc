@@ -72,14 +72,18 @@ items met, 1 not applicable. What is still open and in what order is reasoned
 out in [`ROADMAP.md`](ROADMAP.md), which carries its own date stamp ("Status as
 of 2026-11-13"); the issue tracker is the live source. CI
 (`.github/workflows/signoff.yml`) fails if the committed verdict no longer
-reproduces. The `klayout-tools` version is pinned in `.github/klt-version`.
-Regenerate the verdict with:
+reproduces. The `klayout-tools` version is pinned in `layout/tools.json`
+(`klayout_tools.version`), the same pin the layout and functional-verification
+runners read. Regenerate the verdict with:
 
 ```
-uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff --manifest manifests/sg13g2-noc.json --format json > manifests/sg13g2-noc.signoff.json
+uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" klt signoff --manifest manifests/sg13g2-noc.json --format json > manifests/sg13g2-noc.signoff.json
 ```
 
-(`klt signoff` exits 3 when items are unmet; the report is still written.)
+(`klt signoff` exits 3 when items are unmet; the report is still written.) The
+`*-klt0.8.0.json` files beside the verdict and the attestations below are the
+verdict and attestations produced by the superseded `0.8.0` pin (issue #87),
+kept as append-only evidence.
 
 ## Reproducing results
 
@@ -103,8 +107,8 @@ The item-9 attestation (`attest/item9.json`, `evidence/item9.json`) is regenerat
 and checked the same way with `--attest 9`. The item-10 attestation is regenerated and checked with:
 
 ```
-uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff --attest 10 --inventory attest/item10.json -o evidence/item10.json
-uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff --attest 10 --inventory attest/item10.json --check evidence/item10.json
+uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" klt signoff --attest 10 --inventory attest/item10.json -o evidence/item10.json
+uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" klt signoff --attest 10 --inventory attest/item10.json --check evidence/item10.json
 ```
 
 then the verdict command above. Latency and throughput are simulated, never

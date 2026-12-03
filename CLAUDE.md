@@ -47,7 +47,7 @@ designed and verified by AI agents. **Digital.**
 hygiene inventory (`attest/item10.json`). Any edit to one of them must be
 committed together with a regenerated `evidence/item10.json`
 (`klt signoff --attest 10 --inventory attest/item10.json -o
-evidence/item10.json`, using the klt pinned in `.github/klt-version`, on a
+evidence/item10.json`, using the klt pinned in `layout/tools.json`, on a
 host that can run the `local_only` `endpoints-negative-controls-trip` check,
 i.e. `bash verification/run.sh endpoints-selftest`; CI skips it and carries
 the committed outcome). Manifest pins are keyed on `attest/item10.json` and
