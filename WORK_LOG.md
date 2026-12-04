@@ -4,6 +4,10 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-04
+
+- **PR #197**: chore(loom): resync installed Loom to v0.20.84
+
 ### 2026-12-03
 
 - **PR #188**: chore: drop .github/klt-version; re-grade signoff under klt 0.9.1
