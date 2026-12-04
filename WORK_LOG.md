@@ -6,6 +6,10 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ### 2026-12-04
 
+- **PR #200**: docs: record a dated run of the mesh regeneration check
+- **Issue #120** (closed): Record a dated run of the pinned mesh regeneration check
+- **PR #203**: chore(loom): resync installed Loom to v0.20.87
+- **PR #202**: chore(loom): resync installed Loom to v0.20.86
 - **PR #197**: chore(loom): resync installed Loom to v0.20.84
 
 ### 2026-12-03
