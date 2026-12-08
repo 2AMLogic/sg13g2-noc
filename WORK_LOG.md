@@ -4,8 +4,14 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-08
+
+- **PR #214**: chore(loom): resync installed Loom to v0.20.112
+
 ### 2026-12-07
 
+- **PR #213**: chore(loom): resync installed Loom to v0.20.108
+- **PR #212**: chore(loom): resync installed Loom to v0.20.103
 - **PR #210**: chore(loom): resync installed Loom to v0.20.101
 
 ### 2026-12-05
