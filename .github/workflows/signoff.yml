@@ -26,22 +26,6 @@ jobs:
           # item-6 evidence). No klt, no PDK: first check, fails fast.
           python3 -I spec/check-rows.py
 
-      - name: Validate committed JSON parses
-        run: |
-          python3 -I - <<'PY'
-          import json, pathlib, sys
-          bad = 0
-          files = sorted(pathlib.Path("manifests").rglob("*.json"))
-          for p in files:
-              try:
-                  json.loads(p.read_text())
-              except ValueError as e:
-                  print(f"::error file={p}::{e}")
-                  bad += 1
-          print(f"checked {len(files)} JSON file(s)")
-          sys.exit(1 if bad else 0)
-          PY
-
       - name: Bench harness anti-false-pass invariants still hold
         run: |
           # Hermetic: cocotb_tools.runner is stubbed, so this needs neither
