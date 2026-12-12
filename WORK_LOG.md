@@ -4,6 +4,11 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-10
+
+- **PR #216**: ci: rely on item 10 to validate committed JSON
+- **Issue #107** (closed): Remove the inline JSON-parse step from signoff.yml: a second, already-stale copy of the item-10 attested check
+
 ### 2026-12-08
 
 - **PR #214**: chore(loom): resync installed Loom to v0.20.112
