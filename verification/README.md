@@ -47,7 +47,7 @@ benches themselves cannot: item 9's cold start is `local_only`.
 (`run.sh all`, `run.sh endpoints-selftest`) with `iverilog` and `uvx` replaced
 by stand-ins on PATH that report the pinned versions and play each bench launch
 from a scenario, so it needs no simulator, no cocotb and no network, and what
-is under test is the shell verdict alone -- the bench chain and the two control
+is under test is the shell itself -- the bench chain and the two control
 loops, exactly as the cold start runs them:
 
 ```
@@ -64,6 +64,14 @@ them. The self-test plays that case and its siblings for both loops (a control
 that exits 0, one that exits 1 without naming a check, one that never
 launches) plus the positive benches, and runs on every pull request beside the
 `lib_bench` selftest.
+
+The same stand-ins record each version probe, so every case also asserts the
+preflight runs once per `run.sh` invocation: one Icarus probe and one cocotb
+probe, however many drivers the dispatch launches (issue #222 -- `run.sh all`
+runs its benches as shell functions and no longer re-enters itself as a child
+script per bench and control, which probed each version eight times). Two
+cases play a stand-in reporting an unpinned version: `run.sh` must exit 2
+naming the pin, before any bench launch.
 
 `check_mesh_build_agreement.py` is the committed guard on the other
 duplication in this directory: the mesh build is declared twice -- by
