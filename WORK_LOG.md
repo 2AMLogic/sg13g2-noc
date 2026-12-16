@@ -4,6 +4,10 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-13
+
+- **PR #217**: chore(loom): resync installed Loom to v0.20.125
+
 ### 2026-12-10
 
 - **PR #216**: ci: rely on item 10 to validate committed JSON
