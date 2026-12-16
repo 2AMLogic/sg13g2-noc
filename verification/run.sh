@@ -19,6 +19,10 @@
 # cocotb is never installed on the host. It is provisioned per run in a
 # throwaway uvx environment at the version pinned in layout/tools.json;
 # iverilog comes from the worker (version checked against the same file).
+# Both pins are checked once per invocation, before any dispatch: each mode
+# below is a shell function, so `all` calls the other modes instead of
+# re-entering this script, and the cold start probes each version once
+# however many drivers it launches.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -60,38 +64,57 @@ expect_trip() {
   fi
 }
 
+endpoints_selftest() {
+  local rc=0 k
+  for k in corrupt skipseq; do
+    expect_trip "endpoints --neg $k" endpoints --neg "$k" || rc=1
+  done
+  return $rc
+}
+
+router() {
+  local neg="${NEG:-}" rc=0 depth
+  case "$neg" in ""|NEG_YX_TURN|NEG_DROP_CREDIT) ;; *) die "unknown NEG '$neg'";; esac
+  for depth in 4 1; do
+    echo "== router DEPTH=$depth NEG=${neg:--}"
+    cocotb_py "$ROOT/verification/router/runner.py" "$depth" "$neg" || rc=1
+    [ $rc -eq 0 ] || break
+  done
+  return $rc
+}
+
+mesh() {
+  local neg="${NEG:-}"
+  case "$neg" in
+    "") cocotb_py "$ROOT/verification/mesh/run_bench.py" ;;
+    NEG_DROP_CREDIT|NEG_CORRUPT|NEG_SKIPSEQ) cocotb_py "$ROOT/verification/mesh/run_bench.py" --neg "$neg" ;;
+    *) die "unknown NEG '$neg'" ;;
+  esac
+}
+
+# mesh_control NEG: the mesh bench under one control's NEG, which stands in for
+# the caller's for that launch alone (dynamic scope) and leaves it untouched.
+mesh_control() {
+  local NEG="$1"
+  mesh
+}
+
+all() {
+  # A subshell: a mode that die()s exits 2, which must end `all` as its own
+  # exit 1 (as a child script's status did), not exit 2 from `all` itself.
+  ( endpoints && endpoints_selftest && router && mesh ) || return 1
+  local n
+  for n in NEG_DROP_CREDIT NEG_CORRUPT NEG_SKIPSEQ; do
+    expect_trip "mesh $n" mesh_control "$n" || return 1
+  done
+  return 0
+}
+
 case "${1:-}" in
   endpoints) shift; endpoints "$@" ;;
-  endpoints-selftest)
-    rc=0
-    for k in corrupt skipseq; do
-      expect_trip "endpoints --neg $k" endpoints --neg "$k" || rc=1
-    done
-    exit $rc ;;
-  router)
-    NEG="${NEG:-}"
-    case "$NEG" in ""|NEG_YX_TURN|NEG_DROP_CREDIT) ;; *) die "unknown NEG '$NEG'";; esac
-    rc=0
-    for depth in 4 1; do
-      echo "== router DEPTH=$depth NEG=${NEG:--}"
-      cocotb_py "$ROOT/verification/router/runner.py" "$depth" "$NEG" || rc=1
-      [ $rc -eq 0 ] || break
-    done
-    exit $rc ;;
-  mesh)
-    NEG="${NEG:-}"
-    case "$NEG" in
-      "") cocotb_py "$ROOT/verification/mesh/run_bench.py"; exit $? ;;
-      NEG_DROP_CREDIT|NEG_CORRUPT|NEG_SKIPSEQ) cocotb_py "$ROOT/verification/mesh/run_bench.py" --neg "$NEG"; exit $? ;;
-      *) die "unknown NEG '$NEG'" ;;
-    esac ;;
-  all)
-    self="${BASH_SOURCE[0]}"
-    bash "$self" endpoints && bash "$self" endpoints-selftest && bash "$self" router \
-      && bash "$self" mesh || exit 1
-    for n in NEG_DROP_CREDIT NEG_CORRUPT NEG_SKIPSEQ; do
-      expect_trip "mesh $n" env NEG="$n" bash "$self" mesh || exit 1
-    done
-    exit 0 ;;
+  endpoints-selftest) endpoints_selftest ;;
+  router) router ;;
+  mesh) mesh ;;
+  all) all ;;
   *) echo "usage: $0 endpoints [--neg corrupt|skipseq] | endpoints-selftest | router | mesh | all" >&2; exit 2 ;;
 esac
