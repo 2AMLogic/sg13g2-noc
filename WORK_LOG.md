@@ -2,7 +2,22 @@
 
 Chronological record of merged PRs and closed issues. Maintained by the Guide role; newest first.
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
 ## Entries
+
+### 2026-12-17
+
+- **PR #224**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #223**: refactor(verification): run the pin preflight once per run.sh invocation
+- **PR #221**: chore(loom): resync installed Loom to v0.20.144
+- **PR #219**: chore(loom): resync installed Loom to v0.20.136
+- **Issue #222** (closed): Reuse the toolchain preflight across the item 9 cold start
 
 ### 2026-12-13
 
@@ -205,9 +220,3 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 - **Issue #2** (closed): Draft and ratify the target spec
 - **PR #7**: ci: add signoff workflow, block manifest and T1 verdict of record
 - **Issue #5** (closed): T1 item 10: add CI and a klt signoff block manifest as the verdict of record
-
-### 2026-10-17
-
-- **PR #8**: feat(layout): pin SG13G2 PDK and toolchain, add synth-to-STA smoke runner
-- **PR #1**: chore(loom): Install Loom 0.19.1180
-- **Issue #4** (closed): Pin IHP SG13G2 and the RTL-to-GDS toolchain, and push a placeholder module through synth, P&R, DRC and LVS (toolchain smoke)
