@@ -6,20 +6,18 @@
 For each module of both netlists this prints the cell instances as written in
 the text, the same counts elaborated over the hierarchy (noc_mesh instantiates
 noc_tile four times), and how many sg13g2_tiehi / sg13g2_tielo instances
-drive a net that another cell reads. It then drops the tie cells and checks
-that what is left is the same logic: nets joined by an `assign` are merged,
-nets driven by a tie cell become constants, and colour refinement anchored on
-module ports and constant values must split the cells and nets of both
-netlists into singletons that map onto each other pin for pin. Renumbered
-wires and cells do not matter; a changed gate, a changed connection or a
-changed constant does. Nets no cell pin touches (nets only a dropped tie cell
-or a dead `assign` named) are ignored.
+drive a cell pin or module port, directly or through assignments. The graph
+keeps each observable assignment bit as a directed source/destination pair.
+Module port bits, literal values and tie drivers label the nets. After colour
+refinement, each cell and net must have a unique counterpart with matching
+labels and pin connections. Net and instance names may differ.
 
 Exits 0 when every module is isomorphic, 1 otherwise.
 """
 import re
 import sys
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 
 TIES = ("sg13g2_tiehi", "sg13g2_tielo")
 DECL_RE = re.compile(r"^\s+(input|output|inout|wire)\s+(?:\[(\d+):(\d+)\]\s+)?(\\.+?\s|[A-Za-z_$][\w$]*)\s*;\s*$")
@@ -69,7 +67,7 @@ def bits_of(expr, ranges):
     if const:
         width, base, digits = const.groups()
         val = int(digits.replace("_", ""), {"b": 2, "d": 10, "h": 16}[base])
-        return [("const", (val >> i) & 1) for i in range(int(width))][::-1]
+        return [(None, (val >> i) & 1) for i in range(int(width))][::-1]
     if expr.startswith("\\"):
         ws = re.search(r"\s", expr)
         sel = SELECT_RE.match(expr[ws.end():].strip()) if ws else None
@@ -179,69 +177,70 @@ def elaboration(modules):
     return mult
 
 
-class Nets:
-    def __init__(self):
-        self.parent = {}
-
-    def root(self, net):
-        self.parent.setdefault(net, net)
-        while self.parent[net] != net:
-            self.parent[net] = self.parent[self.parent[net]]
-            net = self.parent[net]
-        return net
-
-    def join(self, a, b):
-        ra, rb = self.root(a), self.root(b)
-        if ra < rb:
-            ra, rb = rb, ra
-        self.parent[ra] = rb
+@dataclass
+class ModuleGraph:
+    cells: list
+    net_labels: dict
+    counts: Counter
+    read_ties: Counter
 
 
 def build(mod):
     ranges, ports, assigns, raw = mod
-    nets = Nets()
-    for bits in ranges.values():
-        for bit in bits:
-            nets.root(bit)
-    for a, b in assigns:
-        nets.join(a, b)
-    consts, cells, text, ties = {}, [], Counter(), Counter()
+    port_bits = {bit: (direction, bit, pos) for direction, name in ports
+                 for pos, bit in enumerate(ranges[name])}
+    live = set(port_bits)
+    cells, counts = [], Counter()
+    tie_drivers = defaultdict(list)
     for typ, pins in raw:
-        if typ in TIES:
-            consts[nets.root(bits_of(pins[0][1], ranges)[0])] = "C1" if typ == TIES[0] else "C0"
-            ties[typ] += 1
-            continue
         if typ.startswith("sg13g2_"):
-            text[typ] += 1
+            counts[typ] += 1
+        if typ in TIES:
+            bit, = bits_of(pins[0][1], ranges)
+            tie_drivers[bit].append(typ)
+            continue
         pin_bits = []
         for pin, expr in pins:
-            expanded = [nets.root(b) for part in parts_of(expr) for b in bits_of(part, ranges)]
+            expanded = [b for part in parts_of(expr) for b in bits_of(part, ranges)]
             pin_bits.extend(((pin, j) if len(expanded) > 1 else pin, b) for j, b in enumerate(expanded))
+            live.update(expanded)
         cells.append((typ, pin_bits))
-    touched = {b for _, pins in cells for _, b in pins}
-    live = {b for b in (nets.root(x) for x in nets.parent) if b in touched}
-    read = {n: v for n, v in consts.items() if n in touched}
-    port_map = {nets.root(b): (d, b) for d, name in ports for b in ranges[name] if nets.root(b) in live}
-    return cells, live, read, port_map, text, ties
+
+    # Start at ports and cell pins and follow only assignments that feed them.
+    # Keeping the ends distinct preserves direction even for a multiply driven net.
+    sources = defaultdict(list)
+    for dst, src in assigns:
+        sources[dst].append(src)
+    pending = list(live)
+    while pending:
+        dst = pending.pop()
+        for src in sources.get(dst, ()):
+            cells.append(("continuous assignment", [("src", src), ("dst", dst)]))
+            if src not in live:
+                live.add(src)
+                pending.append(src)
+
+    net_labels, read_ties = {}, Counter()
+    for bit in live:
+        drivers = tie_drivers.get(bit, ())
+        read_ties.update(drivers)
+        values = [int(typ == "sg13g2_tiehi") for typ in drivers]
+        if bit[0] is None:  # literal, distinct from any named wire
+            values.append(bit[1])
+        net_labels[bit] = (port_bits.get(bit, ()), tuple(sorted(values)))
+    return ModuleGraph(cells, net_labels, counts, read_ties)
 
 
 def pin_key(p):
     return p if isinstance(p, tuple) else (p, 0)
 
 
-def refine(cells, nets, consts, ports):
+def refine(cells, net_labels):
     pin_id = {p: i for i, p in enumerate(sorted({pin_key(p) for _, pins in cells for p, _ in pins}))}
     type_id = {t: i for i, t in enumerate(sorted({t for t, _ in cells}))}
-    port_id = {v: i for i, v in enumerate(sorted(set(ports.values())))}
+    label_id = {label: i for i, label in enumerate(sorted(set(net_labels.values())))}
     cc = [type_id[t] for t, _ in cells]
-    nc = {}
-    for n in nets:
-        if n in consts:
-            nc[n] = len(type_id) + {"C0": 0, "C1": 1}[consts[n]]
-        elif n in ports:
-            nc[n] = len(type_id) + 2 + port_id[ports[n]]
-        else:
-            nc[n] = len(type_id) + 2 + len(port_id)
+    nc = {n: label_id[label] for n, label in net_labels.items()}
     inc = defaultdict(list)
     for i, (_, pins) in enumerate(cells):
         for p, b in pins:
@@ -251,9 +250,9 @@ def refine(cells, nets, consts, ports):
         sig = [(cc[i], tuple(sorted((pin_id[pin_key(p)], nc[b]) for p, b in pins))) for i, (_, pins) in enumerate(cells)]
         rank = {s: k for k, s in enumerate(sorted(set(sig)))}
         cc = [rank[s] for s in sig]
-        sig = {n: (nc[n], tuple(sorted((cc[i], p) for i, p in inc[n]))) for n in nets}
+        sig = {n: (nc[n], tuple(sorted((cc[i], p) for i, p in inc[n]))) for n in net_labels}
         rank = {s: k for k, s in enumerate(sorted(set(sig.values())))}
-        nc = {n: rank[sig[n]] for n in nets}
+        nc = {n: rank[sig[n]] for n in net_labels}
         total = len(set(cc)) + len(set(nc.values()))
         if total == prev:
             return cc, nc
@@ -261,17 +260,19 @@ def refine(cells, nets, consts, ports):
 
 
 def isomorphic(old, new):
-    co, no, ko, po = old[:4]
-    cn, nn, kn, pn = new[:4]
-    if len(co) != len(cn) or len(no) != len(nn) or Counter(ko.values()) != Counter(kn.values()):
+    co, cn = old.cells, new.cells
+    if len(co) != len(cn) or len(old.net_labels) != len(new.net_labels):
         return False
-    if set(po.values()) != set(pn.values()):
+    cco, nco = refine(co, old.net_labels)
+    ccn, ncn = refine(cn, new.net_labels)
+    if len(set(cco)) != len(co) or len(set(ccn)) != len(cn):
         return False
-    cco, nco = refine(co, no, ko, po)
-    ccn, ncn = refine(cn, nn, kn, pn)
-    if Counter(cco) != Counter(ccn) or Counter(nco.values()) != Counter(ncn.values()):
+    if len(set(nco.values())) != len(nco) or len(set(ncn.values())) != len(ncn):
         return False
-    if len(set(ccn)) != len(cn) or len(set(cco)) != len(co) or len(set(ncn.values())) != len(nn):
+    # Ranks were assigned separately. Verify the actual labels on matched nets.
+    labels_o = {color: old.net_labels[n] for n, color in nco.items()}
+    labels_n = {color: new.net_labels[n] for n, color in ncn.items()}
+    if labels_o != labels_n:
         return False
     cell_of = {c: i for i, c in enumerate(ccn)}
     for i, (t, pins) in enumerate(co):
@@ -289,30 +290,29 @@ def main():
     if list(old_modules) != list(new_modules):
         print("modules differ: %s vs %s" % ([short(n) for n in old_modules], [short(n) for n in new_modules]))
         return 1
-    mult = elaboration(old_modules)
+    old_mult = elaboration(old_modules)
+    new_mult = elaboration(new_modules)
     old = {name: build(m) for name, m in old_modules.items()}
     new = {name: build(m) for name, m in new_modules.items()}
     ok = True
-    print("module      x  cells (text)  tiehi read  tielo read  tiehi unread  tielo unread  non-tie logic")
+    print("module      instances  cells (text)  tiehi read  tielo read  tiehi unread  tielo unread  non-tie logic")
     for name in old_modules:
-        _, _, ko, _, to, ti_o = old[name]
-        _, _, kn, _, tn, ti_n = new[name]
-        read_o, read_n = Counter(ko.values()), Counter(kn.values())
-        same = isomorphic(old[name], new[name])
+        o, n = old[name], new[name]
+        same = isomorphic(o, n)
         ok &= same
-        print("%-11s %-2d %6d -> %-6d %5d -> %-5d %5d -> %-5d %7d -> %-7d %7d -> %-7d %s" % (
-            short(name), mult[name], sum(to.values()) + sum(ti_o.values()), sum(tn.values()) + sum(ti_n.values()),
-            read_o["C1"], read_n["C1"], read_o["C0"], read_n["C0"],
-            ti_o[TIES[0]] - read_o["C1"], ti_n[TIES[0]] - read_n["C1"],
-            ti_o[TIES[1]] - read_o["C0"], ti_n[TIES[1]] - read_n["C0"],
+        high, low = TIES
+        unread_o, unread_n = o.counts - o.read_ties, n.counts - n.read_ties
+        print("%-11s %d -> %-2d %6d -> %-6d %5d -> %-5d %5d -> %-5d %7d -> %-7d %7d -> %-7d %s" % (
+            short(name), old_mult[name], new_mult[name], sum(o.counts.values()), sum(n.counts.values()),
+            o.read_ties[high], n.read_ties[high], o.read_ties[low], n.read_ties[low],
+            unread_o[high], unread_n[high], unread_o[low], unread_n[low],
             "isomorphic" if same else "DIFFERENT"))
     text = [Counter(), Counter()]
     elab = [Counter(), Counter()]
-    for name in old_modules:
-        for side, built in ((0, old), (1, new)):
-            counts = built[name][4] + built[name][5]
-            text[side].update(counts)
-            elab[side].update({t: v * mult[name] for t, v in counts.items()})
+    for side, (built, mult) in enumerate(((old, old_mult), (new, new_mult))):
+        for name, module in built.items():
+            text[side].update(module.counts)
+            elab[side].update({t: v * mult[name] for t, v in module.counts.items()})
     types = set(elab[0]) | set(elab[1])
     changed = sorted(t for t in types if text[0][t] != text[1][t] or elab[0][t] != elab[1][t])
     others = sorted(t for t in types if t not in changed)
