@@ -8,9 +8,9 @@ the text, the same counts elaborated over the hierarchy (noc_mesh instantiates
 noc_tile four times), and how many sg13g2_tiehi / sg13g2_tielo instances
 drive a cell pin or module port, directly or through assignments. The graph
 keeps each observable assignment bit as a directed source/destination pair.
-Module port bits, literal values and tie drivers label the nets. After colour
-refinement, each cell and net must have a unique counterpart with matching
-labels and pin connections. Net and instance names may differ.
+Module port positions and bits, literal values and tie drivers label the nets.
+After colour refinement, each cell and net must have a unique counterpart
+with matching labels and pin connections. Net and instance names may differ.
 
 Exits 0 when every module is isomorphic, 1 otherwise.
 """
@@ -20,9 +20,13 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 TIES = ("sg13g2_tiehi", "sg13g2_tielo")
-DECL_RE = re.compile(r"^\s+(input|output|inout|wire)\s+(?:\[(\d+):(\d+)\]\s+)?(\\.+?\s|[A-Za-z_$][\w$]*)\s*;\s*$")
-CELL_RE = re.compile(r"^\s+(\\?\S+)\s+(\S+)\s*\(\s*$")
-MODULE_RE = re.compile(r"^module\s+(\S+?)\s*\(")
+# An escaped Verilog identifier includes punctuation up to terminating whitespace.
+IDENT = r"(?:\\\S+(?=\s)|[A-Za-z_$][\w$]*)"
+DECL_RE = re.compile(rf"^\s+(input|output|inout|wire)\s+(?:\[(\d+):(\d+)\]\s+)?({IDENT})\s*;\s*$")
+CELL_RE = re.compile(rf"^\s+({IDENT})\s+({IDENT})\s*\(\s*$")
+MODULE_RE = re.compile(rf"module\s+({IDENT})\s*\((.*)\)\s*;", re.DOTALL)
+PORT_RE = re.compile(rf"({IDENT})\s*")
+PIN_RE = re.compile(rf"\.\s*({IDENT})\s*\(((?:\\\S+\s|[^()\\])*)\)\s*")
 SELECT_RE = re.compile(r"^(?:\[(\d+)(?::(\d+))?\])?$")
 NAME_RE = re.compile(r"^([A-Za-z_$][\w$]*)(?:\[(\d+)(?::(\d+))?\])?$")
 CONST_RE = re.compile(r"^(\d+)'([bdh])([0-9a-fxz_]+)$")
@@ -49,7 +53,7 @@ def split_top(expr):
             cur = ""
         else:
             cur += ch
-    if cur.strip():
+    if cur.strip() or out:
         out.append(cur.lstrip())
     return out
 
@@ -87,8 +91,28 @@ def bits_of(expr, ranges):
     return [(name, b) for b in rng]
 
 
-def parse_module(lines):
-    ranges, ports, assigns, cells = {}, [], [], []
+def parse_port_names(header):
+    names = []
+    for port in split_top(header):
+        m = PORT_RE.fullmatch(port)
+        if not m:
+            raise ValueError("cannot read port %r" % port)
+        names.append(m[1].removeprefix("\\"))
+    return names
+
+
+def parse_pins(body):
+    pins = []
+    for connection in split_top(body):
+        m = PIN_RE.fullmatch(connection)
+        if not m:
+            raise ValueError("cannot read pin connection %r" % connection)
+        pins.append((m[1].removeprefix("\\"), m[2]))
+    return pins
+
+
+def parse_module(lines, port_names):
+    ranges, directions, assigns, cells = {}, {}, [], []
     i = 0
     while i < len(lines):
         line = lines[i]
@@ -96,8 +120,7 @@ def parse_module(lines):
         m = DECL_RE.match(line)
         if m:
             d, hi, lo, name = m.groups()
-            name = name.strip()
-            name = name[1:].rstrip() if name.startswith("\\") else name
+            name = name.removeprefix("\\")
             if hi is None:
                 bits = [(name, None)]
             else:
@@ -105,7 +128,7 @@ def parse_module(lines):
                 bits = [(name, b) for b in (range(hi, lo - 1, -1) if hi >= lo else range(hi, lo + 1))]
             ranges[name] = bits
             if d != "wire":
-                ports.append((d, name))
+                directions[name] = d
             continue
         if line.lstrip().startswith("assign "):
             lhs, rhs = line.strip()[7:].rstrip(";").split("=", 1)
@@ -117,16 +140,18 @@ def parse_module(lines):
             continue
         m = CELL_RE.match(line)
         if m:
-            typ = m.group(1)
-            typ = typ[1:].rstrip() if typ.startswith("\\") else typ
+            typ = m[1].removeprefix("\\")
             body = []
-            while not lines[i].startswith("  );"):
+            while lines[i].strip() != ");":
                 body.append(lines[i])
                 i += 1
             i += 1
-            cells.append((typ, re.findall(r"\.(\w+)\(([^()]*)\)", "\n".join(body))))
+            cells.append((typ, parse_pins("\n".join(body))))
             continue
         raise ValueError("cannot read line %r" % line)
+    if len(port_names) != len(directions) or set(port_names) != directions.keys():
+        raise ValueError("module header and port declarations disagree")
+    ports = [(directions[name], name) for name in port_names]
     return ranges, ports, assigns, cells
 
 
@@ -135,20 +160,20 @@ def load(path):
     modules = {}
     i = 0
     while i < len(lines):
-        m = MODULE_RE.match(lines[i])
-        if not m:
-            if lines[i].strip() and not lines[i].startswith("/*"):
-                raise ValueError("cannot read %s:%d" % (path, i + 1))
+        if not lines[i].strip() or lines[i].startswith("/*"):
             i += 1
             continue
         j = i
-        while not lines[j].rstrip().endswith(");"):
+        while not lines[j].rstrip().endswith(";"):
             j += 1
+        m = MODULE_RE.fullmatch("\n".join(lines[i:j + 1]).rstrip())
+        if not m:
+            raise ValueError("cannot read module header at %s:%d" % (path, i + 1))
         k = j + 1
         while not lines[k].startswith("endmodule"):
             k += 1
-        name = m.group(1)
-        modules[name[1:] if name.startswith("\\") else name] = parse_module(lines[j + 1:k])
+        name = m[1].removeprefix("\\")
+        modules[name] = parse_module(lines[j + 1:k], parse_port_names(m[2]))
         i = k + 1
     return modules
 
@@ -187,7 +212,7 @@ class ModuleGraph:
 
 def build(mod):
     ranges, ports, assigns, raw = mod
-    port_bits = {bit: (direction, bit, pos) for direction, name in ports
+    port_bits = {bit: (index, direction, bit, pos) for index, (direction, name) in enumerate(ports)
                  for pos, bit in enumerate(ranges[name])}
     live = set(port_bits)
     cells, counts = [], Counter()
@@ -196,6 +221,9 @@ def build(mod):
         if typ.startswith("sg13g2_"):
             counts[typ] += 1
         if typ in TIES:
+            output = "L_HI" if typ == "sg13g2_tiehi" else "L_LO"
+            if len(pins) != 1 or pins[0][0] != output:
+                raise ValueError("expected one %s connection on %s" % (output, typ))
             bit, = bits_of(pins[0][1], ranges)
             tie_drivers[bit].append(typ)
             continue
@@ -332,4 +360,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except ValueError as exc:
+        sys.exit("cannot compare netlists: %s" % exc)

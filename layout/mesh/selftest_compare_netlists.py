@@ -10,7 +10,7 @@ COMPARATOR = Path(__file__).with_name("compare_netlists.py")
 
 
 class CompareNetlistsTest(unittest.TestCase):
-    def compare(self, old, new, expected):
+    def compare(self, old, new, expected, error=None):
         with tempfile.TemporaryDirectory() as directory:
             paths = [Path(directory, name) for name in ("old.v", "new.v")]
             for path, content in zip(paths, (old, new)):
@@ -18,7 +18,10 @@ class CompareNetlistsTest(unittest.TestCase):
             run = subprocess.run([sys.executable, "-I", COMPARATOR, *paths],
                                  capture_output=True, text=True)
         self.assertEqual(run.returncode, expected, run.stdout + run.stderr)
-        self.assertIn("RESULT:", run.stdout)
+        if error is None:
+            self.assertIn("RESULT:", run.stdout)
+        else:
+            self.assertIn(error, run.stderr)
         return run.stdout
 
     def test_reversed_output_assignment(self):
@@ -55,6 +58,8 @@ endmodule
                                      .replace("L_LO(lo)", "L_HI(lo)"), 1)
         swapped = netlist.replace("L_LO(lo)", "L_LO(hi)").replace("L_HI(hi)", "L_HI(lo)")
         self.compare(netlist, swapped, 1)
+        extra_pin = netlist.replace(".L_LO(lo)", ".L_LO(lo), .unexpected(hi)")
+        self.compare(netlist, extra_pin, 1, error="expected one L_LO connection")
 
     def test_literal_input(self):
         netlist = """module top(y);
@@ -67,6 +72,46 @@ endmodule
 """
         self.compare(netlist, netlist.replace("1'h0", "1'b0"), 0)
         self.compare(netlist, netlist.replace("1'h0", "1'h1"), 1)
+
+    def test_escaped_pin_input(self):
+        netlist = r"""module top(\data(0) , \data(1) , y);
+  input \data(0) ;
+  input \data(1) ;
+  output y;
+  sg13g2_inv_1 gate (
+    .A(\data(0) ),
+    .Y(y)
+  );
+endmodule
+"""
+        self.compare(netlist, netlist.replace(".A(", r".\A ("), 0)
+        self.compare(netlist, netlist.replace(r".A(\data(0) )", r".A(\data(1) )"), 1)
+
+    def test_unsupported_pin_expression(self):
+        netlist = """module top(a, y);
+  input a;
+  output y;
+  sg13g2_inv_1 gate (
+    .A(~(a)), .Y(y)
+  );
+endmodule
+"""
+        self.compare(netlist, netlist, 1, error="cannot read pin connection")
+
+    def test_positional_interface(self):
+        netlist = """module top(a, b,
+ y);
+  input a;
+  input b;
+  output y;
+  sg13g2_inv_1 gate (
+    .A(a),
+    .Y(y)
+  );
+endmodule
+"""
+        self.compare(netlist, netlist.replace("  input a;\n  input b;", "  input b;\n  input a;"), 0)
+        self.compare(netlist, netlist.replace("top(a, b,", "top(b, a,"), 1)
 
     def test_elaborated_counts(self):
         tile = """module tile(out);
