@@ -23,6 +23,21 @@
 
 **Run record** (crew-5 dispatch worker, 2026-12-21). klt 0.10.9 with the klayout 0.30.14 wheel, OpenROAD `26Q3-1510-g6cb3f2b704` (the pinned build, in its container), Yosys `0.67+post` (`b8e7da6f4`), PDK stamp `fetched:0.3.0`. `run.sh --pnr`: 54m36s at a starting load of 2.71 (one-minute load average on `/proc/loadavg` just before the command), of which the detailed router's two passes took 28m32s and 17m55s and the rest is global routing, the merge and the checks. `run.sh --pnr-check` followed at once (starting load 6.90, 15:21 to 16:09 UTC): `klt place-and-route --check` on the committed report exits 0 with `status: match`, and the fresh route produced a GDS byte-identical to the committed stream (sha256 `df586ea3...460a4`, `cmp` equal), with the same 248, 5, 0 iterations and 302,298 um of wire. The committed report is that run's response. The first run's report had recorded `engine_version: null`: klt learns the engine from `openroad -version` under a 5 s budget, which the container wrapper exceeded at a load of 23. The driver now answers that one query with the value `check_pin` just verified and refuses a report that names any other engine, and `--pnr` resumes a run whose stage records are still on disk. Those two driver changes, like the install step's path fix, were made after the last complete driver invocation: the `--pnr-check` invocation was blocked in its route stage while `pnr.sh` was edited, and bash reads a script as it executes it, so its own post-route steps did not run and were run by hand with the same commands (`check_macro_nets.py`, `check_power_grid`, `check_macro_stream.py`, `sanitize.py`, `lint-envelope`, `--check`). A clean end-to-end run of the driver as committed has not been made. A first run on this host with a driver bug that doubled the ring on the north and east sides (die 1780.8 um) converged as well (445, 11, 0) and is not evidence for this die.
 
+**Review verification (2026-12-21).** With klt 0.10.9 and KLayout 0.30.14,
+`mesh/selftest_macro_stream.py` passed all three cases: the committed stream,
+removed east-edge Metal3 pin metal, and swapped instance names. The pinned
+Yosys elaboration contains all 280 named seam pairs among 1,279 terminal
+groups. The generated macro netlist hashes to
+`c01a9ff286bf0f20ade3e9bee3bf294c4cc8cdda52f4b21b9a37df7fa7b0b0d4`, matching the
+committed response. The tile header checksum matches the header at the routed
+tile commit (`9779bd8`), and a header-only mutation in a scratch copy is
+rejected by the mesh generator before netlist creation. `tile/selftest.sh`,
+the artifact checksums, envelope lint, item-2 attestation check and signoff
+verdict check passed. A clean-scratch `mesh/run.sh --pnr-check` attempt exited
+127 at the OpenROAD version probe. This review worker has neither OpenROAD nor
+the pinned PDK. The corrected end-to-end driver and joined RTL/route-DEF/GDS
+check still require a fresh run on the pinned routing worker.
+
 **Item 2.** `klt signoff --attest 2 --input layout/mesh/out/noc_mesh.gds --generator "layout/mesh/run.sh --pnr" --regenerated-hash sha256:<hash of a fresh run> -o manifests/attest/item2.json` reads the committed stream (readable, one non-empty top cell, dbu on grid) and records the regeneration claim (omitting both flags attests the stream alone); `manifests/sg13g2-noc.json` cites the envelope with the stream's own sha256 as `content_hash`, and `klt signoff --manifest manifests/sg13g2-noc.json -o manifests/sg13g2-noc.signoff.json` renders the verdict of record that the signoff workflow re-grades with `--check`.
 
 ## Mesh synthesis: regenerated under klt 0.10.9 (issue #227)
