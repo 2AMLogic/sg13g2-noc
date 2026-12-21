@@ -12,6 +12,11 @@
 #   verification/run.sh mesh                   2 x 2 mesh scoreboard bench (issue #25), DEPTH=4 then DEPTH=1
 #   NEG=NEG_DROP_CREDIT|NEG_CORRUPT|NEG_SKIPSEQ verification/run.sh mesh
 #                                              negative control; exits 1 and names the check
+#   verification/run.sh mesh-gl                the same bench, zero delay, on the committed gate-level
+#                                              netlist (issue #69), DEPTH 4 set only; exit 2 if
+#                                              layout/mesh/check.sh fails or PDK model pins do not match
+#   verification/run.sh mesh-gl --inject-fault negative control; a temp copy of the netlist with one
+#                                              cell type swapped; exits 1 and names the check
 #   verification/run.sh all                    every bench behind a claimed number, then the
 #                                              mesh controls (item-9 cold start); expect_trip()
 #                                              judges each control: exit 1 and a named trip
@@ -28,7 +33,8 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TOOLS="$ROOT/layout/tools.json"
 # pinned-toolchain preamble (die, check_pin, icarus/klt pins) comes from layout/lib.sh;
-# this runner never touches the PDK, so skip its exports
+# the RTL modes never touch the PDK, and the one that does (mesh-gl, for the cell
+# models) resolves PDK_ROOT in its driver, so the PDK exports are skipped
 LAYOUT_LIB_SKIP_PDK=1
 . "$ROOT/layout/lib.sh"
 
@@ -92,6 +98,18 @@ mesh() {
   esac
 }
 
+# mesh-gl: the mesh bench of record, zero delay, on the committed gate-level netlist
+# (issue #69). Not part of `all`: at gate level the DEPTH 4 set alone runs for about
+# twenty minutes, several times the whole RTL cold start (verification/README.md has
+# the measured runtime).
+mesh_gl() {
+  case "${1:-}" in
+    "") cocotb_py "$ROOT/verification/mesh/run_bench.py" --gl ;;
+    --inject-fault) cocotb_py "$ROOT/verification/mesh/run_bench.py" --gl --inject-fault ;;
+    *) die "unknown mesh-gl option '${1:-}'" ;;
+  esac
+}
+
 # mesh_control NEG: the mesh bench under one control's NEG, which stands in for
 # the caller's for that launch alone (dynamic scope) and leaves it untouched.
 mesh_control() {
@@ -115,6 +133,7 @@ case "${1:-}" in
   endpoints-selftest) endpoints_selftest ;;
   router) router ;;
   mesh) mesh ;;
+  mesh-gl) shift; mesh_gl "$@" ;;
   all) all ;;
-  *) echo "usage: $0 endpoints [--neg corrupt|skipseq] | endpoints-selftest | router | mesh | all" >&2; exit 2 ;;
+  *) echo "usage: $0 endpoints [--neg corrupt|skipseq] | endpoints-selftest | router | mesh | mesh-gl [--inject-fault] | all" >&2; exit 2 ;;
 esac

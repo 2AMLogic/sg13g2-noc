@@ -27,8 +27,15 @@ packets per node, drain. Checks, named in every failure message:
                          left the mesh clean
 
 The diagonal-opposite pattern is not one of the generator's three patterns, so the
-bench forces each generator's destination net to the opposite node (ID[3 - n]); no RTL is
-changed. Latency and throughput are simulated, generation to last flit accepted.
+bench pins each generator's destination to the opposite node (ID[3 - n]) over VPI
+(DiagonalPin); no RTL is changed. Latency and throughput are simulated, generation
+to last flit accepted.
+
+The same module runs on the committed gate-level netlist (run_bench.py --gl, issue
+#69). Two things differ there and are handled where they arise: the netlist keeps no
+dst_id net, so the pin falls back to the register the selection reads, and probed
+register state or a logged top-level port can hold X, which is reported as a named
+check instead of raising.
 """
 import json
 import os
@@ -59,11 +66,116 @@ def expected_dst(pattern, n):
     return None
 
 
+def diag_rnd_dst(n):
+    """Smallest rng[15:8] (noc_tgen's rnd_dst) whose uniform pick is node 3 - n.
+
+    With cfg_pattern 0, which the diagonal runs use, noc_tgen takes
+    u1_r = rnd_dst * 3 >> 8 and uni_idx = u1_r >= my_idx ? u1_r + 1 : u1_r, with
+    my_idx = n, and addresses node uni_idx.
+    """
+    for r in range(256):
+        u1 = (r * 3) >> 8
+        if (u1 + 1 if u1 >= n else u1) == 3 - n:
+            return r
+    raise LookupError(f"no rnd_dst sends node {n} to node {3 - n}")
+
+
+def intval(handle):
+    """Handle value as an int, or None while any bit is X or Z.
+
+    At gate level X is data: a fault in the netlist can leave a flop unreset, and
+    nothing has written an unresettable one until the design first does. A probe
+    that raised here would end the run without naming the check that saw it.
+    """
+    try:
+        return int(handle.value)
+    except ValueError:
+        return None
+
+
+class Unknown(Exception):
+    """A top-level port the bench logs from holds X or Z (intval says why that is data)."""
+
+
+def port(dut, name):
+    """Top-level port value as an int; raises Unknown while any bit is X or Z."""
+    v = intval(getattr(dut, name))
+    if v is None:
+        raise Unknown(name)
+    return v
+
+
+def per_node(value, width):
+    """A per-node counter flattened width bits per node, summed over the nodes."""
+    return sum((value >> (width * n)) & ((1 << width) - 1) for n in range(NN))
+
+
+CHECKER_PORTS = set(CHECK_NAMES) | {"err_count"}   # X on these is a [checker] failure; on any other port, [scoreboard]
+
+
+class DiagonalPin:
+    """One generator's destination pinned to the opposite node for a diagonal run.
+
+    The RTL names the selection output dst_id, and the bench forces that net for
+    the run. The committed netlist keeps no dst_id net: the selection is anonymous
+    gate logic, the wires Yosys left behind (rnd_dst, u1_r, u1_p, tr_id) are aliases
+    nothing reads, and cocotb 2 cannot force one bit of a packed vector, so the
+    register the selection reads cannot be pinned bit by bit either. There the whole
+    rng register is forced with its rnd_dst byte [15:8] held at diag_rnd_dst(n), from
+    the start of the run, and re-forced after every falling edge, a release first
+    letting the flop's own update through: everything that samples rng does so at a
+    rising edge, with the forced value in place, so this is what forcing those eight
+    flops would give -- the destination stays pinned and the rest of the LFSR runs
+    free. Bit 7 of the byte takes a force of its own: Yosys rooted that flop's
+    output at u2_r and left rng[15] as an alias, which is what the vector force
+    reaches, not the net the selection reads.
+    """
+
+    def __init__(self, dut, n):
+        tgen = getattr(dut, f"u_tile{n}").u_tgen
+        self.clk = dut.clk
+        self.net = None
+        self.task = None
+        try:
+            self.net = tgen.dst_id
+            self.value = ID[3 - n]
+        except AttributeError:
+            self.rng = tgen.rng
+            self.bit7 = tgen.u2_r
+            self.pin = diag_rnd_dst(n)
+
+    async def _hold(self):
+        while True:
+            self.rng.set(Release())
+            v = intval(self.rng)
+            if v is not None:
+                self.rng.set(Force((v & ~0xFF00) | (self.pin << 8)))
+                self.bit7.set(Force(self.pin >> 7))
+            await FallingEdge(self.clk)
+
+    def start(self):
+        if self.net is not None:
+            self.net.set(Force(self.value))
+        else:
+            self.task = cocotb.start_soon(self._hold())
+
+    def stop(self):
+        if self.net is not None:
+            self.net.set(Release())
+        elif self.task is not None:
+            self.task.cancel()
+            self.task = None
+            self.rng.set(Release())
+            self.bit7.set(Release())
+
+
 class Probe:
-    """Cached handles on the internal registers the credit-conservation check reads."""
+    """Cached handles on the internal registers the credit-conservation check reads,
+    and on each generator's destination selection, which the diagonal runs pin."""
 
     def __init__(self, dut, depth):
         self.depth = depth
+        self.diag = [DiagonalPin(dut, n) for n in range(NN)]
         self.t = []
         for n in range(NN):
             tile = getattr(dut, f"u_tile{n}")
@@ -77,13 +189,16 @@ class Probe:
     def snapshot(self):
         s = []
         for h in self.t:
-            s.append({k: int(v.value) for k, v in h.items()})
+            s.append({k: intval(v) for k, v in h.items()})
         return s
 
     def check(self):
         """Return a failure message, or None. Call at a falling edge (state settled)."""
         d = self.depth
         s = self.snapshot()
+        unknown = [f"node {n} {k}" for n, h in enumerate(s) for k, v in h.items() if v is None]
+        if unknown:
+            return "X/Z on probed register state: " + ", ".join(unknown)
         for n in range(NN):
             x, y = n & 1, n >> 1
             a = s[n]
@@ -127,8 +242,8 @@ async def run_point(dut, probe, *, pattern, rate, length, stall_max, depth, npkt
     dut.rst_n.value = 1
     await FallingEdge(dut.clk)
     if diag:
-        for n in range(NN):
-            getattr(dut, f"u_tile{n}").u_tgen.dst_id.set(Force(ID[3 - n]))
+        for pin in probe.diag:
+            pin.start()
     dut.cfg_run.value = 1
 
     exp_gen = [0 if (pattern == "transpose" and (n & 1) == (n >> 1)) else npkts for n in range(NN)]
@@ -146,95 +261,99 @@ async def run_point(dut, probe, *, pattern, rate, length, stall_max, depth, npkt
     def fail(kind, msg):
         problems.append(f"[{kind}] {msg}")
 
-    while not problems:
-        await FallingEdge(dut.clk)
-        cycle += 1
-        gv = int(dut.gen_valid.value)
-        if gv:
-            gd, gs = int(dut.gen_dst.value), int(dut.gen_seq.value)
-            for n in range(NN):
-                if (gv >> n) & 1:
-                    gen[n].append((cycle, (gd >> (4 * n)) & 15, (gs >> (16 * n)) & 0xFFFF))
-        rv = int(dut.rx_pkt_valid.value)
-        if rv:
-            rs, rd, rq = int(dut.rx_src.value), int(dut.rx_dst.value), int(dut.rx_seq.value)
-            for n in range(NN):
-                if (rv >> n) & 1:
-                    rx[n].append((cycle, (rs >> (4 * n)) & 15, (rd >> (4 * n)) & 15,
-                                  (rq >> (16 * n)) & 0xFFFF))
-        if check_every and cycle % check_every == 0:
-            msg = probe.check()
-            if msg:
-                fail("credit-conservation", f"cycle {cycle}: {msg}")
-                break
-        flits = int(dut.rx_flits.value)
-        n_gen = sum(len(g) for g in gen)
-        n_rx = sum(len(r) for r in rx)
-        outstanding = n_gen - n_rx
-        if flits != prev_flits or outstanding == 0:
-            prev_flits = flits
-            last_progress = cycle
-        if cycle - last_progress > WATCHDOG:
-            fail("watchdog", f"cycle {cycle}: no flit accepted for {WATCHDOG} cycles with "
-                 f"{outstanding} packets outstanding")
-            break
-
-        if not reset_done and cycle == reset_at:
-            if outstanding <= 0 or n_gen == 0:
-                fail("reset", f"reset at cycle {cycle} found no traffic in flight")
-                break
-            dut.rst_n.value = 0
-            for _ in range(3):
-                await FallingEdge(dut.clk)
-            snap = probe.snapshot()
-            msg = probe.check()
-            if msg or any(h["occ"] or h["gov"] or h["pend"] or h["cout"] or h["ov"] or h["qv"] or h["qc"]
-                          for h in snap):
-                fail("reset", f"mesh not clean in reset: {msg or 'buffers or link registers not empty'}")
-                break
-            dut.rst_n.value = 1
-            gen = [[] for _ in range(NN)]
-            rx = [[] for _ in range(NN)]
-            cycle = 0
-            last_progress = 0
-            prev_flits = -1
-            reset_done = True
-            continue
-
-        if gen_done_cycle is None and all(int(dut.gen_count.value) >> (16 * n) & 0xFFFF == exp_gen[n]
-                                          for n in range(NN)):
-            gen_done_cycle = cycle
-            exp_flits = sum(exp_gen) * length
-            bound = drain_bound(exp_flits, stall_max, depth)
-        if gen_done_cycle is not None:
-            if cycle - gen_done_cycle > bound:
-                fail("drain", f"not drained {bound} cycles after injection ended "
-                     f"({outstanding} packets outstanding)")
-                break
-            if int(dut.done.value) == 15 and outstanding == 0:
-                break
-    # let late strobes land (a duplicate would show up here)
-    if not problems:
-        for _ in range(8):
+    try:
+        while not problems:
             await FallingEdge(dut.clk)
-            rv = int(dut.rx_pkt_valid.value)
+            cycle += 1
+            gv = port(dut, "gen_valid")
+            if gv:
+                gd, gs = port(dut, "gen_dst"), port(dut, "gen_seq")
+                for n in range(NN):
+                    if (gv >> n) & 1:
+                        gen[n].append((cycle, (gd >> (4 * n)) & 15, (gs >> (16 * n)) & 0xFFFF))
+            rv = port(dut, "rx_pkt_valid")
             if rv:
-                rs, rd, rq = int(dut.rx_src.value), int(dut.rx_dst.value), int(dut.rx_seq.value)
+                rs, rd, rq = port(dut, "rx_src"), port(dut, "rx_dst"), port(dut, "rx_seq")
                 for n in range(NN):
                     if (rv >> n) & 1:
                         rx[n].append((cycle, (rs >> (4 * n)) & 15, (rd >> (4 * n)) & 15,
                                       (rq >> (16 * n)) & 0xFFFF))
-        msg = probe.check()
-        if msg:
-            fail("credit-conservation", f"after drain: {msg}")
+            if check_every and cycle % check_every == 0:
+                msg = probe.check()
+                if msg:
+                    fail("credit-conservation", f"cycle {cycle}: {msg}")
+                    break
+            flits = port(dut, "rx_flits")
+            n_gen = sum(len(g) for g in gen)
+            n_rx = sum(len(r) for r in rx)
+            outstanding = n_gen - n_rx
+            if flits != prev_flits or outstanding == 0:
+                prev_flits = flits
+                last_progress = cycle
+            if cycle - last_progress > WATCHDOG:
+                fail("watchdog", f"cycle {cycle}: no flit accepted for {WATCHDOG} cycles with "
+                     f"{outstanding} packets outstanding")
+                break
 
-    flags = {k: int(getattr(dut, k).value) for k in CHECK_NAMES}   # 4-bit, one per node
-    err_count = sum((int(dut.err_count.value) >> (16 * n)) & 0xFFFF for n in range(NN))
-    rx_pkts = sum((int(dut.rx_pkts.value) >> (32 * n)) & 0xFFFFFFFF for n in range(NN))
-    rx_flits_total = sum((int(dut.rx_flits.value) >> (32 * n)) & 0xFFFFFFFF for n in range(NN))
+            if not reset_done and cycle == reset_at:
+                if outstanding <= 0 or n_gen == 0:
+                    fail("reset", f"reset at cycle {cycle} found no traffic in flight")
+                    break
+                dut.rst_n.value = 0
+                for _ in range(3):
+                    await FallingEdge(dut.clk)
+                snap = probe.snapshot()
+                msg = probe.check()
+                if msg or any(h["occ"] or h["gov"] or h["pend"] or h["cout"] or h["ov"] or h["qv"] or h["qc"]
+                              for h in snap):
+                    fail("reset", f"mesh not clean in reset: {msg or 'buffers or link registers not empty'}")
+                    break
+                dut.rst_n.value = 1
+                gen = [[] for _ in range(NN)]
+                rx = [[] for _ in range(NN)]
+                cycle = 0
+                last_progress = 0
+                prev_flits = -1
+                reset_done = True
+                continue
+
+            if gen_done_cycle is None and all(port(dut, "gen_count") >> (16 * n) & 0xFFFF == exp_gen[n]
+                                              for n in range(NN)):
+                gen_done_cycle = cycle
+                exp_flits = sum(exp_gen) * length
+                bound = drain_bound(exp_flits, stall_max, depth)
+            if gen_done_cycle is not None:
+                if cycle - gen_done_cycle > bound:
+                    fail("drain", f"not drained {bound} cycles after injection ended "
+                         f"({outstanding} packets outstanding)")
+                    break
+                if port(dut, "done") == 15 and outstanding == 0:
+                    break
+        # let late strobes land (a duplicate would show up here)
+        if not problems:
+            for _ in range(8):
+                await FallingEdge(dut.clk)
+                rv = port(dut, "rx_pkt_valid")
+                if rv:
+                    rs, rd, rq = port(dut, "rx_src"), port(dut, "rx_dst"), port(dut, "rx_seq")
+                    for n in range(NN):
+                        if (rv >> n) & 1:
+                            rx[n].append((cycle, (rs >> (4 * n)) & 15, (rd >> (4 * n)) & 15,
+                                          (rq >> (16 * n)) & 0xFFFF))
+            msg = probe.check()
+            if msg:
+                fail("credit-conservation", f"after drain: {msg}")
+
+        flags = {k: port(dut, k) for k in CHECK_NAMES}   # 4-bit, one per node
+        err_count = per_node(port(dut, "err_count"), 16)
+        rx_pkts = per_node(port(dut, "rx_pkts"), 32)
+        rx_flits_total = per_node(port(dut, "rx_flits"), 32)
+    except Unknown as u:
+        fail("checker" if str(u) in CHECKER_PORTS else "scoreboard", f"cycle {cycle}: X/Z on top-level port {u}")
+        flags, err_count, rx_pkts, rx_flits_total = {}, None, None, None
     if diag:
-        for n in range(NN):
-            getattr(dut, f"u_tile{n}").u_tgen.dst_id.set(Release())
+        for pin in probe.diag:
+            pin.stop()
 
     # ---- scoreboard ----
     if not problems:
@@ -287,7 +406,7 @@ async def run_point(dut, probe, *, pattern, rate, length, stall_max, depth, npkt
     else:
         hot_frac = None
         for k in CHECK_NAMES:
-            if flags[k]:
+            if flags.get(k):      # empty when a port held X (Unknown)
                 problems.append(f"[checker] error flag: {CHECK_TEXT[k]} (err_count {err_count})")
 
     # ---- latency / throughput (simulated) ----
