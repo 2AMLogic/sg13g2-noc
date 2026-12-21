@@ -156,6 +156,11 @@
             "inventory_schema_version": null,
             "check_count": 3,
             "passed_count": 3
+          },
+          "regeneration": {
+            "generator": "layout/mesh/run.sh --pnr",
+            "regenerated_hash": "sha256:df586ea3afe6983b9e6319c5d5c15212ddfd5ad4254dca779b562132793460a4",
+            "executed_by_klt": false
           }
         }
       }
