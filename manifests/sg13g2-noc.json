@@ -25,6 +25,10 @@
     "10": {
       "file": "evidence/item10.json",
       "content_hash": "sha256:ef98f61325263470c50b6c5d43c9d0105b99064cd8bf12a7961887f06affaeaf"
+    },
+    "2": {
+      "file": "manifests/attest/item2.json",
+      "content_hash": "sha256:df586ea3afe6983b9e6319c5d5c15212ddfd5ad4254dca779b562132793460a4"
     }
   }
 }

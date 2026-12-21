@@ -1,13 +1,16 @@
 # Reserve site rows in the peripheral ring and land the tile's TopMetal2 supplies.
-set cells [file join $::env(PDK_ROOT) $::env(PDK) libs.ref sg13g2_stdcell]
+# The driver macro_inputs.py writes sets cells, netlist, lef, placements, die,
+# core and out_dir before sourcing this file: the worker's openroad is a container
+# wrapper that mounts only the working directory, the PDK and the scratch
+# directory, so nothing is passed through the environment.
 read_liberty [file join $cells lib sg13g2_stdcell_typ_1p20V_25C.lib]
 read_lef [file join $cells lef sg13g2_tech.lef]
 read_lef [file join $cells lef sg13g2_stdcell.lef]
-read_lef $::env(TILE_LEF)
-read_verilog $::env(MESH_NETLIST)
+read_lef $lef
+read_verilog $netlist
 link_design noc_mesh
-initialize_floorplan -die_area {0 0 1747.2 1747.2} -core_area {4 4 1743.2 1743.2} -site CoreSite
-foreach {inst x y orientation} $::env(MESH_PLACEMENTS) {
+initialize_floorplan -die_area $die -core_area $core -site CoreSite
+foreach {inst x y orientation} $placements {
     place_macro -macro_name $inst -location [list $x $y] -orientation $orientation -exact
 }
 cut_rows -halo_width_x 0 -halo_width_y 0
@@ -27,7 +30,7 @@ foreach layer {TopMetal1 TopMetal2} {
 }
 add_pdn_connect -grid grid -layers {Metal1 TopMetal1}
 add_pdn_connect -grid grid -layers {TopMetal1 TopMetal2}
-foreach {inst x y orientation} $::env(MESH_PLACEMENTS) {
+foreach {inst x y orientation} $placements {
     define_pdn_grid -macro -name macro_$inst -voltage_domains CORE -instances $inst \
         -halo {0 0 0 0} -grid_over_boundary
     add_pdn_connect -grid macro_$inst -layers {TopMetal1 TopMetal2}
@@ -35,4 +38,4 @@ foreach {inst x y orientation} $::env(MESH_PLACEMENTS) {
 pdngen
 check_power_grid -net VDD -floorplanning
 check_power_grid -net VSS -floorplanning
-write_def floorplan.def
+write_def [file join $out_dir floorplan.def]

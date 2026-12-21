@@ -5,6 +5,12 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tile"))
+from check_abut import DATA_W, pin_name  # noqa: E402
+
+LINK_PINS = {pin_name("out", role, d): pin_name("in", role, (d + 2) % 4)
+             for d in range(4) for role in ["valid", "last"] + [f"data{k}" for k in range(DATA_W)] + ["cr"]}
+
 
 def rtl_nets(design):
     mesh = design["modules"]["noc_mesh"]
@@ -30,11 +36,20 @@ def rtl_nets(design):
     return Counter(frozenset(terminals) for terminals in nets.values() if len(terminals) > 1)
 
 
+def is_link(terminals):
+    # An inter-tile link is the sender's out pin on edge d against the receiver's in
+    # pin on edge (d+2)%4 of another tile (decision 0003): two touching pins, no wire.
+    by_pin = {pin: inst for inst, pin in terminals}
+    return len(terminals) == 2 and any(
+        LINK_PINS.get(pin) in by_pin and by_pin[LINK_PINS[pin]] != inst for pin, inst in by_pin.items())
+
+
 def def_nets(text):
     ties = {}
     for instance, kind in re.findall(r"^\s*- (\S+) sg13g2_tie(hi|lo)\s", text, re.MULTILINE):
         ties[instance] = ("L_HI", "1") if kind == "hi" else ("L_LO", "0")
     nets = Counter()
+    unwired = Counter()
     section = re.search(r"^NETS \d+ ;\n(.*?)^END NETS$", text, re.MULTILINE | re.DOTALL)
     if not section:
         raise ValueError("missing DEF NETS section")
@@ -49,14 +64,22 @@ def def_nets(text):
             else:
                 terminals.append((instance, pin))
         if len(terminals) > 1:
-            nets[frozenset(terminals)] += 1
-    return nets
+            net = frozenset(terminals)
+            nets[net] += 1
+            if not re.search(r"\+\s+(ROUTED|FIXED|COVER|NOSHIELD)\b", entry):
+                unwired[net] += 1
+    return nets, unwired
 
 
 if __name__ == "__main__":
     expected = rtl_nets(json.loads(Path(sys.argv[1]).read_text()))
-    actual = def_nets(Path(sys.argv[2]).read_text())
+    actual, unwired = def_nets(Path(sys.argv[2]).read_text())
     if actual != expected:
         sys.exit(f"DEF net mismatch: missing {list((expected - actual).elements())[:2]}, "
                  f"unexpected {list((actual - expected).elements())[:2]}")
-    print(f"{actual.total()} multi-terminal signal nets match the RTL, including constant drivers")
+    links = {net for net in actual.elements() if is_link(net)}
+    if not links or unwired != Counter(links):
+        sys.exit(f"nets without wire are not exactly the inter-tile links: "
+                 f"{list((unwired - Counter(links)).elements())[:2]} vs {len(links)} links")
+    print(f"{actual.total()} multi-terminal signal nets match the RTL, including constant drivers; "
+          f"the {sum(unwired.values())} nets without wire are exactly the abutting inter-tile links")

@@ -19,7 +19,8 @@
 #         layout/mesh/run.sh --pnr-check  rebuild in scratch and compare to committed artifacts
 # Needs:  yosys at the version in layout/tools.json; uvx (klt is fetched at the pinned version, never
 #         installed); jq. --sta additionally needs openroad at its pinned version, the pinned PDK
-#         under PDK_ROOT and python3, but not yosys. PDK_ROOT defaults to ~/share/pdk.
+#         under PDK_ROOT and python3, but not yosys. --pnr and --pnr-check need all of them, plus
+#         the committed tile views in layout/tile/out/. PDK_ROOT defaults to ~/share/pdk.
 #         A synthesis takes minutes.
 # For the fast hash-only freshness test see layout/mesh/check.sh.
 set -u

@@ -61,10 +61,22 @@ def generate(work):
     macros = request["macros"]
     placements = " ".join(f"{m['instance']} {m['x_um']} {m['y_um']} {m['orientation']}"
                           for m in macros)
-    env = dict(os.environ, MESH_NETLIST=str(netlist), TILE_LEF=str(REQ / macros[0]["lef"]),
-               MESH_PLACEMENTS=placements)
-    subprocess.run(["openroad", "-no_init", "-exit", MESH / "macro_floorplan.tcl"],
-                   cwd=work, env=env, check=True)
+    cells = Path(os.environ["PDK_ROOT"]) / os.environ["PDK"] / "libs.ref" / request["pdk"]["cell_library"]
+    lef = (REQ / macros[0]["lef"]).resolve()
+    size = re.search(r"^\s*SIZE ([\d.]+) BY ([\d.]+) ;", lef.read_text().split("PIN", 1)[0], re.MULTILINE)
+    width, height = map(float, size.groups())
+    ring = macros[0]["x_um"]
+    die_x = max(m["x_um"] + width for m in macros) + ring
+    die_y = max(m["y_um"] + height for m in macros) + ring
+    driver = work / "floorplan.tcl"
+    driver.write_text(
+        f"set cells {{{cells}}}\nset netlist {{{netlist}}}\nset lef {{{lef}}}\n"
+        f"set placements {{{placements}}}\nset out_dir {{{work}}}\n"
+        f"set die {{0 0 {die_x:g} {die_y:g}}}\nset core {{4 4 {die_x - 8:g} {die_y - 8:g}}}\n"
+        f"source {{{MESH / 'macro_floorplan.tcl'}}}\n")
+    # openroad is a container wrapper mounting only its working directory: run it
+    # from the repository root so every path above is visible inside the container.
+    subprocess.run(["openroad", "-no_init", "-exit", str(driver)], cwd=ROOT, check=True)
     full = (work / "floorplan.def").read_text()
     # place_macro must receive unplaced instances. Track generation and signal
     # connectivity also belong to klt. Retain the via definitions, ports and
