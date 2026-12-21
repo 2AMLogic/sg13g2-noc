@@ -31,11 +31,18 @@ if [ "$1" = --pnr-check ]; then
   klt place-and-route "$request" --check "$report"
 fi
 resume=()
-if [ "$1" = --pnr ] && ls "$stage"/*.commit.json >/dev/null 2>&1; then
-  # Reuse the stages whose commit records still match their inputs; --pnr-check is always fresh.
+# klt 0.10.9 keys its floorplan checkpoint on the DEF path. Bind these
+# stage records to the generated DEF bytes as well, including across retries.
+floorplan="${request%/*}/$(jq -er '.floorplan.def_path' "$request")"
+floorplan_sha=$(sha256sum < "$floorplan" | cut -d' ' -f1)
+stamp="$stage/floorplan-def.sha256"
+if [[ "$1" = --pnr && -f "$stamp" && "$(<"$stamp")" = "$floorplan_sha" ]] &&
+   compgen -G "$stage/*.commit.json" >/dev/null; then
   resume=(--resume)
 else
   rm -rf "$stage"
+  mkdir -p "$stage"
+  printf '%s\n' "$floorplan_sha" > "$stamp"
 fi
 
 # klt learns the engine from `openroad -version` under a 5 s budget, which the worker's
@@ -76,18 +83,39 @@ else
   mkdir -p "$mesh/out"
   pending="$(mktemp -d "$work/install.XXXXXX")"
   trap 'rm -rf "$pending"' EXIT
-  cp "$result" "$pending/report"
+  cp "$result" "$pending/place-and-route.json"
   cp "$stage/noc_mesh.gds" "$pending/noc_mesh.gds"
   ( cd "$pending" && sha256sum noc_mesh.gds > SHA256SUMS )
-  if [[ -f "$report" ]]; then ln "$report" "$pending/previous-report"; fi
-  mv -T "$pending/report" "$report"
-  if ! mv -T "$pending/noc_mesh.gds" "$artifact"; then
-    if [[ -f "$pending/previous-report" ]]; then
-      mv -T "$pending/previous-report" "$report"
-    else
-      rm -f "$report"
+  targets=("$report" "$artifact" "$mesh/out/SHA256SUMS")
+  mkdir "$pending/previous"
+  for dest in "${targets[@]}"; do
+    if [[ -e "$dest" || -L "$dest" ]]; then
+      ln -T "$dest" "$pending/previous/${dest##*/}"
     fi
-    die "could not install $artifact"
-  fi
-  mv -T "$pending/SHA256SUMS" "$mesh/out/SHA256SUMS"
+  done
+
+  rollback_install() {
+    local dest name failed=0
+    for dest in "${targets[@]}"; do
+      name=${dest##*/}
+      # A missing staged file means its rename completed.
+      [[ -e "$pending/$name" ]] && continue
+      if [[ -e "$pending/previous/$name" || -L "$pending/previous/$name" ]]; then
+        mv -T "$pending/previous/$name" "$dest" || failed=1
+      else
+        rm -f "$dest" || failed=1
+      fi
+    done
+    if (( failed )); then
+      echo "Could not restore every mesh output. Backups are in $pending/previous" >&2
+    else
+      rm -rf "$pending"
+    fi
+  }
+  trap 'exit 1' HUP INT TERM
+  trap rollback_install EXIT
+  for dest in "${targets[@]}"; do
+    mv -T "$pending/${dest##*/}" "$dest"
+  done
+  trap 'rm -rf "$pending"' EXIT
 fi
