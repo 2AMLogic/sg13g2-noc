@@ -12,19 +12,18 @@ decision 0003):
     lk_out_*[d] <-> lk_in_*[(d+2)%4]    cr_out[d] <-> cr_in[(d+2)%4]
 From the response, a pin is where klt read it back from the DEF (pins[]:
 edge, x_um, y_um, layer). From the LEF, a pin is its MACRO PIN block: the
-edge is the die boundary its rectangles touch and the coordinate the centre of
-those rectangles along it, so the abstract the mesh places is checked on its
-own geometry. Exits 1 on any misaligned, missing, wrongly placed or
-duplicate-slot pin.
+link pin must have one distinct, positive-area layer/rectangle touching its
+edge. Repeated copies of that shape are common in the generated LEF. Compare
+its exact centre along the edge, so two aligned pins overlap on that layer.
+Exits 1 on any misaligned, missing, wrongly placed or duplicate-slot pin.
 """
 import json
-import re
 import sys
+from decimal import Decimal, InvalidOperation
 
 EDGES = ("north", "east", "south", "west")
 OPP = {"north": "south", "south": "north", "east": "west", "west": "east"}
 DATA_W = 32
-RECT = re.compile(r"RECT\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)")
 
 
 def pin_name(kind, role, d):
@@ -37,53 +36,64 @@ def pin_name(kind, role, d):
 
 
 def lef_pins(path):
-    """name -> {name, edge, x_um, y_um, layer} for every PIN of the MACRO."""
-    pins, size = {}, None
-    name, layer, rects = None, None, []
-
-    def close():
-        if name is None:
-            return
-        w, h = size
-        edges = set()
-        for x1, y1, x2, y2 in rects:
-            if x1 <= 1e-4:
-                edges.add("west")
-            if x2 >= w - 1e-4:
-                edges.add("east")
-            if y1 <= 1e-4:
-                edges.add("south")
-            if y2 >= h - 1e-4:
-                edges.add("north")
-        unique = sorted(set(rects))
-        pins[name] = {"name": name, "edge": edges.pop() if len(edges) == 1 else "/".join(sorted(edges)),
-                      "x_um": sum(r[0] + r[2] for r in unique) / (2 * len(unique)),
-                      "y_um": sum(r[1] + r[3] for r in unique) / (2 * len(unique)),
-                      "layer": layer}
-
+    """Read the rectangular link pins emitted by klt lef-abstract."""
+    pins = {}
+    size = None
+    name = None
     with open(path, encoding="utf-8") as f:
         for line in f:
+            if line.startswith("  OBS"):
+                break
             if line.startswith("  SIZE "):
                 w, h = line.split()[1:5:2]
-                size = (float(w), float(h))
+                size = Decimal(w), Decimal(h)
             elif line.startswith("  PIN "):
-                close()
-                name, layer, rects = line.split()[1], None, []
+                pin = line.split()[1]
+                name = pin if pin.startswith(("lk_", "cr_")) else None
+                shapes = set()
+                layer = None
+                in_port = False
             elif name is not None:
-                if line.startswith("  END "):
-                    close()
+                fields = line.split()
+                if not fields:
+                    continue
+                if fields == ["PORT"]:
+                    in_port = True
+                    layer = None
+                elif fields == ["END"]:
+                    in_port = False
+                elif in_port and fields[0] == "LAYER" and len(fields) == 3:
+                    layer = fields[1]
+                elif in_port and fields[0] == "RECT" and len(fields) == 6 and layer:
+                    shapes.add((layer, *map(Decimal, fields[1:5])))
+                elif in_port:
+                    raise ValueError(f"{name}: unsupported PORT geometry {fields[0]}")
+                elif fields == ["END", name]:
+                    if len(shapes) != 1:
+                        raise ValueError(f"{name}: expected one distinct layer/rectangle, found {len(shapes)}")
+                    layer, x1, y1, x2, y2 = shapes.pop()
+                    if size is None or not (0 <= x1 < x2 <= size[0] and 0 <= y1 < y2 <= size[1]):
+                        raise ValueError(f"{name}: invalid rectangle or macro SIZE")
+                    edges = [e for e, touches in zip(EDGES, (y2 == size[1], x2 == size[0], y1 == 0, x1 == 0))
+                             if touches]
+                    pins[name] = {"name": name, "edge": "/".join(edges), "layer": layer,
+                                  "x_um": (x1 + x2) / 2, "y_um": (y1 + y2) / 2}
                     name = None
-                elif line.lstrip().startswith("LAYER ") and layer is None:
-                    layer = line.split()[1]
-                else:
-                    rects += [tuple(float(v) for v in m) for m in RECT.findall(line)]
     return pins
 
 
 def main(argv):
-    # LEF coordinates carry four decimals, so its pairs are compared on that grid.
-    tol = 1e-4 if argv[0] == "--lef" else 1e-6
-    pins = lef_pins(argv[1]) if argv[0] == "--lef" else {p["name"]: p for p in json.load(open(argv[0]))["pins"]}
+    if argv[0] == "--lef":
+        try:
+            pins = lef_pins(argv[1])
+        except (ValueError, InvalidOperation) as exc:
+            print(f"MISALIGNED: {exc}")
+            return 1
+        tol = 0
+    else:
+        with open(argv[0], encoding="utf-8") as f:
+            pins = {p["name"]: p for p in json.load(f)["pins"]}
+        tol = 1e-6
     roles = ["valid", "last"] + [f"data{k}" for k in range(DATA_W)] + ["cr"]
     errs, n = [], 0
     slots = {}
