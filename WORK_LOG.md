@@ -8,6 +8,11 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-21
+
+- **PR #228**: build: repin klt to 0.10.9 and commit the batch-routed tile GDS, LEF
+- **Issue #45** (closed): T1 item 2 (layout) part b: one-tile place-and-route and LEF abstract
+
 ### 2026-12-17
 
 - **PR #224**: Bump Repo Skills 0.26.1 -> 0.29.20
@@ -208,15 +213,3 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 - **Issue #19** (closed): RTL: traffic generator and checker endpoints with the section 5 scoreboard, verified in loopback (T1 items 1, 9)
 - **PR #21**: feat: add noc_router RTL with isolated cocotb bench
 - **Issue #18** (closed): RTL: 5-port wormhole XY router with credit flow control, plus an isolated-router cocotb bench (T1 items 1, 9)
-
-### 2026-10-21
-
-- **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #11**: docs(readme): mark the target spec ratified
-- **PR #6**: docs(spec): draft target spec, deadlock argument and decision records
-- **Issue #2** (closed): Draft and ratify the target spec
-- **PR #7**: ci: add signoff workflow, block manifest and T1 verdict of record
-- **Issue #5** (closed): T1 item 10: add CI and a klt signoff block manifest as the verdict of record

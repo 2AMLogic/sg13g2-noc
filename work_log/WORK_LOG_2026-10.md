@@ -2,6 +2,17 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-21
+
+- **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
+
+### 2026-10-20
+
+- **PR #11**: docs(readme): mark the target spec ratified
+- **PR #6**: docs(spec): draft target spec, deadlock argument and decision records
+- **Issue #2** (closed): Draft and ratify the target spec
+- **PR #7**: ci: add signoff workflow, block manifest and T1 verdict of record
+- **Issue #5** (closed): T1 item 10: add CI and a klt signoff block manifest as the verdict of record
 ### 2026-10-17
 
 - **PR #8**: feat(layout): pin SG13G2 PDK and toolchain, add synth-to-STA smoke runner
