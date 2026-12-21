@@ -73,11 +73,14 @@
         "exit_status": 0,
         "passed": true
       }
-    ]
+    ],
+    "description": "2 x 2 mesh RTL and its Yosys gate-level netlist on sg13g2_stdcell (issue #24)"
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {

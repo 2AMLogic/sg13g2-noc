@@ -28,12 +28,17 @@ printf '// src 0\nmodule s0(input a, output y);\n  assign y = a;\nendmodule\n' >
 printf '// src 1\nmodule s1(input a, output y);\n  assign y = ~a;\nendmodule\n' > "$T/s1.v"
 printf '// src I\nmodule s1(input a, output y);\n  assign y = ~a;\nendmodule\n' > "$T/s1-edited.v"   # one byte, in a comment: the netlist would not move
 
-klt_input_hash() { # files -> what klt 0.9.1 synthesize records as provenance.input.content_hash
-  # _provenance._combined_content_hash: sha256 over the sources' hex digests, sorted by
-  # path and joined with no separator; content only, so it is the same on every host.
-  local f
-  for f in $(printf '%s\n' "$@" | LC_ALL=C sort); do sha256sum "$f" | cut -d' ' -f1; done | tr -d '\n' \
-    | sha256sum | sed 's/^/sha256:/; s/ .*//'
+klt_input_hash() { # order files -> what klt synthesize records as provenance.input.content_hash
+  # _provenance.combined_content_hash: sha256 over the sources' hex digests joined with no
+  # separator; content only, so it is the same on every host. order=path sorts the digests
+  # by source path, as every klt release through 0.10.0 recorded it (the committed 0.9.1
+  # report, klayout-tools#9738); order=digest sorts the digests themselves (klayout-tools
+  # #9036), as 0.10.9 records it. Same bytes, two digests: the two assertions below are
+  # what shows the RTL did not change between the two baselines.
+  local order="$1" f; shift
+  for f in "$@"; do printf '%s\t%s\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$f"; done \
+    | if [ "$order" = path ]; then LC_ALL=C sort -t "$(printf '\t')" -k2; else LC_ALL=C sort; fi \
+    | cut -f1 | tr -d '\n' | sha256sum | sed 's/^/sha256:/; s/ .*//'
 }
 envelope() { # out content_hash [parameter]
   jq -n --arg h "$2" --argjson p "${3:-1}" \
@@ -58,13 +63,15 @@ expect_fail() { # description message-substring netlist fresh committed sidecar
 }
 
 # The envelope model is klt's: the hash it computes over the committed request's own
-# sources is the one the committed report records.
+# sources is the one each committed report records.
 req_dir="$ROOT/layout/tile/requests"
 sources=()
 while read -r s; do sources+=("$(cd "$req_dir/$(dirname "$s")" && pwd)/$(basename "$s")"); done \
   < <(jq -r '.sources[]' "$req_dir/synthesize.json")
-assert "input hash model reproduces the committed report's provenance.input.content_hash" \
-  test "$(klt_input_hash "${sources[@]}")" = "$(jq -r .provenance.input.content_hash "$ROOT/layout/tile/reports/synthesize-klt0.9.1-src-only.json")"
+assert "input hash model reproduces the 0.9.1 report's provenance.input.content_hash (digests in path order)" \
+  test "$(klt_input_hash path "${sources[@]}")" = "$(jq -r .provenance.input.content_hash "$ROOT/layout/tile/reports/synthesize-klt0.9.1-src-only.json")"
+assert "input hash model reproduces the 0.10.9 report's provenance.input.content_hash (digests sorted), the gate's baseline" \
+  test "$(klt_input_hash digest "${sources[@]}")" = "$(jq -r .provenance.input.content_hash "$ROOT/layout/tile/reports/synthesize-klt0.10.9-src-only.json")"
 assert "committed sidecar is one 64-hex sha256" grep -qx -E '[0-9a-f]{64}' "$ROOT/layout/tile/reports/netlist-body.sha256"
 
 # The banner: the whole-file hash moves with the yosys build, the body hash does not.
@@ -73,9 +80,9 @@ assert "whole-file hashes differ across yosys builds" \
 assert "body hashes agree across yosys builds" \
   test "$(netlist_body_sha256 "$T/gnu.v")" = "$(netlist_body_sha256 "$T/clang.v")"
 
-envelope "$T/env-ok.json" "$(klt_input_hash "$T/s0.v" "$T/s1.v")"
-envelope "$T/env-rtl.json" "$(klt_input_hash "$T/s0.v" "$T/s1-edited.v")"
-envelope "$T/env-param.json" "$(klt_input_hash "$T/s0.v" "$T/s1.v")" 2
+envelope "$T/env-ok.json" "$(klt_input_hash digest "$T/s0.v" "$T/s1.v")"
+envelope "$T/env-rtl.json" "$(klt_input_hash digest "$T/s0.v" "$T/s1-edited.v")"
+envelope "$T/env-param.json" "$(klt_input_hash digest "$T/s0.v" "$T/s1.v")" 2
 netlist_body_sha256 "$T/gnu.v" > "$T/body-ok.sha256"
 netlist_body_sha256 "$T/no-banner.v" > "$T/body-no-banner.sha256"
 netlist_body_sha256 "$T/edited.v" > "$T/body-edited.sha256"

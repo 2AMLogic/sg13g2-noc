@@ -31,7 +31,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:b466eebc739055a884d47267253c3ba52a83a420818da937adbdf8dd32608641"
+        "content_hash": "sha256:997e54b4055da9738cb4539ad7d0d1c27c0b2a7fd030353dadad94b69d5c97e1"
       },
       {
         "check": "command",
@@ -74,11 +74,14 @@
         "passed": true,
         "local_only": true
       }
-    ]
+    ],
+    "description": "Repo hygiene for sg13g2-noc: README, license and CI workflow exist; the CI-runnable JSON and shell syntax checks pass; the endpoints negative-control self-test is run locally by the attester."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {

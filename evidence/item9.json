@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 13/13 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 23/23 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 13,
-    "passed_count": 13,
+    "check_count": 23,
+    "passed_count": 23,
     "checks": [
       {
         "check": "present",
@@ -96,6 +96,76 @@
         "local_only": true
       },
       {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/bench_vocab.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/endpoints/loopback.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/endpoints/run_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/endpoints/test_endpoints.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/lib_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/mesh/run_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/mesh/test_mesh.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/router/runner.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/router/test_noc_router.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -111,14 +181,17 @@
         "value": {
           "cocotb": "2.0.1",
           "icarus": "Icarus Verilog version 13.0 (stable) (v13_0)",
-          "klayout-tools": "0.9.1"
+          "klayout-tools": "0.10.9"
         }
       }
-    ]
+    ],
+    "description": "Every testbench behind a claimed number for sg13g2-noc: the endpoints loopback (#19), the isolated router (#18) and the 2 x 2 mesh (#25) cocotb benches, each with negative controls, run from one cold-start command. The three drivers share verification/lib_bench.py, which owns the cocotb-launch invariants every bench must get right, and the two endpoint-side benches share verification/common/bench_vocab.py, which owns the scoreboard vocabulary they must agree on -- the checker's flag names and text, the sweep grid, and the derived bounds. The pins repeat layout/pdk.json and layout/tools.json; verification/run.sh refuses a tool that differs from layout/tools.json."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -126,7 +199,7 @@
         "path": "attest/item9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:d605217df6af58a404e62bf8aa3d5591061721e4bb276ece8ef02316c168a087"
+      "content_hash": "sha256:5b55cc09a353545650069d4c03298db52d19410916985adbc13b1613b309b97e"
     }
   }
 }
