@@ -80,6 +80,7 @@ mkdir -p "$OUT" "$REP"
 python3 -I "$TILE/gen_request.py" > "$REQ/place-and-route.json" || die "gen_request.py failed"
 
 # --- netlist: re-synthesize and gate the exact file the request will upload ---
+sha256sum -c "$REP/synthesis-headers.sha256" || die "tile synthesis header differs from the master baseline"
 if [ "$fresh" = 1 ]; then rm -rf "$REQ/.klt/place-and-route"; fi
 rm -rf "$REQ/.klt/synthesize"
 klt synthesize "$REQ/synthesize.json" --format json > "$WORK/synth.json" || { cat "$WORK/synth.json" >&2; die "klt synthesize failed"; }

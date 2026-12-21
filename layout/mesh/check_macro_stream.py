@@ -1,13 +1,17 @@
 """Check the streamed mesh: four R0 tile sites at the 840 um pitch, aligned link seams and supplies."""
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import klayout.db as kdb
 from klayout_tools.decks import get_extraction_deck
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tile"))
-from check_abut import DATA_W, EDGES, OPP, pin_name  # noqa: E402
+from check_abut import lef_pins  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_macro_nets import checked_links, mesh_links  # noqa: E402
 
 
 def check_supplies(layout, mesh, tile, transforms):
@@ -45,81 +49,76 @@ def check_supplies(layout, mesh, tile, transforms):
             raise ValueError(f"tile at {transform} is disconnected from mesh supplies")
 
 
-def lef_header(path):
-    """The macro's SIZE and its link pins' one rectangle each, read before the OBS section."""
-    pins = {}
-    size = None
-    name = layer = None
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("  OBS"):
-                break
-            fields = line.split()
-            if fields[:1] == ["SIZE"]:
-                size = tuple(map(float, fields[1:5:2]))
-            elif fields[:1] == ["PIN"]:
-                name = fields[1] if fields[1].startswith(("lk_", "cr_")) else None
-            elif name is not None and fields[:1] == ["LAYER"]:
-                layer = fields[1]
-            elif name is not None and fields[:1] == ["RECT"]:
-                rect = (layer, *map(float, fields[1:5]))
-                if name in pins and pins[name] != rect:
-                    raise ValueError(f"{name}: more than one rectangle in the LEF")
-                pins[name] = rect
-            elif name is not None and fields[:2] == ["END", name]:
-                if name not in pins:
-                    raise ValueError(f"{name}: no rectangle in the LEF")
-                name = None
-    if size is None:
-        raise ValueError("missing SIZE in the tile LEF")
-    return size, pins
+def named_tiles(mesh, tile, macros, dbu):
+    expected = {m["instance"]: kdb.Trans(round(m["x_um"] / dbu), round(m["y_um"] / dbu))
+                for m in macros}
+    if len(macros) != 4 or len(expected) != 4 or any(m["orientation"] != "R0" for m in macros):
+        raise ValueError("expected four distinct R0 macros in the request")
+
+    placed = {}
+    for ref in mesh.each_inst():
+        if ref.cell != tile:
+            continue
+        # The streamed DEF instance name is GDS property 1 on its SREF.
+        name = ref.property(1)
+        if name in placed or ref.is_regular_array() or ref.is_complex() or ref.trans != expected.get(name):
+            raise ValueError(f"unexpected GDS placement for {name}: {ref.cplx_trans}, expected {expected.get(name)}")
+        placed[name] = ref.trans
+    if placed != expected:
+        raise ValueError(f"GDS tile instances differ from the request: {placed}")
+    return placed
 
 
-def check_seams(pins, macros, size):
-    origins = {(m["x_um"], m["y_um"]) for m in macros}
-    roles = ["valid", "last"] + [f"data{k}" for k in range(DATA_W)] + ["cr"]
-    edge_of = {"east": size[0], "west": 0.0, "north": size[1], "south": 0.0}
-    pairs = 0
-    for m in macros:
-        x, y = m["x_um"], m["y_um"]
-        for edge, neighbour in (("east", (round(x + size[0], 3), y)), ("north", (x, round(y + size[1], 3)))):
-            if neighbour not in origins:
-                continue
-            d = EDGES.index(edge)
-            cross = (2, 4) if edge == "east" else (1, 3)
-            ends = (3, 1) if edge == "east" else (4, 2)
-            for kind, other in (("out", "in"), ("in", "out")):
-                for role in roles:
-                    a, b = pins[pin_name(kind, role, d)], pins[pin_name(other, role, (d + 2) % 4)]
-                    if not (a[0] == b[0] and a[ends[0]] == edge_of[edge] and b[ends[1]] == edge_of[OPP[edge]]
-                            and (a[cross[0]], a[cross[1]]) == (b[cross[0]], b[cross[1]])):
-                        raise ValueError(f"{edge} seam of {m['instance']}: {pin_name(kind, role, d)} {a} "
-                                         f"does not abut {pin_name(other, role, (d + 2) % 4)} {b}")
-                    pairs += 1
-    return pairs
+def check_seams(layout, tile, placed, pins, links):
+    deck = get_extraction_deck("sg13g2")
+    metals = {"Metal2": deck.metals[1], "Metal3": deck.metals[2]}
+    dbu = Decimal(str(layout.dbu))
+    pitch = round(840 / dbu)
+    neighbours = {"east": (pitch, 0), "north": (0, pitch), "west": (-pitch, 0), "south": (0, -pitch)}
+    rectangles = {}
+    for name, pin in pins.items():
+        layer = layout.find_layer(*metals[pin["layer"]])
+        box = kdb.Box(*(round(coord / dbu) for coord in pin["rect_um"]))
+        if layer is None:
+            raise ValueError(f"tile GDS lacks {pin['layer']} for {name}")
+        metal = kdb.Region(tile.begin_shapes_rec_overlapping(layer, box))
+        if not (kdb.Region(box) - metal).is_empty():
+            raise ValueError(f"tile GDS does not cover {name} on {pin['layer']} at {box}")
+        rectangles[name] = box
+
+    count = 0
+    for terminals in links:
+        (inst_a, pin_a), (inst_b, pin_b) = sorted(terminals)
+        edge = pins[pin_a]["edge"]
+        delta = placed[inst_b].disp - placed[inst_a].disp
+        a = placed[inst_a] * rectangles[pin_a]
+        b = placed[inst_b] * rectangles[pin_b]
+        seam = a & b
+        if edge in ("east", "west"):
+            aligned = seam.width() == 0 and seam.height() == a.height() == b.height()
+        else:
+            aligned = seam.height() == 0 and seam.width() == a.width() == b.width()
+        if neighbours[edge] != (delta.x, delta.y) or pins[pin_a]["layer"] != pins[pin_b]["layer"] or not aligned:
+            raise ValueError(f"disconnected seam: {inst_a}/{pin_a} at {a} and {inst_b}/{pin_b} at {b}")
+        count += 1
+    return count
 
 
-def check(path, lef, request):
+def check(path, lef, request, links=None):
     layout = kdb.Layout()
     layout.read(path)
     mesh, tile = layout.cell("noc_mesh"), layout.cell("noc_tile")
     if mesh is None or tile is None or not any(tile.each_inst()) or mesh != layout.top_cell():
         raise ValueError("missing mesh or populated tile master in GDS")
-    dbu = layout.dbu
-    macros = request["macros"]
-    expected = sorted((round(m["x_um"] / dbu), round(m["y_um"] / dbu)) for m in macros)
-    transforms = [trans for ref in mesh.each_inst() if ref.cell == tile
-                  for trans in ref.cell_inst.each_trans()]
-    if sorted((trans.disp.x, trans.disp.y) for trans in transforms) != expected or any(trans.rot != 0 or trans.is_mirror() for trans in transforms):
-        raise ValueError(f"unexpected tile transforms {transforms}")
-    size, pins = lef_header(lef)
-    pairs = check_seams(pins, macros, size)
-    if pairs != 4 * 2 * (2 + DATA_W + 1):
-        raise ValueError(f"{pairs} link pairs across the seams, expected 280 at the 2 x 2 mesh pitch")
-    check_supplies(layout, mesh, tile, transforms)
-    print(f"GDS contains {len(transforms)} R0 tiles at the 840 um pitch, {pairs} link pin pairs touch "
+    placed = named_tiles(mesh, tile, request["macros"], layout.dbu)
+    pairs = check_seams(layout, tile, placed, lef_pins(lef), mesh_links() if links is None else links)
+    check_supplies(layout, mesh, tile, placed.values())
+    print(f"GDS contains {len(placed)} named R0 tiles at the 840 um pitch, {pairs} conductor pairs touch "
           "across 4 seams, all tiles connected to the mesh VDD and VSS")
 
 
 if __name__ == "__main__":
-    check(sys.argv[1], sys.argv[2], json.loads(Path(sys.argv[3]).read_text()))
+    if len(sys.argv) not in (4, 6):
+        sys.exit("usage: check_macro_stream.py MESH.gds TILE.lef REQUEST.json [RTL.json ROUTED.def]")
+    links = checked_links(*sys.argv[4:]) if len(sys.argv) == 6 else None
+    check(sys.argv[1], sys.argv[2], json.loads(Path(sys.argv[3]).read_text()), links)

@@ -28,6 +28,9 @@ def generate(work):
     combined = hashlib.sha256("".join(sorted(hashes)).encode()).hexdigest()
     if "sha256:" + combined != tile_report["provenance"]["input"]["content_hash"]:
         raise ValueError("tile RTL differs from the synthesis that supplied the master")
+    # klt's source hash covers the listed Verilog files, but excludes their includes.
+    subprocess.run(["sha256sum", "-c", "layout/tile/reports/synthesis-headers.sha256"],
+                   cwd=ROOT, check=True)
     tile_params = tile_report["parameters"]
     graph = work / "rtl.json"
     yosys("read_verilog -lib rtl/noc_tile.v; read_verilog rtl/noc_mesh.v; "

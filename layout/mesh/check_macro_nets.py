@@ -8,8 +8,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tile"))
 from check_abut import DATA_W, pin_name  # noqa: E402
 
-LINK_PINS = {pin_name("out", role, d): pin_name("in", role, (d + 2) % 4)
-             for d in range(4) for role in ["valid", "last"] + [f"data{k}" for k in range(DATA_W)] + ["cr"]}
+
+def mesh_links():
+    """Named terminal pairs at the four seams of the 2 x 2 mesh (N=0, E=1)."""
+    seams = [("u_tile0", "u_tile1", 1), ("u_tile2", "u_tile3", 1),
+             ("u_tile0", "u_tile2", 0), ("u_tile1", "u_tile3", 0)]
+    roles = ["valid", "last", "cr"] + [f"data{k}" for k in range(DATA_W)]
+    for first, second, direction in seams:
+        for source, sink, edge in ((first, second, direction), (second, first, direction + 2)):
+            for role in roles:
+                yield frozenset(((source, pin_name("out", role, edge)),
+                                 (sink, pin_name("in", role, (edge + 2) % 4))))
 
 
 def rtl_nets(design):
@@ -34,14 +43,6 @@ def rtl_nets(design):
         for port, bits in cell["connections"].items():
             add(instance, port, bits)
     return Counter(frozenset(terminals) for terminals in nets.values() if len(terminals) > 1)
-
-
-def is_link(terminals):
-    # An inter-tile link is the sender's out pin on edge d against the receiver's in
-    # pin on edge (d+2)%4 of another tile (decision 0003): two touching pins, no wire.
-    by_pin = {pin: inst for inst, pin in terminals}
-    return len(terminals) == 2 and any(
-        LINK_PINS.get(pin) in by_pin and by_pin[LINK_PINS[pin]] != inst for pin, inst in by_pin.items())
 
 
 def def_nets(text):
@@ -71,15 +72,21 @@ def def_nets(text):
     return nets, unwired
 
 
-if __name__ == "__main__":
-    expected = rtl_nets(json.loads(Path(sys.argv[1]).read_text()))
-    actual, unwired = def_nets(Path(sys.argv[2]).read_text())
+def checked_links(rtl_path, def_path):
+    expected = rtl_nets(json.loads(Path(rtl_path).read_text()))
+    actual, unwired = def_nets(Path(def_path).read_text())
     if actual != expected:
-        sys.exit(f"DEF net mismatch: missing {list((expected - actual).elements())[:2]}, "
-                 f"unexpected {list((actual - expected).elements())[:2]}")
-    links = {net for net in actual.elements() if is_link(net)}
-    if not links or unwired != Counter(links):
-        sys.exit(f"nets without wire are not exactly the inter-tile links: "
-                 f"{list((unwired - Counter(links)).elements())[:2]} vs {len(links)} links")
+        raise ValueError(f"DEF net mismatch: missing {list((expected - actual).elements())[:2]}, "
+                         f"unexpected {list((actual - expected).elements())[:2]}")
+    links = Counter(mesh_links())
+    if unwired != links:
+        raise ValueError(f"nets without wire differ from the named mesh links: "
+                         f"unexpected {list((unwired - links).elements())[:2]}, "
+                         f"missing {list((links - unwired).elements())[:2]}")
     print(f"{actual.total()} multi-terminal signal nets match the RTL, including constant drivers; "
-          f"the {sum(unwired.values())} nets without wire are exactly the abutting inter-tile links")
+          f"the {unwired.total()} nets without wire are exactly the inter-tile links")
+    return unwired.keys()
+
+
+if __name__ == "__main__":
+    checked_links(*sys.argv[1:])

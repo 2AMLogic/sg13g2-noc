@@ -19,12 +19,13 @@ flock -n 9 || die "another mesh route owns this checkout"
 export UV_TOOL_DIR="${UV_TOOL_DIR:-$ROOT/$mesh/.klt/uv-tools}"
 require_klt
 check_pin yosys "$(jq -r .yosys.version_prefix layout/tools.json)" "$(yosys -V)"
-openroad_version="$(openroad -version)"
+openroad_version="$(openroad -version | sed 's/[[:space:]]*$//')"
 check_pin openroad "$(jq -r .openroad.version layout/tools.json)" "$openroad_version"
 check_pin pdk "$(jq -r .klt_pdk_version_stamp layout/pdk.json)" \
   "$(klt pdk find --pdk "$PDK" | sed -n 's/^version: //p')"
 (cd layout/tile/out && sha256sum -c SHA256SUMS)
 python3 -I layout/tile/check_abut.py --lef "$tile_lef"
+python3 -I "$mesh/macro_inputs.py" "$work"
 if [ "$1" = --pnr-check ]; then
   (cd "$mesh/out" && sha256sum -c SHA256SUMS)
   klt place-and-route "$request" --check "$report"
@@ -36,12 +37,11 @@ if [ "$1" = --pnr ] && ls "$stage"/*.commit.json >/dev/null 2>&1; then
 else
   rm -rf "$stage"
 fi
-python3 -I "$mesh/macro_inputs.py" "$work"
 
 # klt learns the engine from `openroad -version` under a 5 s budget, which the worker's
 # container wrapper can exceed on a loaded host; the report would then name no engine.
 # Answer that one query with the value check_pin just verified and pass the rest through.
-shim="$(mktemp -d "$work/shim.XXXXXX")"
+shim="$(mktemp -d "$ROOT/$work/shim.XXXXXX")"
 printf '#!/usr/bin/env bash\nif [[ "$*" == -version ]]; then echo "%s"; else exec "%s" "$@"; fi\n' \
   "$openroad_version" "$(command -v openroad)" > "$shim/openroad"
 chmod +x "$shim/openroad"
@@ -59,19 +59,18 @@ jq -e --arg engine "$openroad_version" '.stage_reached == "route" and .engine_ve
         and (.pin_connectivity.open_nets | length) == 0) and
        (.status == "ok" or (.status == "failed" and .congestion.completeness.unrouted_net_count == 280))' \
   "$result" >/dev/null || die "incomplete mesh route (klt exit $rc); see $result"
-python3 -I "$mesh/check_macro_nets.py" "$work/rtl.json" "$stage/noc_mesh.def"
 cat > "$work/check-grid.tcl" <<TCL
 read_db {$stage/noc_mesh_route.odb}
 check_power_grid -net VDD
 check_power_grid -net VSS
 TCL
 openroad -no_init -exit "$work/check-grid.tcl"
-klt_uvx python -I "$mesh/check_macro_stream.py" "$stage/noc_mesh.gds" "$tile_lef" "$request"
+klt_uvx python -I "$mesh/check_macro_stream.py" "$stage/noc_mesh.gds" "$tile_lef" "$request" "$work/rtl.json" "$stage/noc_mesh.def"
 python3 -I layout/sanitize.py "$ROOT" "$PDK_ROOT" "$result"
 klt env-provenance lint-envelope "$result"
 klt place-and-route "$request" --check "$result"
-( cd "$stage" && sha256sum noc_mesh.gds )
 if [ "$1" = --pnr-check ]; then
+  sha256sum "$stage/noc_mesh.gds" "$artifact"
   cmp "$stage/noc_mesh.gds" "$artifact" || die "fresh mesh GDS differs from the committed stream"
 else
   mkdir -p "$mesh/out"
