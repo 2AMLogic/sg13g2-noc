@@ -54,10 +54,11 @@ yet assembled on `main`.
   evidence ([`layout/README.md`](layout/README.md)).
 - **Routed tile committed** (#45, PR #228): `layout/tile/out/noc_tile.gds` and
   `noc_tile.lef`, pinned in `layout/tile/out/SHA256SUMS`. The route ran as one
-  job on the batch backend; `layout/tile/reports/place-and-route.json` records
+  job on the batch backend. `layout/tile/reports/place-and-route.json` records
   0 route DRC violations, 0 unrouted nets, +1.97 ns worst setup slack at
-  10 ns, 1 antenna violation after repair, and 280 abutting link pin pairs
-  with 0 problems.
+  10 ns, and 1 antenna violation after repair. The [tile abutment checker](layout/tile/check_abut.py)
+  matches named link pins on opposite edges. It checked 280 pairs with 0
+  problems on each input (the P&R report and the tile LEF).
 - klt is pinned once, at 0.10.9, in `layout/tools.json`; the second pin
   (`.github/klt-version`) is gone (#87). Reports graded under 0.8.x and 0.9.1
   stay beside the current ones as append-only evidence.
@@ -76,7 +77,7 @@ Nothing else in the T1 chain is dispatchable today; see Blocked and waiting.
 
 ## Next
 
-Each opens when #26 closes.
+Closing #26 unblocks DRC (#27), LVS (#28) and STA (#29).
 
 - **DRC on the routed tile and the assembled mesh** (#27). Done when item 3
   reads `met`, with DRC deck coverage quoted. The SG13G2 deck in klayout-tools
@@ -105,9 +106,9 @@ Each opens when #26 closes.
 ## Blocked and waiting
 
 - **Items 3, 4, 5, 7, 8 and 11** (#27, #28, #29, #31, #32, #34) are
-  `loom:blocked` behind #26, which is itself held open by #46. The chain is
-  #46 -> #26 -> #27, #28, #29, #31 -> #34 (after #28) and #32 (after #29 and
-  #31).
+  `loom:blocked` behind #26, which is itself held open by #46. Closing #26
+  unblocks #27, #28, #29 and #31. Power delivery (#34) requires both #26
+  and #28. Characterization (#32) requires both #29 and #31.
 - No operator decision is outstanding in the tracker. The three blockers of
   the previous revision have cleared: the tile route now runs as one batch
   job (operator ruling 2026-12-20, recorded in `layout/tools.json`), #69
