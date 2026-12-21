@@ -37,6 +37,7 @@ REP="$TILE/reports"
 WORK="$TILE/.klt"
 JOB="$WORK/batch"
 MAN="$JOB/par-submit.json"
+KLT_MAN="$REQ/.klt/place-and-route/par-submit.json"
 RESULT="$WORK/place-and-route.json"
 GDS="$REQ/.klt/place-and-route/noc_tile.gds"
 . "$ROOT/layout/lib.sh"
@@ -58,7 +59,9 @@ mkdir -p "$WORK"
 exec 9>"$WORK/run.lock"
 flock -n 9 || die "another tile run is using this checkout"
 case "$mode" in
-  attach) [[ -s "$MAN" || -s "$JOB/submit.json" ]] || die "no batch manifest at $MAN to attach" ;;
+  attach)
+    [[ -s "$MAN" || ( -s "$JOB/netlist.json" && ( -s "$JOB/submit.json" || -s "$KLT_MAN" ) ) ]] \
+      || die "no batch manifest at $MAN to attach" ;;
   submit|batch)
     if [[ -d "$JOB" && ! -e "$JOB/collected" && "$fresh" = 0 ]]; then
       die "a submission is recorded in $JOB; collect it with --attach or explicitly start over with --fresh"
@@ -93,6 +96,9 @@ portable() {
 submit_job() {
   # Reserve the job directory before launch. An interrupted submission must
   # not silently launch a second job on the next invocation.
+  # klt reuses this manifest path. Clear it before writing the new hashes so
+  # recovery can only pair them with a manifest from the upcoming launch.
+  rm -f "$KLT_MAN"
   rm -rf "$JOB"
   mkdir "$JOB"
   local full body
@@ -105,12 +111,21 @@ submit_job() {
 }
 
 record_manifest() {
-  local manifest
-  # stdout only points to the manifest. Preserve klt's submit-time deck
-  # identity for attach on another host, together with the two netlist hashes.
-  manifest="$(jq -er '.manifest_path' "$JOB/submit.json")"
-  jq -e --slurpfile summary "$JOB/submit.json" --slurpfile hashes "$JOB/netlist.json" \
-    'select(.job_id == $summary[0].job_id and (.deck_content_hash | strings | test("^sha256:[0-9a-f]{64}$")))
+  local manifest="$KLT_MAN" expected_job=""
+  # klt atomically writes its manifest before printing the stdout receipt.
+  # When the receipt is complete, also check that it names the same job.
+  if [[ -s "$JOB/submit.json" ]] && jq -se 'length > 0' "$JOB/submit.json" >/dev/null 2>&1; then
+    manifest="$(jq -er '.manifest_path | strings | select(length > 0)' "$JOB/submit.json")" \
+      || die "missing manifest path in submit receipt"
+    expected_job="$(jq -er '.job_id | strings | select(length > 0)' "$JOB/submit.json")" \
+      || die "missing job ID in submit receipt"
+  elif [[ -e "$manifest" && "$manifest" -ot "$JOB/netlist.json" ]]; then
+    # Older driver versions could leave the previous job's manifest here.
+    die "klt manifest predates the saved submission hashes"
+  fi
+  jq -e --arg job "$expected_job" --slurpfile hashes "$JOB/netlist.json" \
+    'select((.job_id | strings | length > 0) and ($job == "" or .job_id == $job) and
+            (.deck_content_hash | strings | test("^sha256:[0-9a-f]{64}$")))
      | . + $hashes[0]' "$manifest" > "$MAN.tmp" || die "cannot bind klt manifest $manifest to the submitted netlist"
   portable "$MAN.tmp"
   mv -T "$MAN.tmp" "$MAN"

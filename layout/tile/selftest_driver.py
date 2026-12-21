@@ -35,10 +35,14 @@ def stand_in(args):
         print((tile / "reports/synthesize-klt0.10.9-src-only.json").read_text())
     elif "--submit-only" in args:
         route.mkdir(parents=True, exist_ok=True)
+        if Path("interrupt-before-manifest").exists():
+            sys.exit(143)
         submitted = route / "par-submit.json"
         submitted.write_text(json.dumps({"job_id": JOB_ID, "deck_content_hash": DECK,
                                          "target_stage": "route", "schema_version": 1}))
         Path("uploaded").write_bytes((req / "netlist/noc_tile_synth.v").read_bytes())
+        if Path("interrupt-before-summary").exists():
+            sys.exit(143)
         print(json.dumps({"job_id": JOB_ID, "manifest_path": str(submitted.resolve())}))
     elif "--attach" in args:
         manifest = json.loads(Path(args[args.index("--attach") + 1]).read_text())
@@ -55,6 +59,20 @@ def stand_in(args):
         print((TILE / "reports/lef-abstract.json").read_text())
     elif args[:2] != ["env-provenance", "lint-envelope"]:
         raise ValueError(args)
+
+
+class CommittedTileTest(unittest.TestCase):
+    def test_artifact_checksums_and_layout_provenance(self):
+        out = TILE / "out"
+        sums = subprocess.check_output(["sha256sum", "noc_tile.gds", "noc_tile.lef"],
+                                       cwd=out, text=True).splitlines()
+        self.assertCountEqual(sums, (out / "SHA256SUMS").read_text().splitlines())
+
+        gds_hash = sums[0].split()[0]
+        report = json.loads((TILE / "reports/lef-abstract.json").read_text())
+        layout = report["provenance"]["input"]
+        self.assertEqual(layout["role"], "layout")
+        self.assertEqual(layout["content_hash"], "sha256:" + gds_hash)
 
 
 class TileDriverTest(unittest.TestCase):
@@ -142,6 +160,42 @@ mv() {
         subprocess.run(["sha256sum", "-c", "SHA256SUMS"], cwd=self.tile / "out", check=True)
         self.driver("--attach")
         self.driver()  # a collected job permits the next bare submit+attach
+
+    def test_interrupted_stdout_recovers_launched_job(self):
+        (self.root / "interrupt-before-summary").touch()
+        self.driver("--submit", error="submission failed")
+        summary = self.man.parent / "submit.json"
+        self.assertEqual(summary.read_bytes(), b"")
+        self.driver("--submit", error="a submission is recorded")
+        for stdout in (b"", b'{"job_id":'):
+            with self.subTest(stdout=stdout):
+                summary.write_bytes(stdout)
+                self.driver("--attach")
+                receipt = json.loads((self.rep / "par-submit.json").read_text())
+                self.assertEqual(receipt["job_id"], JOB_ID)
+                self.assertEqual(receipt["netlist_sha256"], digest((self.root / "uploaded").read_bytes()))
+                self.assertTrue((self.man.parent / "collected").is_file())
+                self.man.unlink()
+        self.assertEqual((self.root / "calls").read_text().count("--submit-only"), 1)
+
+    def test_interrupted_replacement_cannot_collect_old_manifest(self):
+        self.driver()  # Leaves the first job's klt manifest in the request directory.
+        canonical = self.req / ".klt/place-and-route/par-submit.json"
+        old_manifest = canonical.read_bytes()
+        archive = (self.rep / "par-submit.json").read_bytes()
+        (self.root / "interrupt-before-manifest").touch()
+        self.driver("--submit", error="submission failed")
+        calls = (self.root / "calls").read_text()
+        self.driver("--attach", error="no batch manifest")
+        self.assertEqual((self.root / "calls").read_text(), calls)
+
+        # An older driver's reservation could still have the previous manifest.
+        canonical.write_bytes(old_manifest)
+        os.utime(canonical, (1, 1))
+        self.driver("--attach", error="manifest predates the saved submission hashes")
+        self.assertEqual((self.root / "calls").read_text().count("--attach"), 1)
+        self.assertEqual((self.rep / "par-submit.json").read_bytes(), archive)
+        self.assertFalse((self.man.parent / "collected").exists())
 
     def test_mismatched_job_inputs_never_publish(self):
         self.driver("--submit")
