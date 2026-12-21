@@ -59,7 +59,7 @@
         "role": "derived",
         "path": "layout/mesh/netlist/noc_mesh.v",
         "passed": true,
-        "content_hash": "sha256:ad4187963c84476667766246a62f2f49202391793626485c5ddbeefc1e9a30d6"
+        "content_hash": "sha256:7ed4c6b157485b3774b0e6589d46332f390b4fab780dcae8cba38822a8e95519"
       },
       {
         "check": "command",
@@ -73,11 +73,14 @@
         "exit_status": 0,
         "passed": true
       }
-    ]
+    ],
+    "description": "2 x 2 mesh RTL and its Yosys gate-level netlist on sg13g2_stdcell (issue #24)"
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -87,7 +90,7 @@
             "path": "layout/mesh/netlist/noc_mesh.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:ad4187963c84476667766246a62f2f49202391793626485c5ddbeefc1e9a30d6"
+          "content_hash": "sha256:7ed4c6b157485b3774b0e6589d46332f390b4fab780dcae8cba38822a8e95519"
         },
         {
           "path": {
@@ -139,7 +142,7 @@
           "content_hash": "sha256:5ad1ffd0ee59693de8ec46e042b0ab39917de0d6e9687542db43d35263fc2d06"
         }
       ],
-      "content_hash": "sha256:62ac000165bfd56f55192a9541c418df97bad1c2487299c03c15e999676e2828"
+      "content_hash": "sha256:18115a846bde89b3da835b744b03157dfcf4728cf91f75149db6a200072e7074"
     }
   }
 }

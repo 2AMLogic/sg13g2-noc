@@ -9,10 +9,10 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
 **Status: spec ratified; router, endpoints and the 2 x 2 mesh verified under
 traffic in RTL simulation; the mesh synthesized to a committed gate-level
-netlist.** Place-and-route and signoff are not done yet, and the only mesh
-timing is a pre-route netlist estimate with no parasitics and an ideal clock —
-not signoff timing. Of the eleven T1 evidence items, three are
-met and one is not applicable.
+netlist.** The routed tile GDS and LEF are committed. Mesh assembly and
+signoff are pending, and the available mesh timing is a pre-route netlist
+estimate with no parasitics and an ideal clock. Of the eleven T1 evidence
+items, three are met and one is not applicable.
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
@@ -81,9 +81,9 @@ uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" kl
 ```
 
 (`klt signoff` exits 3 when items are unmet; the report is still written.) The
-`*-klt0.8.0.json` files beside the verdict and the attestations below are the
-verdict and attestations produced by the superseded `0.8.0` pin (issue #87),
-kept as append-only evidence.
+`*-klt0.8.0.json` and `*-klt0.9.1.json` files beside the verdict and the
+attestations below are the verdict and attestations produced by the superseded
+`0.8.0` and `0.9.1` pins (issues #87 and #45), kept as append-only evidence.
 
 ## Reproducing results
 
@@ -134,10 +134,10 @@ verified under traffic → synthesized with timing met → tiles placed and
 routed, DRC/LVS-clean → mesh assembled, link timing closed → shuttle seat →
 measured silicon. **Current position: router verified in isolation (#21); traffic generator/checker
 loopback verified (#20); 2 x 2 mesh verified under traffic (#25, simulated RTL); mesh
-synthesized and its gate-level netlist committed and CI-checked. The "timing met" rung is
-not reached — the only mesh timing is a pre-route netlist estimate with no parasitics and
-an ideal clock, not signoff timing (post-route multi-corner STA is issue #29). Post-route,
-P&R and signoff: not yet.**
+synthesized and its gate-level netlist committed and CI-checked. One tile is
+placed and routed, with its GDS and LEF committed (#45). Mesh assembly (#46),
+DRC and LVS signoff (#27 and #28), and post-route multi-corner STA (#29) are
+pending.**
 
 ## Repo layout
 

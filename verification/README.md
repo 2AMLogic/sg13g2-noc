@@ -339,8 +339,9 @@ functional half of T1 item 5 and need no routed layout. About 3 min.
   path. Strip the per-run fields — `jq -S 'del(.tests[].real_time_s, .environment.env.MESH_OUT, .environment.results_xml.sha256, .environment.test_log.sha256)'`
   on each envelope — and what remains is byte-identical, the committed
   envelopes included.
-- What the envelopes record of their logs, steady-state (no pending schema
-  transition — these are already klt 0.9.1-schema envelopes):
+- What the envelopes record of their logs (klt 0.9.1-schema envelopes,
+  produced under the 0.9.1 pin; `fv.sh` has not been re-run under the 0.10.9
+  pin, so no claim is made about a schema transition there):
   `environment.results_xml`/`test_log`/`build_log` are each
   `{"path": null, "scope": "external", "sha256": ...}` with the hash populated —
   `path` is null because the artifacts live only in the per-run temp dir the

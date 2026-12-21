@@ -14,6 +14,12 @@ edge d meets the receiver's pin at slot i on edge (d+2)%4:
 Every other pin (clk, rst_n, my_x/my_y, cfg_*, status) forms one unordered band
 on the west edge, away from the link range (decision 0004, "cfg / status
 pins"). Sizes are decision 0007: 840 um x 840 um outline, 4 um core margin.
+
+The netlist is named where run.sh copies the gate-verified one, outside .klt/:
+the batch backend uploads the request directory minus .klt/ and .git/, so a
+netlist under .klt/ never reaches the fleet. OpenROAD runs with two threads:
+the fleet's heavy profile powers a job off at 7200 s, and this tile's route
+outlived a 2 h session twice on one thread.
 """
 import argparse
 import json
@@ -79,13 +85,15 @@ def build(args):
         "constraints": {"clock_port": "clk", "clock_period_ns": 10.0},
         "seed": 1,
         "target_stage": "route",
+        "threads": args.threads,
     }
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--netlist", default=".klt/synthesize/tile/noc_tile_synth.v")
+    ap.add_argument("--netlist", default="netlist/noc_tile_synth.v")
     ap.add_argument("--top", default="noc_tile")
+    ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--die", type=float, default=840.0)
     ap.add_argument("--core-margin", type=float, default=4.0)
     ap.add_argument("--link-start", type=float, default=100.0)

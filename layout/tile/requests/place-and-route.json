@@ -1,7 +1,7 @@
 {
   "schema": "klt.place_and_route.request/1",
   "engine": "openroad",
-  "netlist": ".klt/synthesize/tile/noc_tile_synth.v",
+  "netlist": "netlist/noc_tile_synth.v",
   "hdl_toplevel": "noc_tile",
   "pdk": {
     "cell_library": "sg13g2_stdcell"
@@ -379,5 +379,6 @@
     "clock_period_ns": 10.0
   },
   "seed": 1,
-  "target_stage": "route"
+  "target_stage": "route",
+  "threads": 2
 }
