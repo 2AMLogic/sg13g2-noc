@@ -81,9 +81,9 @@ uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" kl
 ```
 
 (`klt signoff` exits 3 when items are unmet; the report is still written.) The
-`*-klt0.8.0.json` files beside the verdict and the attestations below are the
-verdict and attestations produced by the superseded `0.8.0` pin (issue #87),
-kept as append-only evidence.
+`*-klt0.8.0.json` and `*-klt0.9.1.json` files beside the verdict and the
+attestations below are the verdict and attestations produced by the superseded
+`0.8.0` and `0.9.1` pins (issues #87 and #45), kept as append-only evidence.
 
 ## Reproducing results
 
