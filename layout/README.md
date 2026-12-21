@@ -7,6 +7,30 @@
 
 Design layout lands here later. See the repo README for scope.
 
+## Hierarchical mesh place and route
+
+Run `layout/mesh/run.sh --pnr` with the tools in `layout/tools.json` and the
+pinned SG13G2 install under `PDK_ROOT`. The driver verifies the tile GDS and
+LEF checksums. Yosys elaborates `rtl/noc_mesh.v` with the tile interface as a
+black box and checks each instance's parameters against the routed tile
+specialization. The physical netlist has four `noc_tile` instances and a
+separate SG13G2 tie cell for each constant input.
+
+The four R0 placements share a 1680 µm square envelope. The 33.6 µm peripheral
+ring accommodates mesh I/O, tie cells and routing on a 1747.2 µm square die.
+OpenROAD cuts the standard-cell rows around the four fixed macros before PDN
+generation. The generated floorplan DEF supplies only the die and rows to klt.
+The router uses the detailed obstructions in the tile LEF to find paths to
+the two interior west-edge bands. The request supplies the matching tile GDS for
+stream assembly. [Mesh request](mesh/requests/place-and-route.json)
+
+`layout/mesh/run.sh --pnr-check` prepares the inputs, runs
+`klt place-and-route REQUEST --check REPORT`, then runs a fresh route in
+`mesh/requests/.klt/` and compares the GDS bytes with `mesh/out/noc_mesh.gds`.
+Both modes check the routed DEF terminal groups against the elaborated RTL
+and read back the four tile transforms from the GDS. The detailed router log
+is under `mesh/requests/.klt/place-and-route/openroad-logs/`.
+
 ## Mesh synthesis: regenerated under klt 0.10.9 (issue #227)
 
 [`mesh/run.sh`](mesh/run.sh) is the only writer of the committed netlist ([`mesh/netlist/noc_mesh.v`](mesh/netlist/noc_mesh.v)), its klt envelope ([`mesh/reports/synthesize.json`](mesh/reports/synthesize.json)) and [`mesh/netlist/sources.sha256`](mesh/netlist/sources.sha256), which it writes together; the netlist is never hand-edited. It was re-run on 2026-12-21 because `mesh/run.sh --check` exited 3 under the klt 0.10.9 pin (issue #228) against the netlist klt `0.8.1.dev413+g9165bae2fc5e` had synthesized: on the same RTL and the same pinned yosys the two klt versions emit different tie cells, and the hash-only [`mesh/check.sh`](mesh/check.sh) passes either way. Run record: crew-1 dispatch worker, klt 0.10.9 (klayout wheel 0.30.14), Yosys `0.67+post` (git sha1 `b8e7da6f40ae8f552c116bf6c359b07c6533e159`, Release, GNU /usr/bin/c++ 13.3.0), PDK stamp `fetched:0.3.0`; `mesh/run.sh` took 49.9 s wall clock at a starting load of 11.52 (one-minute host load average on `/proc/loadavg` sampled immediately before the command), then `mesh/run.sh --check` 60.0 s at a starting load of 8.80 and exit 0, and `mesh/check.sh` exit 0. `sources.sha256` came out byte-identical: no RTL changed.
