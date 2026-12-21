@@ -82,8 +82,15 @@ batch=(--pdk "$PDK" --backend batch)   # only --pdk, never $PDK, reaches the fle
 keep_envelope() { # rc what: klt's stderr beside the response when stdout is empty, then a portable response
   [ -s "$REP/place-and-route.json" ] || cp "$REP/place-and-route.err" "$REP/place-and-route.json"
   rm -f "$REP/place-and-route.err"
-  python3 -I "$ROOT/layout/sanitize.py" "$ROOT" "$PDK_ROOT" "$REP/place-and-route.json"
+  # A fleet job's response names the PDK under the runner's own root (the fleet image's
+  # /opt/pdk): the same tree this host has under $PDK_ROOT, so it is rewritten to it.
+  runner_root="$(jq -r --arg n "/$PDK/" '[.. | strings | select(contains($n))] | map(split($n)[0]) | unique | .[0] // empty' "$REP/place-and-route.json")"
+  SANITIZE_EXTRA_PDK_ROOTS="${runner_root:-}" python3 -I "$ROOT/layout/sanitize.py" "$ROOT" "$PDK_ROOT" "$REP/place-and-route.json"
   [ "$1" -eq 0 ] || die "klt place-and-route $2 failed (exit $1); envelope kept at layout/tile/reports/place-and-route.json"
+  portable "$REP/place-and-route.json"
+}
+portable() { # a committed envelope carries no absolute host path
+  klt env-provenance lint-envelope "$@" || die "committed envelope carries absolute host paths"
 }
 submit_job() {
   [ -e "$MAN" ] && die "$MAN already records a submitted job (job_id $(jq -r .job_id "$MAN")): collect it with run.sh --attach, or pass --fresh to submit a new one"
@@ -94,6 +101,7 @@ submit_job() {
          die "klt place-and-route --submit-only failed; no job was submitted (envelope kept at layout/tile/reports/place-and-route.json)"; }
   rm -f "$REP/place-and-route.err"
   python3 -I "$ROOT/layout/sanitize.py" "$ROOT" "$PDK_ROOT" "$MAN"
+  portable "$MAN"
   echo "== submitted: $(jq -r '"job=\(.job_id) stage=\(.target_stage) launched_at=\(.launched_at)"' "$MAN")"
 }
 case "$mode" in
@@ -118,15 +126,17 @@ cp "$GDS" "$OUT/noc_tile.gds"
 
 # --- abstract (decision 0006, item 4: detailed obstructions, no --symmetry) ---
 die_um="$(jq -r '.floorplan.die_area_um[2]' "$REQ/place-and-route.json")"
-sock="$(mktemp)"; trap 'rm -f "$sock"' EXIT
+sock="$REQ/.klt/noc_tile.socket.json"   # under .klt/ so the report names it repo-relative
 python3 -I "$TILE/gen_socket.py" "$REP/place-and-route.json" "$die_um" > "$sock" || die "gen_socket.py failed"
 klt lef-abstract "$OUT/noc_tile.gds" --socket "$sock" --macro-name noc_tile --top noc_tile \
     --cell-library sg13g2_stdcell --require-power-pins --obs-mode detailed \
     -o "$OUT/noc_tile.lef" --format json > "$REP/lef-abstract.json" || { cat "$REP/lef-abstract.json" >&2; die "klt lef-abstract failed"; }
 python3 -I "$ROOT/layout/sanitize.py" "$ROOT" "$PDK_ROOT" "$REP/lef-abstract.json"
+portable "$REP/lef-abstract.json"
 ( cd "$OUT" && sha256sum noc_tile.gds noc_tile.lef > SHA256SUMS )
 
-python3 -I "$TILE/check_abut.py" "$REP/place-and-route.json" || die "link pins do not line up for abutment"
+python3 -I "$TILE/check_abut.py" "$REP/place-and-route.json" || die "link pins do not line up for abutment (response)"
+python3 -I "$TILE/check_abut.py" --lef "$OUT/noc_tile.lef" || die "link pins do not line up for abutment (abstract)"
 
 echo "== summary"
 jq -r '"place-and-route: \(.status) stage=\(.stage_reached) route_drc=\(.route_drc_violation_count) util_pct=\(.utilization_pct) klt=\(.provenance.klt_version) openroad=\(.engine_version)"' "$REP/place-and-route.json"
