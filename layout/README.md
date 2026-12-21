@@ -7,13 +7,48 @@
 
 Design layout lands here later. See the repo README for scope.
 
+## Mesh synthesis: regenerated under klt 0.10.9 (issue #227)
+
+[`mesh/run.sh`](mesh/run.sh) is the only writer of the committed netlist ([`mesh/netlist/noc_mesh.v`](mesh/netlist/noc_mesh.v)), its klt envelope ([`mesh/reports/synthesize.json`](mesh/reports/synthesize.json)) and [`mesh/netlist/sources.sha256`](mesh/netlist/sources.sha256), which it writes together; the netlist is never hand-edited. It was re-run on 2026-12-21 because `mesh/run.sh --check` exited 3 under the klt 0.10.9 pin (issue #228) against the netlist klt `0.8.1.dev413+g9165bae2fc5e` had synthesized: on the same RTL and the same pinned yosys the two klt versions emit different tie cells, and the hash-only [`mesh/check.sh`](mesh/check.sh) passes either way. Run record: crew-1 dispatch worker, klt 0.10.9 (klayout wheel 0.30.14), Yosys `0.67+post` (git sha1 `b8e7da6f40ae8f552c116bf6c359b07c6533e159`, Release, GNU /usr/bin/c++ 13.3.0), PDK stamp `fetched:0.3.0`; `mesh/run.sh` took 49.9 s wall clock at a starting load of 11.52 (one-minute host load average on `/proc/loadavg` sampled immediately before the command), then `mesh/run.sh --check` 60.0 s at a starting load of 8.80 and exit 0, and `mesh/check.sh` exit 0. `sources.sha256` came out byte-identical: no RTL changed.
+
+| | [`synthesize-klt0.8.1.dev413.json`](mesh/reports/synthesize-klt0.8.1.dev413.json) | [`synthesize.json`](mesh/reports/synthesize.json) |
+|---|---|---|
+| klt | `0.8.1.dev413+g9165bae2fc5e` | `0.10.9` |
+| Netlist sha256 | `ad4187963c...1e9a30d6` | `7ed4c6b1...8e95519` |
+| Instances | 98,999 | 96,848 |
+| `sg13g2_tiehi` / `sg13g2_tielo` | 18,260 / 2,151 | 17,968 / 292 |
+| the other 27 cell types | 78,588 | 78,588, identical per type |
+| Flip-flops (`sg13g2_dfrbpq_1`) | 17,964 | 17,964 |
+| Cell area | 1,668,711.0888 um2 | 1,653,099.9912 um2 |
+| of which sequential | 880,034.8032 um2 | 880,034.8032 um2 |
+| Leakage | 18,555.3266276 nW | 18,430.8318944 nW |
+| Abc critical path estimate | 3,279.95 ps | 3,279.95 ps |
+
+**The whole difference is 2,151 tie cells that nothing read.** The netlist is hierarchical (`noc_mesh` instantiates four `noc_tile`; each tile a `noc_tchk`, a `noc_tgen` and a `noc_router`), so the reports' counts are the instance statements in the text multiplied out, everything inside a tile by four. Textually there are 4,568 `sg13g2_tiehi` and 888 `sg13g2_tielo` in the dev413 netlist and 4,495 and 292 in the 0.10.9 one. Per module the tie cells split into those a cell or a tile input reads, the same in both, and those whose net nothing reads, which only the dev413 netlist has:
+
+| module | cells, dev413 -> 0.10.9 | tie cells something reads | tie cells nothing reads, dev413 -> 0.10.9 |
+|---|---|---|---|
+| `noc_tchk` | 2,695 -> 2,627 | 453 `sg13g2_tiehi` on flip-flop `RESET_B` | 68 `sg13g2_tielo` -> 0 |
+| `noc_tgen` | 16,258 -> 16,120 | 2,963 `sg13g2_tiehi` on flip-flop `RESET_B` | 25 `sg13g2_tiehi`, 113 `sg13g2_tielo` -> 0 |
+| `noc_router` | 5,386 -> 5,098 | 935 `sg13g2_tiehi` on flip-flop `RESET_B` | 48 `sg13g2_tiehi`, 240 `sg13g2_tielo` -> 0 |
+| `noc_tile` | 293 -> 293 | 140 `sg13g2_tiehi` on flip-flop `RESET_B` | 0 |
+| `noc_mesh` | 471 -> 296 | 4 `sg13g2_tiehi`, 292 `sg13g2_tielo` on tile inputs | 175 `sg13g2_tielo` -> 0 |
+
+The three submodules lose 494 tie cells per tile (73 `sg13g2_tiehi`, 421 `sg13g2_tielo`), which is 1,976 elaborated, and the top 175: 2,151 in all. Every other cell type has the same count in both reports.
+
+**Nothing else moved.** [`mesh/compare_netlists.py`](mesh/compare_netlists.py) compares two netlists module by module without regard to how wires and cells are numbered (the renumbering is why a textual diff of the two files changes about 51,000 lines). It drops the tie cells, merges nets joined by an `assign`, turns the nets a tie cell drives into constants, and refines colours over the cell/net graph anchored on the module ports until every cell and net of a module has a colour of its own in both netlists; cells that share a colour must then be the same type with the same pins on nets of the same colour. All five modules pass: 2,174 cells in `noc_tchk`, 13,157 in `noc_tgen`, 4,163 in `noc_router`, 156 in `noc_tile` and the four tile instances in `noc_mesh`, with the same constants on the same pins. So the 0.10.9 netlist is the dev413 one minus the unread tie cells, and the removed cells account for the whole area and leakage change: 2,151 x 7.2576 um2 (the liberty `area` of both tie cells) is 15,611.0976 um2, and 292 x 0.0580661 nW + 1,859 x 0.057848 nW (their leakage in the dev413 report) is 124.4947332 nW. Negative controls on the 0.10.9 netlist: renaming every `_0NNN_` wire and cell still passes; moving one flip-flop's `D` to another net, turning one read `sg13g2_tiehi` into a `sg13g2_tielo`, or turning one inverter into a buffer each fails the module concerned and no other.
+
+The dev413 envelope stays as append-only evidence at [`mesh/reports/synthesize-klt0.8.1.dev413.json`](mesh/reports/synthesize-klt0.8.1.dev413.json), byte for byte the file that was `synthesize.json` before (sha256 `f1ff0ea2...62df96`); no check reads it. The item-1 attestation, the block manifest's item-1 hash and the verdict were regenerated from the new netlist in that order, and the pre-route estimate was re-run on it (next section).
+
 ## Mesh pre-route timing estimate (issue #96)
 
-[`mesh/run.sh --sta`](mesh/run.sh) times the committed mesh netlist with `klt sta`'s DEF-free `verilog` mode ([request](mesh/requests/sta-preroute.json), [report](mesh/reports/sta-preroute.json)) at the three ratified signoff corners, 10.0 ns on `clk`. It refuses to start unless [`mesh/check.sh`](mesh/check.sh) passes, and it asserts that the envelope's `provenance.input.content_hash` equals the `netlist_sha256` in [`mesh/reports/synthesize.json`](mesh/reports/synthesize.json), so a committed report always describes the committed 98,999-instance netlist (`ad4187963c...1e9a30d6`).
+[`mesh/run.sh --sta`](mesh/run.sh) times the committed mesh netlist with `klt sta`'s DEF-free `verilog` mode ([request](mesh/requests/sta-preroute.json), [report](mesh/reports/sta-preroute.json)) at the three ratified signoff corners, 10.0 ns on `clk`. It refuses to start unless [`mesh/check.sh`](mesh/check.sh) passes, and it asserts that the envelope's `provenance.input.content_hash` equals the `netlist_sha256` in [`mesh/reports/synthesize.json`](mesh/reports/synthesize.json), so a committed report always describes the committed 96,848-instance netlist (`7ed4c6b1...8e95519`).
 
 The regeneration test, [`mesh/run.sh --check`](mesh/run.sh), is host-independent too (issue #167): it re-synthesizes and compares the netlist's body with yosys's `/* Generated by Yosys ... */` build banner on line 1 removed (`netlist_body_sha256` in [`lib.sh`](lib.sh)), because that line names the compiler of the host that built yosys and differs between hosts on the pinned git sha1. The committed netlist keeps its banner; `check.sh` still hashes the whole file against `synthesize.json`.
 
-**Run record (issue #120).** One live run of `mesh/run.sh --check`, 2026-12-04 04:47:46 to 04:48:35 UTC on the crew-3 dispatch worker (16 CPUs, GNU-built yosys on the pinned sha1): klt version 0.9.1 from [`tools.json`](tools.json) (klayout wheel 0.30.14); starting load 31.76, the one-minute host load average on `/proc/loadavg` sampled immediately before the command started; elapsed wall time 49.63 s for the whole command, of which yosys's own script took 43.67 s and peaked at 2,664 MB by its own report; exit status 0. The fresh netlist was byte-identical to the committed one, banner included (`ad4187963c...1e9a30d6`, body `9306375335...506b3a`), because this host's yosys carries the same GNU banner as the committed netlist. Nothing tracked was written.
+**Run record (issue #120, on the dev413 netlist under klt 0.9.1).** One live run of `mesh/run.sh --check`, 2026-12-04 04:47:46 to 04:48:35 UTC on the crew-3 dispatch worker (16 CPUs, GNU-built yosys on the pinned sha1): klt version 0.9.1 from [`tools.json`](tools.json) (klayout wheel 0.30.14); starting load 31.76, the one-minute host load average on `/proc/loadavg` sampled immediately before the command started; elapsed wall time 49.63 s for the whole command, of which yosys's own script took 43.67 s and peaked at 2,664 MB by its own report; exit status 0. The fresh netlist was byte-identical to the committed one, banner included (`ad4187963c...1e9a30d6`, body `9306375335...506b3a`), because this host's yosys carries the same GNU banner as the committed netlist. Nothing tracked was written. (That netlist is no longer the committed one; the `--check` record for the 0.10.9 netlist is in the synthesis section above.)
+
+**Slack on the committed 0.10.9 netlist** ([`sta-preroute.json`](mesh/reports/sta-preroute.json), klt 0.10.9, 2026-12-21, netlist `7ed4c6b1...8e95519`):
 
 | corner | worst setup slack | worst hold slack | fmax | setup / hold violations |
 |---|---|---|---|---|
@@ -23,7 +58,9 @@ The regeneration test, [`mesh/run.sh --check`](mesh/run.sh), is host-independent
 
 Total negative slack is 0 at every corner, and every corner reports `timing_status: "constrained"`.
 
-**This is an estimate, not signoff.** The report labels itself `geometry_source: "netlist_estimate"`: `klt sta`'s `verilog` mode links the gate-level netlist against liberty and times it on the clock constraint alone. It never places, routes or runs CTS, so there are no routing parasitics (`spef_path` and `electrical_checks` are both `null` and `power_basis.parasitics` reads `estimate_only`; no SPEF is read) and the clock is ideal (`clock_mode: "ideal"`, `clock_skew_ns` 0). Wire load is OpenSTA's own ideal estimate; `wire_load_model` and `wire_load_mode` are deliberately unset and echo as `null`, because inventing a wire-load model would make the estimate look better founded than it is. This is **not** item-5 evidence — item 5 is post-route multi-corner STA over routed geometry (issue #29) — and it is not cited in `manifests/sg13g2-noc.json`.
+The dev413 netlist's estimate, kept as [`sta-preroute-klt0.9.1.json`](mesh/reports/sta-preroute-klt0.9.1.json) (klt 0.9.1, netlist `ad4187963c...1e9a30d6`), holds the same slacks, violation counts and fmax values to the last digit, as the isomorphic non-tie logic predicts; in its path reports only the instance names differ, with the renumbering (`u_tile0/u_router/_7907_/Q` to `u_tile0/u_tchk/_4411_/D` on the slow corner became `u_tile0/u_router/_7619_/Q` to `u_tile0/u_tchk/_4343_/D`).
+
+**This is an estimate, not signoff.** The report labels itself `geometry_source: "netlist_estimate"`: `klt sta`'s `verilog` mode links the gate-level netlist against liberty and times it on the clock constraint alone. It never places, routes or runs CTS, so there are no routing parasitics (`spef_path` is `null`, `power_basis.parasitics` reads `estimate_only`, and the `electrical_checks` block, `null` in the klt 0.9.1 envelope, now reports `parasitics_source: "none"` with 0 nets under its max-capacitance and max-transition checks, so nothing was measured there; no SPEF is read) and the clock is ideal (`clock_mode: "ideal"`, `clock_skew_ns` 0). Wire load is OpenSTA's own ideal estimate; `wire_load_model` and `wire_load_mode` are deliberately unset and echo as `null`, because inventing a wire-load model would make the estimate look better founded than it is. This is **not** item-5 evidence — item 5 is post-route multi-corner STA over routed geometry (issue #29) — and it is not cited in `manifests/sg13g2-noc.json`.
 
 **The number this run exists to produce is the slow-corner setup margin: +3.90 ns at the 10 ns target.** Interconnect delay that a netlist-level estimate cannot see will eat into it, so positive pre-route margin is a necessary and not a sufficient condition for 100 MHz; what it does establish is that the slow corner does not start from a deficit.
 
@@ -31,7 +68,7 @@ Total negative slack is 0 at every corner, and every corner reports `timing_stat
 
 **What the constraint set covers.** `constraint_completeness.status` is `"incomplete"` at every corner: 660 endpoints are unconstrained, all of them primary output ports carrying no output-delay constraint, while `unclocked_registers` is 0 — so every register-to-register path is timed. The worst setup path is inside a single tile at all three corners (`u_tile0/u_router/.../Q` to `u_tile0/u_tchk/.../D`), not across a link.
 
-The run is cheap: about 70 s wall clock for all three corners and 438 MiB peak RSS in `openroad`, one corner at a time on one core, with klt 0.9.1, OpenROAD 26Q3-1510-g6cb3f2b704 and PDK stamp `fetched:0.3.0`. Repeated runs gave identical slacks.
+The run is cheap: 75.5 s wall clock for the whole of `mesh/run.sh --sta` on the committed 0.10.9 netlist, one corner at a time on one core, with klt 0.10.9, OpenROAD 26Q3-1510-g6cb3f2b704 and PDK stamp `fetched:0.3.0` (82.5 s for a second run on a busier host, which reproduced every number and the whole `provenance` block; the two envelopes differ only in the `engine_log` invocation ids). The klt 0.9.1 runs on the dev413 netlist took about 70 s for all three corners and peaked at 438 MiB of RSS in `openroad`; repeated runs gave identical slacks.
 
 ## Tile synthesis: `TCHK_KEY_SRC_ONLY=1` (issue #156)
 
@@ -43,17 +80,19 @@ The report the tile netlist gate is anchored to is [`tile/reports/synthesize-klt
 |---|---|---|---|---|
 | `noc_tchk` elaborated memory bits | 4,096 | 256 | 256 | 256 |
 | Flip-flops (`sg13g2_dfrbpq_1`) | 8,331 | 4,491 | 4,491 | 4,491 (17,964 / 4) |
-| Instances | 43,709 | 24,757 | 24,263 | 24,632 ((98,999 - 471) / 4) |
-| Cell area | 754,725.4218 um2 | 416,760.0066 um2 | 413,174.7522 um2 | 416,323 um2 |
+| Instances | 43,709 | 24,757 | 24,263 | 24,138 ((96,848 - 296) / 4) |
+| Cell area | 754,725.4218 um2 | 416,760.0066 um2 | 413,174.7522 um2 | 412,737.94 um2 |
 | of which sequential | 408,125.6928 um2 | 220,008.7008 um2 | 220,008.7008 um2 | 220,008.70 um2 (880,034.80 / 4) |
-| Leakage | 8,372.85 nW | 4,637.20 nW | 4,608.60 nW | 4,638.83 nW (18,555.33 / 4) |
+| Leakage | 8,372.85 nW | 4,637.20 nW | 4,608.60 nW | 4,603.43 nW |
 | Abc critical path estimate | 3,865.98 ps, in `noc_tchk` | 3,026.52 ps, in `noc_router` | 3,026.52 ps, in `noc_router` | 3,279.95 ps |
+
+The per-tile column is the 0.10.9 mesh report divided by four with the 296 cells of the `noc_mesh` top taken out first; they are all tie cells (4 `sg13g2_tiehi`, 292 `sg13g2_tielo`: 2,148.25 um2, 17.12 nW). Read from the dev413 report before the mesh was regenerated (first section), the same rows gave 24,632 instances ((98,999 - 471) / 4), 416,323 um2 and 4,638.83 nW (18,555.33 / 4, top included).
 
 The 0.9.1 and 0.10.9 `TCHK_KEY_SRC_ONLY=1` columns are the same RTL through the same pinned yosys; the only difference in `instance_counts_by_type` is the constant-tie cells (`sg13g2_tiehi` 4,564 to 4,491, `sg13g2_tielo` 421 to 0), so flip-flops, sequential area and the critical-path estimate are unchanged. Against decision 0007's 840 um outline that is 58.56 % by synthesized area (0007 states 59.06 % from the 0.9.1 report) and 60.04 % of the rowed core. The two reports' `provenance.input.content_hash` values differ on the same sources because klt changed the digest scheme between them (digests sorted by source path through 0.10.0, by digest from #9036); `tile/selftest.sh` reproduces both from the committed sources.
 
 That removes 3,840 flip-flops, 18,952 cells (43.4 %) and 337,965 um2 of cell area (44.8 %) from what tile place-and-route has to place, clock and route. Flop count and sequential area match the mesh per tile exactly, and the checker is the same elaboration (`$paramod$4ee556fd...noc_tchk`); the standalone tile carries 125 more cells and 437 um2 (0.1 %) because its `my_x`/`my_y` are input ports where the mesh ties them to constants. The critical-path estimate moved out of the checker (the 256-way `exp_seq` read mux; `noc_tchk` drops to 2,901.68 ps) into the router. A routed tile built this way matches the four `noc_tile` instances in `rtl/noc_mesh.v` and `mesh/netlist/noc_mesh.v`, which a `TCHK_KEY_SRC_ONLY=0` macro would not.
 
-`klt synthesize --check` on either `TCHK_KEY_SRC_ONLY=1` report exits 0 under its own pin (`parameters` is one of the fields it compares; the two `{}` reports report `drifted` against this request), a second synthesis reproduced the netlist hash, and `mesh/check.sh` is unaffected: the mesh request, the mesh netlist and the item-1 attestation are untouched.
+`klt synthesize --check` on either `TCHK_KEY_SRC_ONLY=1` report exits 0 under its own pin (`parameters` is one of the fields it compares; the two `{}` reports report `drifted` against this request), a second synthesis reproduced the netlist hash, and `mesh/check.sh` is unaffected. The mesh netlist and the item-1 attestation were regenerated under 0.10.9 on 2026-12-21 (issue #227, first section) and show the same tie-cell shift per tile as the standalone tile: 73 `sg13g2_tiehi` and 421 `sg13g2_tielo` gone from the three submodules.
 
 ## Tile place-and-route (issue #45): routed on the fleet
 
