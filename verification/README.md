@@ -1,7 +1,7 @@
 # verification
 
 `run.sh` is the single entry point; it dispatches on its first argument
-(`endpoints`, `endpoints-selftest`, `router`, `mesh`, `all`).
+(`endpoints`, `endpoints-selftest`, `router`, `mesh`, `mesh-gl`, `all`).
 cocotb is never installed on the host: `run.sh` provisions it per run in a
 throwaway `uvx` environment at the version pinned in `layout/tools.json`, and
 refuses a mismatch with Icarus or cocotb. Icarus and Yosys are worker tools.
@@ -217,8 +217,9 @@ with and without stalls, plus diagonal, transpose and uniform with long packets;
 reset mid-traffic.
 
 The diagonal-opposite pattern (every node sends to the node across the mesh) is
-not one of the generator's three patterns. The bench forces each generator's
-`dst_id` net to the opposite node over VPI; no RTL is changed. Transpose covers
+not one of the generator's three patterns. The bench pins each generator's
+destination to the opposite node over VPI (`DiagonalPin` in `test_mesh.py`: here,
+the RTL's `dst_id` net); no RTL is changed. Transpose covers
 only the (1,0) <-> (0,1) pair, since the diagonal nodes idle.
 
 Negative controls reuse the RTL `ifdef`s: `NEG_DROP_CREDIT` (router swallows a
@@ -226,6 +227,76 @@ credit; trips `[credit-conservation]`), `NEG_CORRUPT` (trips `[checker]`),
 `NEG_SKIPSEQ` (trips `[checker]` and `[scoreboard]`). `NEG_YX_TURN` is not offered
 here: in a 2 x 2 mesh no packet continues in Y after a Y hop, so the turn it injects
 never occurs; the isolated router bench covers it.
+
+## Mesh at gate level (issue #69)
+
+```
+verification/run.sh mesh-gl                        # exit 0 = every run clean; writes mesh/results-gl.json; 22-27 min
+verification/run.sh mesh-gl --inject-fault         # negative control: exits 1 and names the check; ~20 s
+```
+
+`mesh-gl` runs the same `mesh/test_mesh.py` bench, zero delay, on the committed
+gate-level netlist `layout/mesh/netlist/noc_mesh.v` (the Yosys `sg13g2_stdcell`
+netlist of the 2 x 2 mesh, #24) together with the PDK's Verilog cell models
+(`sg13g2_udp.v`, `sg13g2_stdcell.v`) from the IHP-Open-PDK release pinned in
+`layout/pdk.json`, looked up under `$PDK_ROOT` (default `~/share/pdk`, as
+`layout/lib.sh` resolves it). No RTL is compiled into the run and no cell model is
+hand-written. DEPTH 4 set only (`sweep`, `adversarial`, `reset`): the netlist is
+synthesized at DEPTH 4 and takes no `-PDEPTH`. cocotb and Icarus are pinned as for
+every other mode. Three guards exit 2 before anything is simulated:
+`layout/mesh/check.sh` (the RTL has not changed since the netlist was generated, and
+the netlist is the bytes the synthesis report hashed), the cell models are present,
+and the netlist's sha256 equals `netlist_sha256` in `layout/mesh/reports/synthesize.json`.
+
+It is not part of `run.sh all`: at gate level the DEPTH 4 set alone runs for
+1300 s on an unloaded core (1616 s in the committed record, taken on a shared worker
+under load; Icarus, zero delay) against 3.5 min for the whole RTL `mesh` mode, and
+item 9's cold start is the RTL benches.
+
+What the committed run found: every one of the 76 runs clean, 16512 packets sent and
+as many received, no checker error, and all 72 non-diagonal runs identical to the
+RTL's `results.json` on every recorded field (packets, errors, drain, latency mean
+and max, offered and accepted throughput, hot fraction) -- cycle-exact agreement, so
+no synthesis divergence under this traffic. The four diagonal runs differ in timing
+only, as the pin below changes the generator's LFSR sequence; they pass the same
+checks.
+
+The bench does two things differently on the netlist, each where it arises:
+
+- **The diagonal pin.** The RTL's `dst_id` net does not survive synthesis: the
+  destination selection is anonymous gate logic, and the wires Yosys kept
+  (`rnd_dst`, `u1_r`, `u1_p`, `tr_id`) are aliases nothing reads. `DiagonalPin` falls
+  back to the register the selection reads, `rng`, and holds its `rnd_dst` byte
+  `[15:8]` at the smallest value whose uniform pick is the opposite node (the same
+  `cfg_pattern 0`, so the same destination). cocotb 2 cannot force one bit of a
+  packed vector, so the whole register is forced with the byte held, from the start
+  of the run, and re-forced after every falling edge, a release first letting the
+  flop's own update through; bit 7 of the byte is forced separately on `u2_r`, the
+  net Yosys rooted that flop's output at (`rng[15]` is the alias). Everything that
+  samples `rng` does so at a rising edge, so this is what forcing those eight flops
+  would give: the destination stays pinned and the rest of the LFSR runs free. The
+  `[pattern]` check reads the pinned destinations back off the `gen_dst` port, so a
+  pin that missed is a failure, not a quieter test. The RTL path is unchanged
+  (`dst_id` is forced for the run), so `results.json` is untouched.
+- **X as data.** A gate-level netlist holds X on state a fault leaves unreset, and
+  Icarus is X-pessimistic through gates. A probe that raised on it would end the run
+  without naming the check. The Probe reads a register holding X/Z as `None` and its
+  check fails naming the register (`[credit-conservation]`, or `[reset]` when the
+  mesh is held in reset); a top-level port the bench logs from does the same through
+  `port()` (`[checker]` for the error-flag ports, `[scoreboard]` for the logs).
+
+Negative control (`--inject-fault`): a temp copy of the netlist with every
+`sg13g2_xor2_1` swapped for `sg13g2_or2_1` (same pins, other function; the driver
+refuses a copy whose instance count is not a whole number of tile copies of the
+synthesis report's). It trips `[checker]` (`error flag: payload`),
+`[credit-conservation]` (a generator's credits do not add up to `DEPTH`) and
+`[scoreboard]` (X on `rx_pkt_valid`); all 76 runs fail.
+
+`results-gl.json` records the netlist's sha256, the PDK release tag and tarball
+sha256, the cell models' sha256, the wall-clock seconds and the same per-run points
+as `results.json` (simulated). Regenerated by each run; commit a new one only as new
+evidence. Any gate-level vs RTL divergence is filed as its own issue: the bench is
+not loosened to pass.
 
 ## Mesh through `klt functional-verification` (issue #64)
 
