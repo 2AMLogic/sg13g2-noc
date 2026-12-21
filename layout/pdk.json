@@ -9,6 +9,10 @@
   "variant": "ihp-sg13g2",
   "klt_pdk_version_stamp": "fetched:0.3.0",
   "cell_library": "sg13g2_stdcell",
+  "cell_model_sha256": {
+    "sg13g2_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "sg13g2_stdcell.v": "9c91c5311e0b10525b2e02bfd30910927d821c0928aff45cb7f34f3a6a3280f8"
+  },
   "liberty_corners": [
     "fast_1p32V_m40C",
     "fast_1p65V_m40C",

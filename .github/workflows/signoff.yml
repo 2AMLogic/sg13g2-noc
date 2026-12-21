@@ -32,6 +32,7 @@ jobs:
           # cocotb nor Icarus. It is the only bench check CI can run -- item 9's
           # cold start below is local_only and carries its committed outcome.
           python3 -I verification/selftest_lib_bench.py
+          python3 -I verification/selftest_mesh_gl.py
 
       - name: Negative-control verdict of run.sh holds
         run: |

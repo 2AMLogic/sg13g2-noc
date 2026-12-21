@@ -231,7 +231,7 @@ never occurs; the isolated router bench covers it.
 ## Mesh at gate level (issue #69)
 
 ```
-verification/run.sh mesh-gl                        # exit 0 = every run clean; writes mesh/results-gl.json; 22-27 min
+verification/run.sh mesh-gl                        # exit 0 = every run clean; writes mesh/results-gl.json; ~22 min
 verification/run.sh mesh-gl --inject-fault         # negative control: exits 1 and names the check; ~20 s
 ```
 
@@ -245,21 +245,20 @@ hand-written. DEPTH 4 set only (`sweep`, `adversarial`, `reset`): the netlist is
 synthesized at DEPTH 4 and takes no `-PDEPTH`. cocotb and Icarus are pinned as for
 every other mode. Three guards exit 2 before anything is simulated:
 `layout/mesh/check.sh` (the RTL has not changed since the netlist was generated, and
-the netlist is the bytes the synthesis report hashed), the cell models are present,
+the netlist is the bytes the synthesis report hashed), both installed cell models
+match the SHA-256 pins in `layout/pdk.json`,
 and the netlist's sha256 equals `netlist_sha256` in `layout/mesh/reports/synthesize.json`.
 
-It is not part of `run.sh all`: at gate level the DEPTH 4 set alone runs for
-1300 s on an unloaded core (1616 s in the committed record, taken on a shared worker
-under load; Icarus, zero delay) against 3.5 min for the whole RTL `mesh` mode, and
-item 9's cold start is the RTL benches.
+The committed gate-level sweep took 1320.6 s (about 22 min) for DEPTH 4 alone.
+The whole RTL `mesh` mode takes about 3.5 min. Item 9's cold start (`run.sh all`)
+runs the RTL benches, so the longer gate-level sweep is a separate command.
 
 What the committed run found: every one of the 76 runs clean, 16512 packets sent and
 as many received, no checker error, and all 72 non-diagonal runs identical to the
 RTL's `results.json` on every recorded field (packets, errors, drain, latency mean
-and max, offered and accepted throughput, hot fraction) -- cycle-exact agreement, so
-no synthesis divergence under this traffic. The four diagonal runs differ in timing
-only, as the pin below changes the generator's LFSR sequence; they pass the same
-checks.
+and max, offered and accepted throughput, hot fraction). The records contain
+aggregate timing metrics. The four diagonal runs pass the same checks and differ
+in timing metrics because the pin below changes the generator's LFSR sequence.
 
 The bench does two things differently on the netlist, each where it arises:
 
@@ -290,7 +289,9 @@ Negative control (`--inject-fault`): a temp copy of the netlist with every
 refuses a copy whose instance count is not a whole number of tile copies of the
 synthesis report's). It trips `[checker]` (`error flag: payload`),
 `[credit-conservation]` (a generator's credits do not add up to `DEPTH`) and
-`[scoreboard]` (X on `rx_pkt_valid`); all 76 runs fail.
+`[scoreboard]` (X on `rx_pkt_valid`); all 76 runs fail. A named check in the
+results of a failed test gives exit 1. A build or simulation failure without
+that evidence gives exit 2.
 
 `results-gl.json` records the netlist's sha256, the PDK release tag and tarball
 sha256, the cell models' sha256, the wall-clock seconds and the same per-run points

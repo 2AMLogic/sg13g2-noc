@@ -14,7 +14,7 @@
 #                                              negative control; exits 1 and names the check
 #   verification/run.sh mesh-gl                the same bench, zero delay, on the committed gate-level
 #                                              netlist (issue #69), DEPTH 4 set only; exit 2 if
-#                                              layout/mesh/check.sh fails or the PDK models are missing
+#                                              layout/mesh/check.sh fails or PDK model pins do not match
 #   verification/run.sh mesh-gl --inject-fault negative control; a temp copy of the netlist with one
 #                                              cell type swapped; exits 1 and names the check
 #   verification/run.sh all                    every bench behind a claimed number, then the

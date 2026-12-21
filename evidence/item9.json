@@ -52,7 +52,7 @@
         "role": "testbench",
         "path": "verification/mesh/run_bench.py",
         "passed": true,
-        "content_hash": "sha256:05187edd77c80e34a96fe6e6b738831737188b085d57dab93a565dca4fd02f8f"
+        "content_hash": "sha256:fcb288194c06071908f5472948caa06e8c2d3bb812c4f48bf9cf28641ec3739d"
       },
       {
         "check": "present",
@@ -80,7 +80,7 @@
         "role": "testbench",
         "path": "verification/run.sh",
         "passed": true,
-        "content_hash": "sha256:b98edf8f622b1d7810a7d5e98e5eef2add499c9803a8a92988963ede2be3862c"
+        "content_hash": "sha256:4b0bdda935cf022fa0508e7f82a1b1568d2dbb882f20e7818f906e356d3e667d"
       },
       {
         "check": "command",

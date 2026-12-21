@@ -1603,13 +1603,13 @@
    "sg13g2_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055"
   },
   "netlist": "layout/mesh/netlist/noc_mesh.v",
-  "netlist_sha256": "ad4187963c84476667766246a62f2f49202391793626485c5ddbeefc1e9a30d6",
+  "netlist_sha256": "7ed4c6b157485b3774b0e6589d46332f390b4fab780dcae8cba38822a8e95519",
   "note": "simulated (Icarus, zero-delay gate level: the committed Yosys sg13g2_stdcell netlist with the PDK cell models); DEPTH 4 set only, since the netlist is synthesized at DEPTH 4; same bench and scoreboard as results.json",
   "packets_per_node": 64,
   "pdk_release_tag": "v0.3.0",
   "pdk_tarball_sha256": "f6afb7a8d2adf3e40acd3fd2c7892fc93510e6f760565409a8df2b5b242254fc",
   "runs": 76,
   "runs_failed": 0,
-  "wall_time_s": 1616.3
+  "wall_time_s": 1320.6
  }
 }
