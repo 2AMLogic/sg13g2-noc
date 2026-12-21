@@ -18,8 +18,10 @@ separate SG13G2 tie cell for each constant input.
 
 The four R0 placements share a 1680 µm square envelope. The 33.6 µm peripheral
 ring accommodates mesh I/O, tie cells and routing on a 1747.2 µm square die.
-OpenROAD cuts the standard-cell rows around the four fixed macros before PDN
-generation. The generated floorplan DEF supplies only the die and rows to klt.
+OpenROAD cuts the standard-cell rows around the four fixed macros. It builds
+the SG13G2 grid and connects each tile's TopMetal2 supply pins down to the
+mesh's TopMetal1 straps. The floorplan DEF carries the rows, supply ports,
+vias and power grid into klt. All signal connectivity comes from the netlist.
 The router uses the detailed obstructions in the tile LEF to find paths to
 the two interior west-edge bands. The request supplies the matching tile GDS for
 stream assembly. [Mesh request](mesh/requests/place-and-route.json)
@@ -27,8 +29,9 @@ stream assembly. [Mesh request](mesh/requests/place-and-route.json)
 `layout/mesh/run.sh --pnr-check` prepares the inputs, runs
 `klt place-and-route REQUEST --check REPORT`, then runs a fresh route in
 `mesh/requests/.klt/` and compares the GDS bytes with `mesh/out/noc_mesh.gds`.
-Both modes check the routed DEF terminal groups against the elaborated RTL
-and read back the four tile transforms from the GDS. The detailed router log
+Both modes check the routed DEF terminal groups against the elaborated RTL,
+read the four tile transforms from the GDS and trace VDD and VSS through
+the upper metals to each tile. The detailed router log
 is under `mesh/requests/.klt/place-and-route/openroad-logs/`.
 
 ## Mesh synthesis: regenerated under klt 0.10.9 (issue #227)

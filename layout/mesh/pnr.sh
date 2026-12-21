@@ -37,6 +37,11 @@ jq -e '.status == "ok" and .stage_reached == "route" and
        (.congestion.completeness | .unrouted_net_count == 0 and .partially_routed_net_count == 0
         and .pin_connectivity.status == "checked")' "$result" >/dev/null || die "incomplete mesh route"
 python3 -I "$mesh/check_macro_nets.py" "$work/rtl.json" "$stage/noc_mesh.def"
+MESH_ROUTE_DB="$stage/noc_mesh_route.odb" openroad -no_init -exit /dev/stdin <<'TCL'
+read_db $::env(MESH_ROUTE_DB)
+check_power_grid -net VDD
+check_power_grid -net VSS
+TCL
 klt_uvx python -I "$mesh/check_macro_stream.py" "$stage/noc_mesh.gds"
 python3 -I layout/sanitize.py "$ROOT" "$PDK_ROOT" "$result"
 klt env-provenance lint-envelope "$result"
@@ -46,8 +51,18 @@ if [ "$1" = --pnr-check ]; then
   cmp "$stage/noc_mesh.gds" "$artifact" || die "fresh mesh GDS differs from the committed stream"
 else
   mkdir -p "$mesh/out" "$mesh/reports"
-  cp "$result" "$work/verified-report.json"
-  cp "$stage/noc_mesh.gds" "$work/verified-mesh.gds"
-  mv -T "$work/verified-mesh.gds" "$artifact"
-  mv -T "$work/verified-report.json" "$report"
+  pending="$(mktemp -d "$work/install.XXXXXX")"
+  trap 'rm -rf "$pending"' EXIT
+  cp "$result" "$pending/report"
+  cp "$stage/noc_mesh.gds" "$pending/gds"
+  if [[ -f "$report" ]]; then ln "$report" "$pending/previous-report"; fi
+  mv -T "$pending/report" "$report"
+  if ! mv -T "$pending/gds" "$artifact"; then
+    if [[ -f "$pending/previous-report" ]]; then
+      mv -T "$pending/previous-report" "$report"
+    else
+      rm -f "$report"
+    fi
+    die "could not install $artifact"
+  fi
 fi

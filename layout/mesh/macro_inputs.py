@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -45,7 +46,8 @@ def generate(work):
         cell["parameters"] = {}
     (work / "bound.json").write_text(json.dumps(design))
     yosys("read_json bound.json; clean -purge; "
-          "hilomap -hicell sg13g2_tiehi L_HI -locell sg13g2_tielo L_LO; clean -purge",
+          "hilomap -hicell sg13g2_tiehi L_HI -locell sg13g2_tielo L_LO; clean -purge; "
+          "add -inout VDD 1 noc_mesh; add -inout VSS 1 noc_mesh",
           work, work / "mapped.v", "verilog -noattr -noexpr")
     # The Yosys banner identifies the host's C++ compiler. It is not netlist content.
     lines = (work / "mapped.v").read_text().splitlines(keepends=True)
@@ -54,8 +56,8 @@ def generate(work):
     netlist = REQ / request["netlist"]
     netlist.write_text("".join(lines[1:]))
 
-    # cut_rows uses the actual site grid and LEF footprints. Only the die and
-    # rows go into the floorplan input. klt links and places the design itself.
+    # cut_rows uses the actual site grid and LEF footprints. Import the
+    # power grid as part of the floorplan. klt links and places the signal design.
     macros = request["macros"]
     placements = " ".join(f"{m['instance']} {m['x_um']} {m['y_um']} {m['orientation']}"
                           for m in macros)
@@ -63,10 +65,17 @@ def generate(work):
                MESH_PLACEMENTS=placements)
     subprocess.run(["openroad", "-no_init", "-exit", MESH / "macro_floorplan.tcl"],
                    cwd=work, env=env, check=True)
-    rows = (work / "floorplan.def").read_text().splitlines()
-    keys = ("VERSION ", "DIVIDERCHAR ", "BUSBITCHARS ", "DESIGN ", "UNITS ", "DIEAREA ", "ROW ")
-    (REQ / request["floorplan"]["def_path"]).write_text(
-        "".join(line + "\n" for line in rows if line.startswith(keys)) + "END DESIGN\n")
+    full = (work / "floorplan.def").read_text()
+    # place_macro must receive unplaced instances. Track generation and signal
+    # connectivity also belong to klt. Retain the via definitions, ports and
+    # routed SPECIALNETS that make up the PDN.
+    floorplan = re.sub(r"^TRACKS .*?\n", "", full, flags=re.MULTILINE)
+    for section in ("COMPONENTS", "NETS"):
+        floorplan, count = re.subn(rf"^{section} \d+ ;\n.*?^END {section}\n", "", floorplan,
+                                   flags=re.MULTILINE | re.DOTALL)
+        if count != 1:
+            raise ValueError(f"missing {section} in generated floorplan")
+    (REQ / request["floorplan"]["def_path"]).write_text(floorplan)
 
 
 if __name__ == "__main__":

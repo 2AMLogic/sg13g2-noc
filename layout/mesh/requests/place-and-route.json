@@ -8,16 +8,11 @@
   },
   "floorplan": {
     "method": "def",
-    "def_path": ".klt/rows.def"
+    "def_path": ".klt/ring.def"
   },
   "io": {
     "layer_h": "Metal3",
     "layer_v": "Metal2"
-  },
-  "power": {
-    "power_net": "VDD",
-    "ground_net": "VSS",
-    "preset": "sg13g2"
   },
   "constraints": {
     "clock_port": "clk",
