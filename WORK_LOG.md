@@ -8,9 +8,19 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-22
+
+- **PR #235**: chore(loom): resync installed Loom to v0.20.165
+- **PR #234**: chore(loom): resync installed Loom to v0.20.164
+
 ### 2026-12-21
 
+- **PR #233**: docs: refresh the roadmap to 2026-12-21
+- **PR #231**: feat(verification): run the mesh bench on the gate-level netlist
+- **PR #230**: fix(layout): regenerate mesh netlist and evidence under klt 0.10.9
 - **PR #228**: build: repin klt to 0.10.9 and commit the batch-routed tile GDS, LEF
+- **Issue #69** (closed): Run the 2x2 mesh scoreboard bench on the committed gate-level netlist (zero delay)
+- **Issue #227** (closed): layout/mesh/run.sh --check exits 3 under klt 0.10.9: the committed mesh netlist predates the pin (tie cells only)
 - **Issue #45** (closed): T1 item 2 (layout) part b: one-tile place-and-route and LEF abstract
 
 ### 2026-12-17
