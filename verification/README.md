@@ -92,6 +92,22 @@ needs neither cocotb nor Icarus:
 python3 -I verification/check_mesh_build_agreement.py   # exit 0 = all seven fields agree
 ```
 
+`hermetic.sh` is the CI step behind all of these: one `check` line per command
+that needs no simulator, klt or network -- this directory's three selftests and
+two drift checks, `spec/check-rows.py`, `layout/tile/selftest.sh` and
+`layout/mesh/selftest_compare_netlists.py`, the regression controls of the
+comparator behind the isomorphism claim in `layout/README.md` (unguarded until
+issue #237). Every check runs even after one fails, and each failure is named.
+The list lives in the script rather than in `signoff.yml` because the workflow
+is in item 10's hygiene inventory, so each edit to it costs a regenerated
+`evidence/item10.json` from a simulator host, while the script is in no
+inventory. It is not a mode of `run.sh`: that file is in item 9's inventory and
+probes Icarus and cocotb before any dispatch.
+
+```
+verification/hermetic.sh   # exit 0 = every check passed; the hermetic half of CI, locally
+```
+
 ## Endpoints loopback (issue #19)
 
 ```
