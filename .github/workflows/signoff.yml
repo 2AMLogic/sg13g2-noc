@@ -20,54 +20,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Spec table and its machine-readable rendering agree
-        run: |
-          # spec/noc.md section 1 vs spec/noc.rows.json (the rendering cited as
-          # item-6 evidence). No klt, no PDK: first check, fails fast.
-          python3 -I spec/check-rows.py
-
-      - name: Bench harness anti-false-pass invariants still hold
-        run: |
-          # Hermetic: cocotb_tools.runner is stubbed, so this needs neither
-          # cocotb nor Icarus. It is the only bench check CI can run -- item 9's
-          # cold start below is local_only and carries its committed outcome.
-          python3 -I verification/selftest_lib_bench.py
-          python3 -I verification/selftest_mesh_gl.py
-
-      - name: Negative-control verdict of run.sh holds
-        run: |
-          # Hermetic: iverilog and uvx are stand-ins on PATH, so this needs
-          # neither Icarus nor cocotb. It drives the real dispatcher (`run.sh
-          # all`, `run.sh endpoints-selftest`) and asserts that a negative
-          # control counts only when it exits 1 and names a tripped check --
-          # a launcher that dies before the bench ran must not pass (issue #181).
-          python3 -I verification/selftest_run_sh.py
-
-      - name: Mesh build declarations agree (bench vs klt request)
-        run: |
-          # Hermetic: run_bench.py is imported with cocotb_tools stubbed and
-          # never built or run, so this needs neither cocotb nor Icarus. It
-          # compares the bench's declaration (run_bench.py plus lib_bench.py's
-          # TIMESCALE/BUILD_ARGS) against klt-request-common.json field by
-          # field -- the duplication issue #109 left behind (issue #114).
-          python3 -I verification/check_mesh_build_agreement.py
-
-      - name: fv.sh request assembly and bench imports resolve
-        run: |
-          # Hermetic guard on the klt functional-verification path (issue #122),
-          # the driver of the attested item-5 envelopes, which CI cannot run
-          # (item 9's cold start is local_only). fv.sh --emit-requests hands the
-          # checker its own request assembly and Python path, so a hoist like
-          # ecf7ae5 (bench_vocab) fails here instead of standing on main. No
-          # simulator, no cocotb, no klt, no network.
-          python3 -I verification/check_fv_requests.py
-
-      - name: Tile netlist gate self-test holds
-        run: |
-          # Hermetic: jq, sed, and sha256sum only -- no synthesis, klt, yosys,
-          # or PDK. Guards shared netlist_body_sha256 / netlist_gate helpers in
-          # layout/lib.sh and committed tile synthesis metadata (issue #161).
-          bash layout/tile/selftest.sh
+      - name: Hermetic checks hold
+        # One step for every check that needs no klt, PDK, simulator or network.
+        # The list lives in verification/hermetic.sh, which is in no attested
+        # inventory, so adding a check there costs no re-attestation of this
+        # workflow (issue #237). The script runs every check even after one
+        # fails and names each that failed.
+        run: bash verification/hermetic.sh
 
       - name: Install pinned klayout-tools
         run: pip install "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)"
