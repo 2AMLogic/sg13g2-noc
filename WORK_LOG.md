@@ -10,6 +10,8 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ### 2026-12-22
 
+- **PR #238**: chore: move signoff's hermetic checks into one script
+- **Issue #237** (closed): Collapse signoff.yml's six hermetic steps into one script call: each new self-test costs an item-10 re-attestation, and one is unwired again
 - **PR #235**: chore(loom): resync installed Loom to v0.20.165
 - **PR #234**: chore(loom): resync installed Loom to v0.20.164
 
@@ -217,9 +219,3 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 - **PR #35**: docs: refresh README and attest T1 item 10 repo hygiene
 - **Issue #33** (closed): T1 item 10 (repo hygiene): current README status and reproduction steps, hygiene inventory, klt signoff --attest 10
 
-### 2026-10-23
-
-- **PR #20**: feat: add traffic generator, checker and cocotb loopback bench
-- **Issue #19** (closed): RTL: traffic generator and checker endpoints with the section 5 scoreboard, verified in loopback (T1 items 1, 9)
-- **PR #21**: feat: add noc_router RTL with isolated cocotb bench
-- **Issue #18** (closed): RTL: 5-port wormhole XY router with credit flow control, plus an isolated-router cocotb bench (T1 items 1, 9)
