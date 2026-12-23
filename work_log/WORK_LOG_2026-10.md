@@ -2,6 +2,12 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-23
+
+- **PR #20**: feat: add traffic generator, checker and cocotb loopback bench
+- **Issue #19** (closed): RTL: traffic generator and checker endpoints with the section 5 scoreboard, verified in loopback (T1 items 1, 9)
+- **PR #21**: feat: add noc_router RTL with isolated cocotb bench
+- **Issue #18** (closed): RTL: 5-port wormhole XY router with credit flow control, plus an isolated-router cocotb bench (T1 items 1, 9)
 ### 2026-10-21
 
 - **PR #14**: Bump Repo Skills 0.24.3 -> 0.24.7
