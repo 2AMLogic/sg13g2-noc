@@ -8,6 +8,10 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-24
+
+- **PR #241**: chore(loom): resync installed Loom to v0.20.176
+
 ### 2026-12-22
 
 - **PR #238**: chore: move signoff's hermetic checks into one script
