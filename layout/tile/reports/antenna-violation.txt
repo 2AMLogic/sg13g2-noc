@@ -1,0 +1,51 @@
+Net: u_router/_0350_
+  Pin:   u_router/_8101_/D (sg13g2_dfrbpq_1)
+    Layer: Via1
+      Partial area ratio:    0.33
+      Required ratio:   20.00 (Gate area) 
+      Cumulative area ratio:    0.33
+      Required ratio:    0.00 (Cumulative area) 
+
+    Layer: Metal2
+      Partial area ratio:    1.34
+      Required ratio:    0.00 (Gate area) 
+      Cumulative area ratio:    1.34
+      Required ratio:  200.00 (Cumulative area) 
+      Partial area ratio:    7.62
+      Required ratio:    0.00 (Side area) 
+      Cumulative area ratio:    7.62
+      Required ratio:    0.00 (Cumulative side area) 
+
+    Layer: Via2
+      Partial area ratio:    0.33
+      Required ratio:   20.00 (Gate area) 
+      Cumulative area ratio:    0.66
+      Required ratio:    0.00 (Cumulative area) 
+
+    Layer: Metal3
+      Partial area ratio:  857.11
+      Required ratio:    0.00 (Gate area) 
+      Cumulative area ratio:  858.44
+      Required ratio:  200.00 (Cumulative area) (VIOLATED)
+      Partial area ratio: 3860.23
+      Required ratio:    0.00 (Side area) 
+      Cumulative area ratio: 3867.86
+      Required ratio:    0.00 (Cumulative side area) 
+
+    Layer: Via3
+      Partial area ratio:    0.33
+      Required ratio:   20.00 (Gate area) 
+      Cumulative area ratio:    0.99
+      Required ratio:    0.00 (Cumulative area) 
+
+    Layer: Metal4
+      Partial area ratio:    3.14
+      Required ratio:    0.00 (Gate area) 
+      Cumulative area ratio:  861.58
+      Required ratio: 13240.00 (Cumulative area) 
+      Partial area ratio:   15.78
+      Required ratio:    0.00 (Side area) 
+      Cumulative area ratio: 3883.64
+      Required ratio:    0.00 (Cumulative side area) 
+
+

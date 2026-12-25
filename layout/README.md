@@ -116,6 +116,38 @@ Re-run with `layout/tile/run.sh`; the netlist is checked against the `TCHK_KEY_S
 
 **The tile outline was oversized; decision [0007](../spec/decisions/0007-tile-outline-shrink.md) shrinks it to 840 um.** Decision 0005 derived the 1120 um x 1120 um outline from the pre-#40 synthesis at 743,441 um2 and a 60 % target (59.3 % resulting); at 416,760 um2 the same outline is 33.2 % by synthesized area. By operator ruling (2026-12-01), 0007 shrinks the outline to 840 um x 840 um — 59.06 % by synthesized area, 840 = 2000 x 0.42 = 1750 x 0.48 um, on both track pitches — before the next `route` attempt, because the outline is baked into the routed GDS and changing it afterwards is a full re-run. Everything that depended on 1120 um moved with it: the pin ranges in `gen_request.py` (`--die` 840, `--band-hi` 820; the 212-pin cfg/status band needs 212 x 0.84 = 178.08 um and its range is now `[200, 820]`, still past the link range and 20 um below the top edge as before), the regenerated `place-and-route.json`, the 0003 abutment figures and the 0006 feedthrough budget (212 / 4000 = 5.3 % demand over the Metal3/Metal5 tracks of an 840 um edge, a static estimate). The rowed core at 840 um is 219 rows x 1732 sites, so OpenROAD's floorplan utilization was predicted to read about 60.6 %; the 840 um run read 60.04 %, the 0.10.9 netlist being 3,585 um2 smaller than the 0.9.1 one this record's figures come from. A route that fails on congestion at this outline comes back with its measurement for a ruling; the outline is not widened without one.
 
+## Tile DRC and antenna read (issue #245)
+
+[`tile/drc.sh`](tile/drc.sh) checks `out/noc_tile.gds` against `out/SHA256SUMS` and runs `klt drc --deck sg13g2` on it at the pinned klt, on this host. This is the tile alone: the mesh, and T1 item 3, are issue #27, and the manifest does not cite this report.
+
+**Result** ([`tile/reports/drc.json`](tile/reports/drc.json); 2026-12-25, klt 0.10.9, klayout 0.30.14, PDK stamp `fetched:0.3.0`): `status: clean`, 0 violations, 60 rules checked against geometry. Deck `sha256:bcfa8067...01d208`; input `sha256:cb91e642...c513d4`, the `SHA256SUMS` value. Run time 4627 s wall clock, one single-threaded process on a shared 8 vCPU worker that was also running other work. A few rules dominate it (`metal1.space.1` alone took about 35 min).
+
+"Clean" covers only what this curated deck checks. The three coverage fields, from the report:
+
+- `coverage.layers_in_stream_without_rules`: `8/2`, `8/25`, `10/2`, `10/25`, `30/2`, `30/25`, `99/31`, `134/2`, `134/25`, `189/4`.
+- `coverage.rules_skipped`: `metal5.enclosing.mim.1`, `mim.enclosing.topvia1.1`, `nwell.enclosing.nactiv.1`, `nwell.enclosing.nactiv.dig.1`, `nwell.enclosing.nactiv.hv.1`, `nwell.space.nactiv.1`, `nwell.space.nactiv.dig.1`, `nwell.space.nactiv.hv.1`.
+- `coverage.deck_scope`: `Act`, `Cnt`, `Cont upper-landing containment (curated)`, `Gat`, `M1`, `M2`, `M3`, `M4`, `M5`, `MIM`, `NW`, `Offgrid`, `TM1`, `TM2`, `TV1`, `TV2`, `V1`, `V2`, `V3`, `V4`, `Via1 upper-landing containment (curated)`, `Via2 upper-landing containment (curated)`, `Via3 upper-landing containment (curated)`, `Via4 upper-landing containment (curated)`, `pSD`.
+
+A group in `deck_scope` is not a complete group. The report's `coverage.unchecked_rules` (`Cnt.g1`, `Cnt.g2`, `NW.b1`, `pSD.c`, `pSD.c1`, `pSD.d`, `pSD.d1`) and `coverage.unmodeled_rules` name what was not run; the latter includes every antenna rule (`Ant.*`), latch-up (`LU.*`), fill and slit rules.
+
+**Negative control** ([`tile/reports/drc-negative-control.json`](tile/reports/drc-negative-control.json), `tile/drc.sh --negative-control`): a scratch copy of the GDS with two TopMetal1 squares drawn 0.5 um apart ([`tile/drc_inject.py`](tile/drc_inject.py)). The hash gate refuses the copy (exit 2); the same `klt drc` call on it then exits 3 with `rule_counts: {"topmetal1.space.1": 1}`, in 9 s. It is restricted to that one rule with `--rules`, so it shows that this path reads the tile and fails on a drawn violation, not that each of the other rules does.
+
+**Batch does not work at this pin.** `tile/drc.sh --batch` asserts the pinned deck hash on the fleet runner. The one job whose result was collected (`klt-drc-1f7072cb7fb5`, 2028 s) failed because the runner's `sg13g2` deck is `sha256:9ba87a3f...22e3d1`, so it produced no report ([klayout-tools#11120](https://github.com/2AMLogic/klayout-tools/issues/11120)).
+
+### The router's one antenna violation
+
+| net | pin | layer | cumulative area ratio | limit |
+|---|---|---|---|---|
+| `u_router/_0350_` | `u_router/_8101_/D` (`sg13g2_dfrbpq_1`) | Metal3 | 858.44 | 200.00 |
+
+The full per-layer block for that net is [`tile/reports/antenna-violation.txt`](tile/reports/antenna-violation.txt), and [`tile/antenna_router.sh`](tile/antenna_router.sh) reproduces it.
+
+**How it was obtained** (2026-12-25). The route job's own log holds only the counts (1 net, 1 pin), because `klt place-and-route` runs `check_antennas` without `-verbose` ([klayout-tools#11119](https://github.com/2AMLogic/klayout-tools/issues/11119)). The outputs of job `klt-par-cc6ec3753857` were still retained, so they were re-collected with `klt place-and-route --attach` (no new route), and `check_antennas -verbose` was run on the job's routed DEF with the PDK's `sg13g2_tech.lef` and `sg13g2_stdcell.lef`. The GDS collected with that DEF has the committed sha256. The local run used the pinned OpenROAD `26Q3-1510-g6cb3f2b704`, not the fleet's `26Q4-1310-g98c6045c72` (the pinned one cannot read the job's `.odb`); it counts the same 1 net and 1 pin violation as the job's log. The script depends on the fleet still retaining the job; the committed report does not.
+
+`klt erc` was also run ([`tile/antenna.sh`](tile/antenna.sh), spec [`tile/requests/erc-antenna.json`](tile/requests/erc-antenna.json), result [`tile/reports/erc-antenna-summary.json`](tile/reports/erc-antenna-summary.json)). It is a different check from the router's: it reports 171 of 79,167 gate nets over the IHP without-diode limit (`Ant_b`, 200), first exceeding it on Metal2 (49), Metal3 (89), Metal4 (20) or Metal5 (13); 15 of them carry a port label. It models no protection diode or driver diffusion, so these findings are not 171 violations of the PDK rules, and none is matched to the router's violation here.
+
+For [`ROADMAP.md`](../ROADMAP.md) open question 3: the router counts one violation after repair, on the net above. Nothing has been re-routed or changed.
+
 ## Tile gate-level LVS (issue #246)
 
 [`tile/lvs.sh`](tile/lvs.sh) runs `klt extract` (`--abstract-cells "sg13g2_*" --def-net-names`) on the committed `tile/out/noc_tile.gds`, then `klt lvs` ([`tile/requests/lvs.json`](tile/requests/lvs.json), `reference.form: gate-level-verilog`) against the as-built netlist `tile/out/noc_tile.v`. It exits 0 only if `status` and `power_connectivity.status` are both `match`, 1 if either is not, and 2 if the run could not be made.
