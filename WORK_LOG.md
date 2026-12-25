@@ -8,6 +8,13 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-25
+
+- **PR #248**: layout: signoff DRC on the routed tile; record what is known about its antenna violation
+- **PR #249**: feat(layout): commit the tile's as-built netlist and run gate-level LVS on it
+- **Issue #245** (closed): Run signoff DRC on the committed routed tile now and identify its one antenna violation
+- **Issue #246** (closed): Commit the routed tile's as-built netlist and run gate-level LVS on the tile
+
 ### 2026-12-24
 
 - **PR #240**: Bump Repo Skills 0.29.20 -> 0.29.29
