@@ -1,0 +1,1398 @@
+{
+  "tool": "klt erc",
+  "exit_code": 3,
+  "status": "violations",
+  "erc_status": "clean",
+  "pdk": "ihp-sg13g2",
+  "top": "noc_tile",
+  "gate_count": 79167,
+  "violating_gate_net_count": 171,
+  "named_violating_gate_net_count": 15,
+  "violating_by_first_layer": {
+    "Metal2": 49,
+    "Metal3": 89,
+    "Metal4": 20,
+    "Metal5": 13
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klayout_version": "0.30.14",
+    "input": {
+      "content_hash": "sha256:cb91e6429b7ac49d7837ef310ad5a9fe4bea0e967da205f68dc4612112c513d4",
+      "role": "layout"
+    },
+    "spec": {
+      "content_hash": "sha256:2ece46f11923a4df509eba82d1203fb26d744b5bf2bb1da255e6e71cbdd47097"
+    }
+  },
+  "violating_gate_nets": [
+    {
+      "gate_id": "gate58",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 294.661172,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate97",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 200.066392,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate103",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 216.256868,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate505",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 388.824863,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate528",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 217.701923,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate1261",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 253.657051,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate1279",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 207.482143,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate2098",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 201.421703,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate2478",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 209.747711,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate6190",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 659.953068,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate6310",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 604.637363,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate8232",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 984.163233,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate8598",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1131.852106,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate8677",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 958.229167,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate8883",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 281.165293,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate8984",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 210.11859,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9015",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 987.4288,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9301",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 321.978022,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9374",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1045.057005,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9448",
+      "net": null,
+      "gate_area_um2": 0.5655,
+      "first_layer": "Metal3",
+      "ratio": 273.729531,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9576",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 268.885073,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9637",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 985.921245,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9656",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 964.694826,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9663",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1052.784112,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9752",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1021.881868,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate9994",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 215.58837,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate10067",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 323.324176,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate10544",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 237.578984,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate10595",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 931.73283,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate10804",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 886.467491,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate10886",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1053.469322,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate11154",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 989.580357,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate11255",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1001.394002,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate11526",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 229.615842,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate11632",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1051.85554,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate11859",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 959.244963,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12012",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1071.714515,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12019",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 933.042582,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12307",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 219.223901,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12379",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 961.864698,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12384",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1022.033425,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12426",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 262.812729,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12732",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1136.110119,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12737",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1009.733059,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12772",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 920.879121,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12934",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal5",
+      "ratio": 1036.066621,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate12994",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 349.603776,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13090",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1057.575549,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13156",
+      "net": null,
+      "gate_area_um2": 0.4836,
+      "first_layer": "Metal3",
+      "ratio": 251.287221,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13332",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1094.163233,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13490",
+      "net": null,
+      "gate_area_um2": 0.4433,
+      "first_layer": "Metal5",
+      "ratio": 267.865328,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13674",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal4",
+      "ratio": 324.267941,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13761",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1042.533196,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate13787",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1134.206273,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate14119",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1047.743132,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate14462",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1084.899954,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate14465",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1022.611722,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate14592",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal2",
+      "ratio": 304.643714,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate14874",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 922.774725,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate15209",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1073.500458,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate15596",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1071.507555,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate16171",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 1068.832875,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate16226",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 200.89011,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate16506",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 253.662546,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate16536",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 248.49359,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate16846",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal4",
+      "ratio": 223.443755,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate16860",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 201.183608,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate17084",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 246.769231,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate17233",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 240.634615,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate17896",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 295.718864,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate18272",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 261.891026,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate18694",
+      "net": null,
+      "gate_area_um2": 0.4225,
+      "first_layer": "Metal3",
+      "ratio": 236.985385,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate20021",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 781.494963,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate20675",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 758.260531,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate20873",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 206.589964,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate21552",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 412.183865,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate21986",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal4",
+      "ratio": 295.743551,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22036",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 793.908883,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22044",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 755.674451,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22188",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 319.926595,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22313",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 209.358974,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22316",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal4",
+      "ratio": 371.394127,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22556",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 420.169559,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate22561",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal4",
+      "ratio": 204.265054,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate23237",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal2",
+      "ratio": 223.565233,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate23370",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 818.91163,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24032",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 780.417125,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24374",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 709.756868,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24394",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 684.560897,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24400",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 686.156136,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24657",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 752.524267,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24658",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 771.530678,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24730",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 839.541667,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24731",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 685.0,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24736",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 664.242216,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24741",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 705.10989,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24745",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 802.322344,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate24984",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 841.775183,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25067",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 810.298077,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25068",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 783.193681,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25405",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 611.734432,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25410",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 295.371337,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25417",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 202.099817,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25749",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 643.998626,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25760",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 656.645147,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25762",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 654.097527,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate25767",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 668.286172,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26003",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 605.598443,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26004",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 659.078297,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26087",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 705.775183,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26093",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 614.993132,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26095",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 614.349817,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26196",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 248.312148,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26424",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 615.961996,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26436",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 689.837454,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate26896",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal4",
+      "ratio": 227.724773,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate27036",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal4",
+      "ratio": 684.414377,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate27162",
+      "net": null,
+      "gate_area_um2": 0.3614,
+      "first_layer": "Metal2",
+      "ratio": 319.263213,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate28390",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 323.412172,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate28394",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 358.128515,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate29078",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal4",
+      "ratio": 200.234181,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate29480",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 324.314309,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate30486",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal4",
+      "ratio": 207.468879,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate31554",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 270.989329,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate31941",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 287.355045,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate32248",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 265.399104,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate32305",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 213.068728,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate32661",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 368.212946,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate33183",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 232.003309,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate35137",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 220.047133,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate35258",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 646.033425,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate36045",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 758.294185,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37158",
+      "net": "gen_seq[6]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 205.325269,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37405",
+      "net": "gen_seq[8]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 205.609498,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37452",
+      "net": "gen_seq[7]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal5",
+      "ratio": 221.714516,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37453",
+      "net": "cfg_check_dst",
+      "gate_area_um2": 0.1924,
+      "first_layer": "Metal4",
+      "ratio": 202.337058,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37793",
+      "net": "gen_seq[12]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 205.139247,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37835",
+      "net": "gen_seq[2]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 207.230287,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37838",
+      "net": "gen_seq[1]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 215.340323,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate37895",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 820.6337,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38196",
+      "net": "gen_seq[15]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 229.15681,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38197",
+      "net": "gen_seq[14]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 211.051075,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38199",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 569.074863,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38200",
+      "net": "gen_seq[10]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 204.032079,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38208",
+      "net": "gen_seq[13]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 202.405824,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38209",
+      "net": "gen_seq[11]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 206.817025,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38575",
+      "net": "gen_seq[0]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 224.341756,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38586",
+      "net": "gen_dst[3]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 208.450717,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate38587",
+      "net": "gen_dst[2]",
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 231.789068,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate39813",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal5",
+      "ratio": 222.342535,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate40585",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 234.261023,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate41773",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 342.997622,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate43006",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 277.596623,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate46966",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 518.593407,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate47426",
+      "net": null,
+      "gate_area_um2": 0.1807,
+      "first_layer": "Metal3",
+      "ratio": 209.014665,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate49190",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 223.248593,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate49487",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal4",
+      "ratio": 204.265009,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate50121",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 214.044911,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate50130",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal2",
+      "ratio": 289.477369,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate50206",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 222.821547,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate50565",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal4",
+      "ratio": 205.010905,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate51239",
+      "net": null,
+      "gate_area_um2": 0.2418,
+      "first_layer": "Metal3",
+      "ratio": 267.112696,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate51945",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal3",
+      "ratio": 241.348265,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate56173",
+      "net": null,
+      "gate_area_um2": 0.2132,
+      "first_layer": "Metal4",
+      "ratio": 205.127228,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate56518",
+      "net": null,
+      "gate_area_um2": 0.279,
+      "first_layer": "Metal3",
+      "ratio": 204.631272,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate56707",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 509.33196,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate57039",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal3",
+      "ratio": 357.262363,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate57144",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 534.267857,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate57155",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 513.465659,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate57559",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 481.348901,
+      "limit": 200.0
+    },
+    {
+      "gate_id": "gate59975",
+      "net": null,
+      "gate_area_um2": 0.1092,
+      "first_layer": "Metal2",
+      "ratio": 277.765797,
+      "limit": 200.0
+    }
+  ]
+}
