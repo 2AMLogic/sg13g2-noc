@@ -1,0 +1,3242 @@
+{
+  "schema_version": 3,
+  "engine": "klayout",
+  "layout": {
+    "path": null,
+    "scope": "external"
+  },
+  "reference": {
+    "path": "layout/tile/out/noc_tile.v",
+    "scope": "repo"
+  },
+  "top": "NOC_TILE",
+  "reference_top": "NOC_TILE",
+  "reference_conversion": {
+    "form": "gate-level-verilog",
+    "library": "sg13g2_stdcell",
+    "pdk": "ihp-sg13g2",
+    "pdk_root": null,
+    "pin_order_files": null
+  },
+  "parameter_tolerance": null,
+  "options": {
+    "combine_devices": false,
+    "combine_devices_per_circuit": null,
+    "combine_devices_max_attempts": 25,
+    "flatten_layout": false,
+    "flatten_reference": false,
+    "netgen_setup": null,
+    "parameter_tolerance": null,
+    "compare_parameters": null,
+    "power_connectivity": null,
+    "anchor_top_level_pins": null,
+    "strict_top_level_pin_count": false,
+    "compare_mos_flavour": false,
+    "ignore_mos_bulk": false,
+    "supply_nets": [
+      "GND",
+      "VCC",
+      "VDD",
+      "VGND",
+      "VPWR",
+      "VSS"
+    ],
+    "finfet_bulk": null,
+    "normalize_stacks": false
+  },
+  "hints_applied": null,
+  "constant_nets_applied": null,
+  "status": "match",
+  "power_connectivity": {
+    "status": "match",
+    "reason": null,
+    "power_pins": [
+      "VDD",
+      "VSS"
+    ],
+    "power_pins_derivation": {
+      "rule": "declared-by-every-instantiated-master",
+      "masters": [
+        "SG13G2_A21OI_1",
+        "SG13G2_A21O_1",
+        "SG13G2_A221OI_1",
+        "SG13G2_A22OI_1",
+        "SG13G2_AND2_1",
+        "SG13G2_AND3_1",
+        "SG13G2_AND4_1",
+        "SG13G2_ANTENNANP",
+        "SG13G2_BUF_1",
+        "SG13G2_BUF_16",
+        "SG13G2_DFRBPQ_1",
+        "SG13G2_INV_1",
+        "SG13G2_MUX2_1",
+        "SG13G2_MUX4_1",
+        "SG13G2_NAND2B_1",
+        "SG13G2_NAND2_1",
+        "SG13G2_NAND3B_1",
+        "SG13G2_NAND3_1",
+        "SG13G2_NAND4_1",
+        "SG13G2_NOR2B_1",
+        "SG13G2_NOR2_1",
+        "SG13G2_NOR3_1",
+        "SG13G2_NOR4_1",
+        "SG13G2_O21AI_1",
+        "SG13G2_OR2_1",
+        "SG13G2_OR3_1",
+        "SG13G2_OR4_1",
+        "SG13G2_TIEHI",
+        "SG13G2_XNOR2_1",
+        "SG13G2_XOR2_1"
+      ],
+      "master_count": 30,
+      "corroborated": true,
+      "reason": null
+    },
+    "instance_count": 93973,
+    "expected_nets": null,
+    "unchecked_expected_pins": [],
+    "excluded_pins": [],
+    "well_pin_method": null,
+    "findings": [],
+    "finding_count": 0,
+    "substrate_pin_method": null
+  },
+  "body_verification": {
+    "status": "unchecked",
+    "reason": "no request.layout.deck was given (the pre-extracted request.layout.netlist form), so nothing establishes this layout's substrate/well-tap convention and no synthesized body net can be told apart from a real one -- this run verified nothing about the device bodies either way",
+    "device_classes": [],
+    "device_count": 0,
+    "inspected_count": 0,
+    "findings": [],
+    "finding_count": 0
+  },
+  "top_level_pin_anchoring": {
+    "enabled": true,
+    "anchored_pin_count": 352
+  },
+  "device_parameter_coverage": [],
+  "mismatches_omitted": false,
+  "mismatch_count": 142,
+  "error_count": 0,
+  "category_counts": {
+    "topology.power_only_pruned": 1,
+    "topology.reference_port_alias_joined": 140,
+    "topology.top_level_pins_anchored": 1
+  },
+  "category_error_counts": {},
+  "counts": {
+    "nets": {
+      "layout": 26016,
+      "reference": 26014,
+      "matched": 26186
+    },
+    "devices": {
+      "layout": 0,
+      "reference": 0,
+      "matched": 0
+    },
+    "pins": {
+      "layout": 25965,
+      "reference": 492,
+      "matched": 26135
+    }
+  },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [
+      "CLKNET_0_CLK",
+      "CLKNET_2_0_0_CLK",
+      "CLKNET_2_1_0_CLK",
+      "CLKNET_2_2_0_CLK",
+      "CLKNET_2_3_0_CLK",
+      "CLKNET_6_0_0_CLK",
+      "CLKNET_6_10_0_CLK",
+      "CLKNET_6_11_0_CLK",
+      "CLKNET_6_12_0_CLK",
+      "CLKNET_6_13_0_CLK",
+      "CLKNET_6_14_0_CLK",
+      "CLKNET_6_15_0_CLK",
+      "CLKNET_6_16_0_CLK",
+      "CLKNET_6_17_0_CLK",
+      "CLKNET_6_18_0_CLK",
+      "CLKNET_6_19_0_CLK",
+      "CLKNET_6_1_0_CLK",
+      "CLKNET_6_20_0_CLK",
+      "CLKNET_6_21_0_CLK",
+      "CLKNET_6_22_0_CLK"
+    ],
+    "layout_only_pins_count": 25473,
+    "layout_only_pins_truncated": true,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [],
+  "warnings": [],
+  "device_classes": null,
+  "environment": {
+    "engine": "klayout",
+    "engine_version": "0.30.14",
+    "netgen_binary": null,
+    "layout_sha256": "e87a2ba8ad50b98897e500fc48c8b80f25e963c38dc3118a8ea839d10742820a",
+    "layout_netlist_closure": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "e87a2ba8ad50b98897e500fc48c8b80f25e963c38dc3118a8ea839d10742820a"
+      }
+    ],
+    "reference_sha256": "07c1cfcdfb555e73ec6814c1bf2da74e94e7bf3552efd2edb7d9c9601fd6bb99",
+    "extracted_netlist": null
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-11-23T06:50:35Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": null,
+    "input": {
+      "content_hash": "sha256:e87a2ba8ad50b98897e500fc48c8b80f25e963c38dc3118a8ea839d10742820a",
+      "role": "netlist"
+    },
+    "klayout_version_mismatch": false,
+    "pin_order_sources": [
+      {
+        "library": "sg13g2_stdcell",
+        "path": "$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice",
+        "cells": 84,
+        "sha256": "e9d9d5f58f118326588323dbb7a0c669ddfc19af700d838d0772e0e31f0841ac"
+      }
+    ]
+  },
+  "mismatches": [
+    {
+      "category": "topology.power_only_pruned",
+      "severity": "warning",
+      "description": "removed layout-side circuit(s) whose every declared pin is a power/ground pin of the reference library (a pin the library declares but the gate-level-Verilog reference never carries), and every instance of them, before comparing -- 2 circuit(s): SG13G2_FILL_1, SG13G2_FILL_2 (see docs/cli/lvs.md, \"topology.power_only_pruned\")",
+      "side": "layout",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": null,
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) cr_out[0] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_cr[0]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_cr[0]",
+        "aliased_ports": [
+          "cr_out[0]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) cr_out[1] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_cr[1]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_cr[1]",
+        "aliased_ports": [
+          "cr_out[1]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) cr_out[2] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_cr[2]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_cr[2]",
+        "aliased_ports": [
+          "cr_out[2]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) cr_out[3] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_cr[3]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_cr[3]",
+        "aliased_ports": [
+          "cr_out[3]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[0] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[0]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[0]",
+        "aliased_ports": [
+          "lk_out_data[0]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[100] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[100]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[100]",
+        "aliased_ports": [
+          "lk_out_data[100]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[101] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[101]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[101]",
+        "aliased_ports": [
+          "lk_out_data[101]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[102] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[102]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[102]",
+        "aliased_ports": [
+          "lk_out_data[102]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[103] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[103]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[103]",
+        "aliased_ports": [
+          "lk_out_data[103]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[104] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[104]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[104]",
+        "aliased_ports": [
+          "lk_out_data[104]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[105] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[105]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[105]",
+        "aliased_ports": [
+          "lk_out_data[105]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[106] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[106]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[106]",
+        "aliased_ports": [
+          "lk_out_data[106]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[107] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[107]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[107]",
+        "aliased_ports": [
+          "lk_out_data[107]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[108] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[108]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[108]",
+        "aliased_ports": [
+          "lk_out_data[108]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[109] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[109]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[109]",
+        "aliased_ports": [
+          "lk_out_data[109]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[10] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[10]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[10]",
+        "aliased_ports": [
+          "lk_out_data[10]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[110] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[110]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[110]",
+        "aliased_ports": [
+          "lk_out_data[110]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[111] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[111]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[111]",
+        "aliased_ports": [
+          "lk_out_data[111]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[112] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[112]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[112]",
+        "aliased_ports": [
+          "lk_out_data[112]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[113] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[113]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[113]",
+        "aliased_ports": [
+          "lk_out_data[113]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[114] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[114]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[114]",
+        "aliased_ports": [
+          "lk_out_data[114]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[115] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[115]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[115]",
+        "aliased_ports": [
+          "lk_out_data[115]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[116] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[116]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[116]",
+        "aliased_ports": [
+          "lk_out_data[116]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[117] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[117]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[117]",
+        "aliased_ports": [
+          "lk_out_data[117]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[118] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[118]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[118]",
+        "aliased_ports": [
+          "lk_out_data[118]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[119] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[119]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[119]",
+        "aliased_ports": [
+          "lk_out_data[119]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[11] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[11]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[11]",
+        "aliased_ports": [
+          "lk_out_data[11]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[120] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[120]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[120]",
+        "aliased_ports": [
+          "lk_out_data[120]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[121] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[121]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[121]",
+        "aliased_ports": [
+          "lk_out_data[121]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[122] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[122]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[122]",
+        "aliased_ports": [
+          "lk_out_data[122]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[123] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[123]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[123]",
+        "aliased_ports": [
+          "lk_out_data[123]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[124] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[124]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[124]",
+        "aliased_ports": [
+          "lk_out_data[124]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[125] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[125]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[125]",
+        "aliased_ports": [
+          "lk_out_data[125]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[126] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[126]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[126]",
+        "aliased_ports": [
+          "lk_out_data[126]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[127] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[127]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[127]",
+        "aliased_ports": [
+          "lk_out_data[127]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[12] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[12]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[12]",
+        "aliased_ports": [
+          "lk_out_data[12]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[13] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[13]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[13]",
+        "aliased_ports": [
+          "lk_out_data[13]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[14] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[14]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[14]",
+        "aliased_ports": [
+          "lk_out_data[14]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[15] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[15]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[15]",
+        "aliased_ports": [
+          "lk_out_data[15]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[16] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[16]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[16]",
+        "aliased_ports": [
+          "lk_out_data[16]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[17] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[17]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[17]",
+        "aliased_ports": [
+          "lk_out_data[17]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[18] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[18]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[18]",
+        "aliased_ports": [
+          "lk_out_data[18]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[19] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[19]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[19]",
+        "aliased_ports": [
+          "lk_out_data[19]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[1] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[1]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[1]",
+        "aliased_ports": [
+          "lk_out_data[1]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[20] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[20]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[20]",
+        "aliased_ports": [
+          "lk_out_data[20]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[21] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[21]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[21]",
+        "aliased_ports": [
+          "lk_out_data[21]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[22] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[22]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[22]",
+        "aliased_ports": [
+          "lk_out_data[22]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[23] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[23]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[23]",
+        "aliased_ports": [
+          "lk_out_data[23]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[24] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[24]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[24]",
+        "aliased_ports": [
+          "lk_out_data[24]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[25] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[25]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[25]",
+        "aliased_ports": [
+          "lk_out_data[25]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[26] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[26]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[26]",
+        "aliased_ports": [
+          "lk_out_data[26]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[27] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[27]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[27]",
+        "aliased_ports": [
+          "lk_out_data[27]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[28] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[28]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[28]",
+        "aliased_ports": [
+          "lk_out_data[28]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[29] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[29]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[29]",
+        "aliased_ports": [
+          "lk_out_data[29]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[2] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[2]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[2]",
+        "aliased_ports": [
+          "lk_out_data[2]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[30] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[30]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[30]",
+        "aliased_ports": [
+          "lk_out_data[30]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[31] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[31]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[31]",
+        "aliased_ports": [
+          "lk_out_data[31]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[32] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[32]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[32]",
+        "aliased_ports": [
+          "lk_out_data[32]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[33] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[33]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[33]",
+        "aliased_ports": [
+          "lk_out_data[33]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[34] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[34]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[34]",
+        "aliased_ports": [
+          "lk_out_data[34]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[35] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[35]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[35]",
+        "aliased_ports": [
+          "lk_out_data[35]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[36] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[36]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[36]",
+        "aliased_ports": [
+          "lk_out_data[36]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[37] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[37]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[37]",
+        "aliased_ports": [
+          "lk_out_data[37]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[38] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[38]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[38]",
+        "aliased_ports": [
+          "lk_out_data[38]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[39] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[39]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[39]",
+        "aliased_ports": [
+          "lk_out_data[39]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[3] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[3]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[3]",
+        "aliased_ports": [
+          "lk_out_data[3]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[40] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[40]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[40]",
+        "aliased_ports": [
+          "lk_out_data[40]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[41] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[41]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[41]",
+        "aliased_ports": [
+          "lk_out_data[41]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[42] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[42]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[42]",
+        "aliased_ports": [
+          "lk_out_data[42]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[43] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[43]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[43]",
+        "aliased_ports": [
+          "lk_out_data[43]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[44] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[44]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[44]",
+        "aliased_ports": [
+          "lk_out_data[44]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[45] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[45]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[45]",
+        "aliased_ports": [
+          "lk_out_data[45]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[46] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[46]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[46]",
+        "aliased_ports": [
+          "lk_out_data[46]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[47] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[47]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[47]",
+        "aliased_ports": [
+          "lk_out_data[47]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[48] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[48]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[48]",
+        "aliased_ports": [
+          "lk_out_data[48]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[49] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[49]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[49]",
+        "aliased_ports": [
+          "lk_out_data[49]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[4] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[4]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[4]",
+        "aliased_ports": [
+          "lk_out_data[4]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[50] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[50]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[50]",
+        "aliased_ports": [
+          "lk_out_data[50]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[51] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[51]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[51]",
+        "aliased_ports": [
+          "lk_out_data[51]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[52] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[52]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[52]",
+        "aliased_ports": [
+          "lk_out_data[52]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[53] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[53]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[53]",
+        "aliased_ports": [
+          "lk_out_data[53]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[54] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[54]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[54]",
+        "aliased_ports": [
+          "lk_out_data[54]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[55] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[55]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[55]",
+        "aliased_ports": [
+          "lk_out_data[55]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[56] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[56]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[56]",
+        "aliased_ports": [
+          "lk_out_data[56]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[57] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[57]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[57]",
+        "aliased_ports": [
+          "lk_out_data[57]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[58] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[58]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[58]",
+        "aliased_ports": [
+          "lk_out_data[58]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[59] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[59]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[59]",
+        "aliased_ports": [
+          "lk_out_data[59]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[5] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[5]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[5]",
+        "aliased_ports": [
+          "lk_out_data[5]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[60] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[60]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[60]",
+        "aliased_ports": [
+          "lk_out_data[60]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[61] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[61]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[61]",
+        "aliased_ports": [
+          "lk_out_data[61]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[62] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[62]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[62]",
+        "aliased_ports": [
+          "lk_out_data[62]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[63] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[63]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[63]",
+        "aliased_ports": [
+          "lk_out_data[63]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[64] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[64]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[64]",
+        "aliased_ports": [
+          "lk_out_data[64]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[65] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[65]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[65]",
+        "aliased_ports": [
+          "lk_out_data[65]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[66] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[66]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[66]",
+        "aliased_ports": [
+          "lk_out_data[66]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[67] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[67]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[67]",
+        "aliased_ports": [
+          "lk_out_data[67]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[68] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[68]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[68]",
+        "aliased_ports": [
+          "lk_out_data[68]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[69] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[69]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[69]",
+        "aliased_ports": [
+          "lk_out_data[69]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[6] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[6]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[6]",
+        "aliased_ports": [
+          "lk_out_data[6]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[70] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[70]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[70]",
+        "aliased_ports": [
+          "lk_out_data[70]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[71] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[71]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[71]",
+        "aliased_ports": [
+          "lk_out_data[71]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[72] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[72]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[72]",
+        "aliased_ports": [
+          "lk_out_data[72]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[73] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[73]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[73]",
+        "aliased_ports": [
+          "lk_out_data[73]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[74] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[74]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[74]",
+        "aliased_ports": [
+          "lk_out_data[74]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[75] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[75]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[75]",
+        "aliased_ports": [
+          "lk_out_data[75]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[76] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[76]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[76]",
+        "aliased_ports": [
+          "lk_out_data[76]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[77] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[77]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[77]",
+        "aliased_ports": [
+          "lk_out_data[77]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[78] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[78]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[78]",
+        "aliased_ports": [
+          "lk_out_data[78]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[79] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[79]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[79]",
+        "aliased_ports": [
+          "lk_out_data[79]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[7] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[7]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[7]",
+        "aliased_ports": [
+          "lk_out_data[7]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[80] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[80]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[80]",
+        "aliased_ports": [
+          "lk_out_data[80]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[81] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[81]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[81]",
+        "aliased_ports": [
+          "lk_out_data[81]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[82] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[82]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[82]",
+        "aliased_ports": [
+          "lk_out_data[82]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[83] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[83]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[83]",
+        "aliased_ports": [
+          "lk_out_data[83]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[84] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[84]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[84]",
+        "aliased_ports": [
+          "lk_out_data[84]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[85] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[85]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[85]",
+        "aliased_ports": [
+          "lk_out_data[85]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[86] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[86]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[86]",
+        "aliased_ports": [
+          "lk_out_data[86]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[87] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[87]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[87]",
+        "aliased_ports": [
+          "lk_out_data[87]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[88] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[88]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[88]",
+        "aliased_ports": [
+          "lk_out_data[88]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[89] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[89]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[89]",
+        "aliased_ports": [
+          "lk_out_data[89]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[8] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[8]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[8]",
+        "aliased_ports": [
+          "lk_out_data[8]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[90] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[90]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[90]",
+        "aliased_ports": [
+          "lk_out_data[90]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[91] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[91]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[91]",
+        "aliased_ports": [
+          "lk_out_data[91]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[92] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[92]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[92]",
+        "aliased_ports": [
+          "lk_out_data[92]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[93] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[93]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[93]",
+        "aliased_ports": [
+          "lk_out_data[93]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[94] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[94]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[94]",
+        "aliased_ports": [
+          "lk_out_data[94]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[95] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[95]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[95]",
+        "aliased_ports": [
+          "lk_out_data[95]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[96] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[96]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[96]",
+        "aliased_ports": [
+          "lk_out_data[96]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[97] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[97]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[97]",
+        "aliased_ports": [
+          "lk_out_data[97]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[98] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[98]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[98]",
+        "aliased_ports": [
+          "lk_out_data[98]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[99] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[99]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[99]",
+        "aliased_ports": [
+          "lk_out_data[99]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_data[9] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_data[9]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_data[9]",
+        "aliased_ports": [
+          "lk_out_data[9]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_last[0] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_last[0]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_last[0]",
+        "aliased_ports": [
+          "lk_out_last[0]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_last[1] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_last[1]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_last[1]",
+        "aliased_ports": [
+          "lk_out_last[1]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_last[2] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_last[2]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_last[2]",
+        "aliased_ports": [
+          "lk_out_last[2]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_last[3] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_last[3]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_last[3]",
+        "aliased_ports": [
+          "lk_out_last[3]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_valid[0] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_valid[0]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_valid[0]",
+        "aliased_ports": [
+          "lk_out_valid[0]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_valid[1] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_valid[1]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_valid[1]",
+        "aliased_ports": [
+          "lk_out_valid[1]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_valid[2] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_valid[2]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_valid[2]",
+        "aliased_ports": [
+          "lk_out_valid[2]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.reference_port_alias_joined",
+      "severity": "warning",
+      "description": "reference circuit 'noc_tile' declared port(s) lk_out_valid[3] via a plain 'assign <port> = ...;' alias (request.reference.form: \"gate-level-verilog\") -- joined onto the same net as 'q_valid[3]' before comparing, matching a layout with a single physical net for these names, instead of reporting them as unmatched (see docs/cli/lvs.md, \"topology.reference_port_alias_joined\")",
+      "side": "reference",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "canonical_net": "q_valid[3]",
+        "aliased_ports": [
+          "lk_out_valid[3]"
+        ]
+      },
+      "circuit": {
+        "layout": null,
+        "reference": "noc_tile"
+      },
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "topology.top_level_pins_anchored",
+      "severity": "warning",
+      "description": "352 top-level pin name(s) declared on both sides were anchored by name before comparing (options.anchor_top_level_pins): each one's layout net is asserted to match the reference net of the same-named pin, which the comparer's own topology-only net pairing does not otherwise require. Without it, two boundary nets with identical topology (e.g. two bits of a black-box macro's bus) are interchangeable and a swap between them compares clean -- see docs/cli/lvs.md, \"Top-level pin anchoring\"",
+      "side": "both",
+      "net": null,
+      "device": null,
+      "property": null,
+      "details": {
+        "pins": [
+          "CFG_CHECK_DST",
+          "CFG_LEN[0]",
+          "CFG_LEN[1]",
+          "CFG_LEN[2]",
+          "CFG_LEN[3]",
+          "CFG_LEN[4]",
+          "CFG_LEN[5]",
+          "CFG_LEN[6]",
+          "CFG_LEN[7]",
+          "CFG_NPKTS[0]",
+          "CFG_NPKTS[1]",
+          "CFG_NPKTS[2]",
+          "CFG_NPKTS[3]",
+          "CFG_NPKTS[4]",
+          "CFG_NPKTS[5]",
+          "CFG_NPKTS[6]",
+          "CFG_NPKTS[7]",
+          "CFG_PATTERN[0]",
+          "CFG_PATTERN[1]",
+          "CFG_RUN"
+        ],
+        "pin_count": 352,
+        "pins_truncated": true,
+        "layout_only_pins": [
+          "CLKNET_0_CLK",
+          "CLKNET_2_0_0_CLK",
+          "CLKNET_2_1_0_CLK",
+          "CLKNET_2_2_0_CLK",
+          "CLKNET_2_3_0_CLK",
+          "CLKNET_6_0_0_CLK",
+          "CLKNET_6_10_0_CLK",
+          "CLKNET_6_11_0_CLK",
+          "CLKNET_6_12_0_CLK",
+          "CLKNET_6_13_0_CLK",
+          "CLKNET_6_14_0_CLK",
+          "CLKNET_6_15_0_CLK",
+          "CLKNET_6_16_0_CLK",
+          "CLKNET_6_17_0_CLK",
+          "CLKNET_6_18_0_CLK",
+          "CLKNET_6_19_0_CLK",
+          "CLKNET_6_1_0_CLK",
+          "CLKNET_6_20_0_CLK",
+          "CLKNET_6_21_0_CLK",
+          "CLKNET_6_22_0_CLK"
+        ],
+        "layout_only_pin_count": 25613,
+        "layout_only_pins_truncated": true
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    }
+  ],
+  "net_correspondence_omitted": 26186
+}
