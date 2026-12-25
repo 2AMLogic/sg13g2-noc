@@ -1,0 +1,12 @@
+{
+  "schema": "klt.lvs.request/1",
+  "engine": "klayout",
+  "layout": { "netlist": "../.klt/lvs/noc_tile.gate.spice", "top": "noc_tile" },
+  "reference": {
+    "netlist": "../out/noc_tile.v",
+    "top": "noc_tile",
+    "form": "gate-level-verilog",
+    "library": "sg13g2_stdcell",
+    "pdk": "ihp-sg13g2"
+  }
+}

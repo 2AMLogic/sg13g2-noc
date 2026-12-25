@@ -1,0 +1,410 @@
+{
+  "schema_version": 8,
+  "file": {
+    "path": "layout/tile/out/noc_tile.gds",
+    "scope": "repo"
+  },
+  "deck": "sg13g2",
+  "top": "noc_tile",
+  "dbu_um": 0.001,
+  "netlist_path": {
+    "path": null,
+    "scope": "external"
+  },
+  "netlist_sha256": "e87a2ba8ad50b98897e500fc48c8b80f25e963c38dc3118a8ea839d10742820a",
+  "netlist_normalized_sha256": "0151a000768e8655213fdfafe2a2b6718259ac57a34f102032f1a34fa4432f57",
+  "status": "extracted",
+  "device_count": 0,
+  "net_count": 26016,
+  "pin_count": 25965,
+  "device_counts": {},
+  "dummy_devices_dropped": 0,
+  "ignored_layers": [
+    {
+      "layer": 134,
+      "datatype": 2,
+      "shapes": 22
+    },
+    {
+      "layer": 189,
+      "datatype": 4,
+      "shapes": 33
+    }
+  ],
+  "device_recognition_only_layers": [
+    {
+      "layer": 8,
+      "datatype": 2,
+      "shapes": 175
+    },
+    {
+      "layer": 10,
+      "datatype": 2,
+      "shapes": 140
+    },
+    {
+      "layer": 30,
+      "datatype": 2,
+      "shapes": 352
+    },
+    {
+      "layer": 63,
+      "datatype": 0,
+      "shapes": 2
+    },
+    {
+      "layer": 99,
+      "datatype": 31,
+      "shapes": 2
+    }
+  ],
+  "device_classes": [
+    "nfet",
+    "pfet",
+    "cap_cmim",
+    "rfcmim",
+    "cap_cmomi",
+    "cap_cmomf",
+    "resistor",
+    "dantenna",
+    "dpantenna",
+    "inductor"
+  ],
+  "devices": [],
+  "warnings": [
+    "695 nets carried hierarchical names containing '.' (ngspice's own hierarchy separator, which makes the node unaddressable by its written name) and were renamed with '_' instead (u_router/g_in[3].mem[1][5] -> u_router/g_in[3]_mem[1][5], u_router/g_in[3].mem[1][4] -> u_router/g_in[3]_mem[1][4], u_router/g_in[2].mem[0][4] -> u_router/g_in[2]_mem[0][4], u_router/g_in[2].mem[0][19] -> u_router/g_in[2]_mem[0][19], u_router/g_in[1].mem[2][32] -> u_router/g_in[1]_mem[2][32], +690 more) -- nets[], the written netlist, the SPEF and any `klt lvs` output all use the renamed spelling, and so must --critical-net/--distributed-rc/--mom-net/--mom-rlc-net",
+    "79238 routing-stack clusters (79238 shapes on 8/0) join no extracted net -- no via lands on this geometry and no same-layer wiring touches it, so it is invisible to the extracted netlist and to every downstream `klt lvs`/`klt sim` view; deliberate dead metal (artwork, fill) is expected here, unexplained dead metal usually means the connection you intended is missing -- see dead_metal[] for the per-cluster layer/bbox/shape count.",
+    "deck 'sg13g2' declares MOS flavour 'hv' scoped by marker layer 44/0, but that layer has no shapes in the layout; every MOS device binds to the deck's default flavour",
+    "2 layers (134/2, 189/4) carrying 55 shapes are outside 'sg13g2' deck's connectivity graph -- this geometry is invisible to extraction, so a net routed only through it extracts as multiple disconnected nets instead of one, which will silently mismatch a downstream `klt lvs` reference netlist -- see ignored_layers[] for the full per-layer shape counts. See docs/cli/extract.md's 'ignored_layers' field documentation."
+  ],
+  "black_box_regions": [],
+  "abstracted_cells": [
+    {
+      "cell": "sg13g2_a21o_1",
+      "instance_count": 191,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_a21oi_1",
+      "instance_count": 1123,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_a221oi_1",
+      "instance_count": 260,
+      "pin_count": 8,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_a22oi_1",
+      "instance_count": 395,
+      "pin_count": 7,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_and2_1",
+      "instance_count": 247,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_and3_1",
+      "instance_count": 66,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_and4_1",
+      "instance_count": 36,
+      "pin_count": 7,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_antennanp",
+      "instance_count": 19,
+      "pin_count": 3,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_buf_1",
+      "instance_count": 2412,
+      "pin_count": 4,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_buf_16",
+      "instance_count": 810,
+      "pin_count": 4,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_dfrbpq_1",
+      "instance_count": 4491,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_fill_1",
+      "instance_count": 7997,
+      "pin_count": 2,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_fill_2",
+      "instance_count": 60130,
+      "pin_count": 2,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_inv_1",
+      "instance_count": 275,
+      "pin_count": 4,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_mux2_1",
+      "instance_count": 874,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_mux4_1",
+      "instance_count": 689,
+      "pin_count": 9,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nand2_1",
+      "instance_count": 3716,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nand2b_1",
+      "instance_count": 140,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nand3_1",
+      "instance_count": 109,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nand3b_1",
+      "instance_count": 11,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nand4_1",
+      "instance_count": 50,
+      "pin_count": 7,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nor2_1",
+      "instance_count": 562,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nor2b_1",
+      "instance_count": 154,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nor3_1",
+      "instance_count": 152,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_nor4_1",
+      "instance_count": 52,
+      "pin_count": 7,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_o21ai_1",
+      "instance_count": 3966,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_or2_1",
+      "instance_count": 115,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_or3_1",
+      "instance_count": 47,
+      "pin_count": 6,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_or4_1",
+      "instance_count": 39,
+      "pin_count": 7,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_tiehi",
+      "instance_count": 4491,
+      "pin_count": 3,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_xnor2_1",
+      "instance_count": 210,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    },
+    {
+      "cell": "sg13g2_xor2_1",
+      "instance_count": 144,
+      "pin_count": 5,
+      "resolution_source": "in_cell_labels",
+      "lef_path": null
+    }
+  ],
+  "unmodelled_poly": [],
+  "merged_net_labels": [],
+  "split_net_labels": [],
+  "voltage_domain_warnings": [],
+  "missing_flavour_markers": [
+    {
+      "deck": "sg13g2",
+      "flavour": "hv",
+      "marker": "44/0"
+    }
+  ],
+  "unsupported_devices": [],
+  "resistor_bend_approximations": [],
+  "unbiased_pmos_body_nets": [],
+  "single_terminal_nets": [],
+  "dead_metal_omitted": false,
+  "dead_metal_summary": {
+    "clusters": 79238,
+    "shapes": 79238,
+    "area_um2": 73380.13295,
+    "by_layer": [
+      {
+        "role": "metal0",
+        "layer": 8,
+        "datatype": 0,
+        "clusters": 79238,
+        "shapes": 79238,
+        "area_um2": 73380.13295
+      }
+    ]
+  },
+  "matched_device_groups": [],
+  "def_pin_promotion": null,
+  "pin_renames": null,
+  "rename_declared_pins": false,
+  "declared_pins": null,
+  "def_pins": null,
+  "label_layers": null,
+  "device_models": null,
+  "probes": [],
+  "pdk": {
+    "variant": "ihp-sg13g2",
+    "root": {
+      "path": null,
+      "scope": "external"
+    },
+    "version": "fetched:0.3.0"
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-11-23T06:50:35Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": {
+      "name": "sg13g2",
+      "content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:cb91e6429b7ac49d7837ef310ad5a9fe4bea0e967da205f68dc4612112c513d4",
+      "role": "layout"
+    },
+    "klayout_version_mismatch": false
+  },
+  "parasitics": null,
+  "spef_path": null,
+  "spef_content_hash": null,
+  "spef_sha256": null,
+  "subcircuit": null,
+  "metrics": {
+    "extract__device__count": 0,
+    "extract__net__count": 26016,
+    "extract__pin__count": 25965
+  },
+  "timing": {
+    "stages": {
+      "read_layout": 0.688,
+      "l2n_extract_netlist": 42.67,
+      "device_extraction": 364.134,
+      "diagnostics": 0.0,
+      "unsupported_devices": 0.0,
+      "unmodeled_marker_diagnostic": 0.0,
+      "netlist_write": 0.449,
+      "netlist_hash": 0.016,
+      "netlist_normalized_hash": 0.167
+    },
+    "total_seconds": 575.754,
+    "unattributed_seconds": 167.63
+  },
+  "nets_omitted": 26016,
+  "dead_metal_entries_omitted": 79238
+}

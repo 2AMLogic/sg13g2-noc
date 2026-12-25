@@ -106,6 +106,6 @@ expect_fail "gate fails a bannerless netlist against a bannered sidecar" "netlis
 expect_fail "no netlist at the path is named, not reported as a hash mismatch" "no synthesized netlist" \
   "$T/missing.v" "$T/env-ok.json" "$T/env-ok.json" "$T/body-ok.sha256"
 
-assert "committed artifact digests, driver submit and attach, artifact writes and LEF pin checks" python3 -I "$ROOT/layout/tile/selftest_driver.py"
+assert "committed artifact digests and LVS reports, driver submit and attach, artifact writes, LEF pin checks, LVS verdicts" python3 -I "$ROOT/layout/tile/selftest_driver.py"
 
 if [ "$fails" = 0 ]; then echo "selftest: all cases passed"; else echo "selftest: $fails case(s) failed" >&2; exit 3; fi

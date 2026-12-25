@@ -1,0 +1,14 @@
+{
+  "extract": {
+    "wall_s": 578.05,
+    "max_rss_kb": 1181424
+  },
+  "lvs": {
+    "wall_s": 28.49,
+    "max_rss_kb": 347524
+  },
+  "host": {
+    "cpus": 16,
+    "load_1min_at_end": 21.76
+  }
+}

@@ -1,4 +1,4 @@
-"""Exercise the real tile driver and LEF checker without a fleet job or PDK."""
+"""Exercise the real tile driver, LEF checker and LVS entry point without a fleet job or PDK."""
 import hashlib
 import json
 import os
@@ -50,6 +50,8 @@ def stand_in(args):
         route.mkdir(parents=True, exist_ok=True)
         if not Path("omit-gds").exists():
             (route / "noc_tile.gds").write_bytes(b"fixture GDS")
+        if not Path("omit-netlist").exists():
+            (route / "noc_tile.v").write_bytes(b"fixture as-built netlist")
         report = json.loads((TILE / "reports/place-and-route.json").read_text())
         report["environment"]["remote"]["job_id"] = JOB_ID
         report["provenance"]["input"]["content_hash"] = "sha256:" + digest(Path("uploaded").read_bytes())
@@ -57,6 +59,18 @@ def stand_in(args):
     elif args[0] == "lef-abstract":
         shutil.copyfile("pins.lef", args[args.index("-o") + 1])
         print((TILE / "reports/lef-abstract.json").read_text())
+    elif args[0] == "extract":
+        spice = Path(args[args.index("-o") + 1])
+        spice.write_bytes(b"fixture extracted netlist")
+        gds = Path(args[1]).read_bytes()
+        print(json.dumps({"status": "extracted", "netlist_sha256": digest(spice.read_bytes()),
+                          "provenance": {"input": {"content_hash": "sha256:" + digest(gds)}},
+                          "nets": [1, 2], "dead_metal": [3]}))
+    elif args[0] == "lvs":
+        verdict = json.loads(Path("verdict").read_text())
+        print(json.dumps({"status": verdict[0], "mismatch_count": 0, "error_count": 0,
+                          "power_connectivity": {"status": verdict[1]}, "net_correspondence": [1]}))
+        sys.exit(0 if verdict[0] == "match" else 1)
     elif args[:2] != ["env-provenance", "lint-envelope"]:
         raise ValueError(args)
 
@@ -64,7 +78,7 @@ def stand_in(args):
 class CommittedTileTest(unittest.TestCase):
     def test_artifact_checksums_and_layout_provenance(self):
         out = TILE / "out"
-        sums = subprocess.check_output(["sha256sum", "noc_tile.gds", "noc_tile.lef"],
+        sums = subprocess.check_output(["sha256sum", "noc_tile.gds", "noc_tile.lef", "noc_tile.v"],
                                        cwd=out, text=True).splitlines()
         self.assertCountEqual(sums, (out / "SHA256SUMS").read_text().splitlines())
 
@@ -73,6 +87,19 @@ class CommittedTileTest(unittest.TestCase):
         layout = report["provenance"]["input"]
         self.assertEqual(layout["role"], "layout")
         self.assertEqual(layout["content_hash"], "sha256:" + gds_hash)
+
+    def test_committed_lvs_reports_are_of_the_committed_artifacts(self):
+        """GDS -> extracted netlist -> compare against the committed as-built netlist."""
+        out, rep = TILE / "out", TILE / "reports"
+        extract = json.loads((rep / "extract.json").read_text())
+        lvs = json.loads((rep / "lvs.json").read_text())
+        self.assertEqual(extract["provenance"]["input"]["content_hash"],
+                         "sha256:" + digest((out / "noc_tile.gds").read_bytes()))
+        self.assertEqual(lvs["environment"]["layout_sha256"], extract["netlist_sha256"])
+        self.assertEqual(lvs["environment"]["reference_sha256"],
+                         digest((out / "noc_tile.v").read_bytes()))
+        self.assertIn("status", lvs)
+        self.assertIn("status", lvs["power_connectivity"])
 
 
 class TileDriverTest(unittest.TestCase):
@@ -221,7 +248,14 @@ mv() {
         (self.root / "omit-gds").touch()
         self.driver("--attach", error="no routed GDS")
         (self.root / "omit-gds").unlink()
+        # A netlist left by an earlier collection must not pass for this route's.
+        (self.req / ".klt/place-and-route/noc_tile.v").write_bytes(b"old netlist")
+        (self.root / "omit-netlist").touch()
+        self.driver("--attach", error="no as-built netlist")
+        (self.root / "omit-netlist").unlink()
+        (self.work / "noc_tile.gds").unlink()  # staged before the netlist was missed
         for path, error in [(self.work / "noc_tile.gds", "cannot stage the routed GDS"),
+                            (self.work / "noc_tile.v", "cannot stage the as-built netlist"),
                             (self.work / "SHA256SUMS", "could not write artifact checksums"),
                             (self.tile / "out/noc_tile.gds", "cannot install")]:
             path.mkdir()
@@ -237,7 +271,47 @@ mv() {
         self.driver("--attach", error="cannot install")
         self.assertEqual(gds.read_bytes(), b"previous tile")
         self.assertFalse((self.tile / "out/noc_tile.lef").exists())
+        self.assertFalse((self.tile / "out/noc_tile.v").exists())
         self.assertFalse((self.work / "batch/collected").exists())
+
+    def lvs(self, verdict, *args, code):
+        (self.root / "verdict").write_text(json.dumps(verdict))
+        result = subprocess.run(["bash", self.tile / "lvs.sh", *args], cwd=self.root,
+                                env={**os.environ, "TILE_TEST": str(Path(__file__).resolve())},
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+        self.assertEqual(result.returncode, code, result.stdout)
+
+    def test_lvs_entry_point_verdicts(self):
+        shutil.copyfile(TILE / "lvs.sh", self.tile / "lvs.sh")
+        shutil.copyfile(TILE / "requests/lvs.json", self.req / "lvs.json")
+        with (self.tile.parent / "lib.sh").open("a") as lib:
+            lib.write("""
+klt_uvx() { # /usr/bin/time -q -f FORMAT -o FILE klt ARGS...
+    echo "1.0 2000" > "$6"
+    shift 7
+    klt "$@"
+}
+""")
+        self.driver()  # installs out/ and SHA256SUMS
+        report = self.rep / "lvs.json"
+        self.lvs(["match", "match"], code=0)
+        self.assertEqual(json.loads(report.read_text())["net_correspondence_omitted"], 1)
+        self.assertEqual(json.loads((self.rep / "extract.json").read_text())["nets_omitted"], 2)
+        committed = report.read_bytes()
+
+        # A scratch reference never touches the committed reports.
+        scratch = self.root / "scratch.v"
+        scratch.write_bytes(b"swapped")
+        self.lvs(["mismatch", "match"], "--reference", str(scratch), "--reuse-extract", code=1)
+        self.assertEqual(report.read_bytes(), committed)
+        self.assertEqual((self.root / "calls").read_text().count("extract "), 1)
+
+        self.lvs(["match", "mismatch"], code=1)
+        self.lvs(["mismatch", "match"], code=1)
+        self.assertEqual(json.loads(report.read_text())["status"], "mismatch")
+
+        (self.tile / "out/noc_tile.v").write_bytes(b"edited")
+        self.lvs(["match", "match"], code=2)
 
     def test_split_pin_with_aligned_mean_fails(self):
         lef = self.root / "pins.lef"
