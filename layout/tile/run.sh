@@ -6,7 +6,9 @@
 #   layout/tile/reports/par-submit.json         archived receipt for the collected route
 #   layout/tile/reports/place-and-route.json    klt envelope, host paths made repo-relative
 #   layout/tile/reports/lef-abstract.json       klt envelope
-#   layout/tile/out/noc_tile.gds, noc_tile.lef, out/SHA256SUMS   routed tile and its abstract
+#   layout/tile/out/noc_tile.gds, noc_tile.lef, noc_tile.v, out/SHA256SUMS
+#                                             routed tile, its abstract and the as-built netlist
+#                                             of the same route (the LVS reference: layout/tile/lvs.sh)
 # One klt place-and-route unit; nothing here fans out. The route is one job on the batch
 # backend (operator ruling 2026-12-20, option a): a single-unit request with an explicit
 # --backend batch runs the whole flow as one fleet job and its artifacts are collected
@@ -40,6 +42,7 @@ MAN="$JOB/par-submit.json"
 KLT_MAN="$REQ/.klt/place-and-route/par-submit.json"
 RESULT="$WORK/place-and-route.json"
 GDS="$REQ/.klt/place-and-route/noc_tile.gds"
+ASBUILT="$REQ/.klt/place-and-route/noc_tile.v"
 . "$ROOT/layout/lib.sh"
 
 mode="batch"
@@ -151,7 +154,7 @@ else
   jq -e --arg body "$body" '.netlist_body_sha256 == $body' "$MAN" >/dev/null \
     || die "current gated netlist body differs from the submitted netlist"
   # klt overlays collected artifacts on its local stage directory.
-  rm -f "$GDS"
+  rm -f "$GDS" "$ASBUILT"
   route_args=("${batch[@]}" --attach "$MAN")
 fi
 if ! klt place-and-route "$REQ/place-and-route.json" "${route_args[@]}" --format json > "$RESULT" 2> "$WORK/place-and-route.err"; then
@@ -173,6 +176,8 @@ python3 -I "$TILE/check_abut.py" "$RESULT" || die "link pins do not line up for 
 
 [ -s "$GDS" ] || die "no routed GDS at $GDS"
 cp -T "$GDS" "$WORK/noc_tile.gds" || die "cannot stage the routed GDS"
+[ -s "$ASBUILT" ] || die "no as-built netlist at $ASBUILT"
+cp -T "$ASBUILT" "$WORK/noc_tile.v" || die "cannot stage the as-built netlist"
 
 # --- abstract (decision 0006, item 4: detailed obstructions, no --symmetry) ---
 die_um="$(jq -r '.floorplan.die_area_um[2]' "$REQ/place-and-route.json")"
@@ -183,7 +188,7 @@ klt lef-abstract "$WORK/noc_tile.gds" --socket "$sock" --macro-name noc_tile --t
     --cell-library sg13g2_stdcell --require-power-pins --obs-mode detailed \
     -o "$WORK/noc_tile.lef" --format json > "$WORK/lef-abstract.json" || { cat "$WORK/lef-abstract.json" >&2; die "klt lef-abstract failed"; }
 python3 -I "$TILE/check_abut.py" --lef "$WORK/noc_tile.lef" || die "link pins do not line up for abutment (abstract)"
-( cd "$WORK" && sha256sum noc_tile.gds noc_tile.lef > SHA256SUMS ) || die "could not write artifact checksums"
+( cd "$WORK" && sha256sum noc_tile.gds noc_tile.lef noc_tile.v > SHA256SUMS ) || die "could not write artifact checksums"
 
 # Record the installed paths for the same bytes validated in scratch.
 jq '.file = {path: "layout/tile/out/noc_tile.gds", scope: "repo"} | .output = "layout/tile/out/noc_tile.lef"' \
@@ -192,8 +197,8 @@ python3 -I "$ROOT/layout/sanitize.py" "$ROOT" "$PDK_ROOT" "$WORK/lef-installed.j
 portable "$WORK/lef-installed.json"
 # Keep the previous files together if an install fails midway. All paths
 # live in this checkout; hard links keep the large GDS and LEF inexpensive.
-staged=("$WORK/noc_tile.gds" "$WORK/noc_tile.lef" "$WORK/SHA256SUMS" "$RESULT" "$WORK/lef-installed.json")
-targets=("$OUT/noc_tile.gds" "$OUT/noc_tile.lef" "$OUT/SHA256SUMS" "$REP/place-and-route.json" "$REP/lef-abstract.json")
+staged=("$WORK/noc_tile.gds" "$WORK/noc_tile.lef" "$WORK/noc_tile.v" "$WORK/SHA256SUMS" "$RESULT" "$WORK/lef-installed.json")
+targets=("$OUT/noc_tile.gds" "$OUT/noc_tile.lef" "$OUT/noc_tile.v" "$OUT/SHA256SUMS" "$REP/place-and-route.json" "$REP/lef-abstract.json")
 if [ "$mode" != local ]; then
   cp -T "$MAN" "$WORK/receipt.tmp"
   staged+=("$WORK/receipt.tmp")

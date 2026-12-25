@@ -134,8 +134,45 @@ A group in `deck_scope` is not a complete group. The report's `coverage.unchecke
 
 **Batch does not work at this pin.** `tile/drc.sh --batch` asserts the pinned deck hash on the fleet runner. The one job whose result was collected (`klt-drc-1f7072cb7fb5`, 2028 s) failed because the runner's `sg13g2` deck is `sha256:9ba87a3f...22e3d1`, so it produced no report ([klayout-tools#11120](https://github.com/2AMLogic/klayout-tools/issues/11120)).
 
-### The router's one antenna violation is not identified
+### The router's one antenna violation
 
-**The missing output is OpenROAD's `check_antennas` report from the route stage of job `klt-par-cc6ec3753857`** (script `pnr_noc_tile_route.tcl`). The committed response holds only `antenna_violation_count: 1`, its engine log paths are `external`, and listing the job's S3 prefix from this host is denied, so whether the fleet still has it is unknown. Net, pin, layer and ratio of that violation are therefore unknown ([klayout-tools#11119](https://github.com/2AMLogic/klayout-tools/issues/11119)).
+| net | pin | layer | cumulative area ratio | limit |
+|---|---|---|---|---|
+| `u_router/_0350_` | `u_router/_8101_/D` (`sg13g2_dfrbpq_1`) | Metal3 | 858.44 | 200.00 |
 
-`klt erc` was run as the other route ([`tile/antenna.sh`](tile/antenna.sh), spec [`tile/requests/erc-antenna.json`](tile/requests/erc-antenna.json), result [`tile/reports/erc-antenna-summary.json`](tile/reports/erc-antenna-summary.json)). It does not answer the question. It reports 171 of 79,167 gate nets over the IHP without-diode limit (`Ant_b`, 200), first exceeding it on Metal2 (49), Metal3 (89), Metal4 (20) or Metal5 (13); 15 of them carry a port label. It models no protection diode or driver diffusion, so it is a different check from the router's, and none of the 171 is shown to be the router's violation. Nor do these findings show 171 violations of the PDK rules. For [`ROADMAP.md`](../ROADMAP.md) open question 3, the facts are: the router counts one violation after repair, unlocated; identifying it needs that report or a re-route that keeps it, and a re-route on a different OpenROAD may not reproduce this GDS.
+The full per-layer block for that net is [`tile/reports/antenna-violation.txt`](tile/reports/antenna-violation.txt), and [`tile/antenna_router.sh`](tile/antenna_router.sh) reproduces it.
+
+**How it was obtained** (2026-12-25). The route job's own log holds only the counts (1 net, 1 pin), because `klt place-and-route` runs `check_antennas` without `-verbose` ([klayout-tools#11119](https://github.com/2AMLogic/klayout-tools/issues/11119)). The outputs of job `klt-par-cc6ec3753857` were still retained, so they were re-collected with `klt place-and-route --attach` (no new route), and `check_antennas -verbose` was run on the job's routed DEF with the PDK's `sg13g2_tech.lef` and `sg13g2_stdcell.lef`. The GDS collected with that DEF has the committed sha256. The local run used the pinned OpenROAD `26Q3-1510-g6cb3f2b704`, not the fleet's `26Q4-1310-g98c6045c72` (the pinned one cannot read the job's `.odb`); it counts the same 1 net and 1 pin violation as the job's log. The script depends on the fleet still retaining the job; the committed report does not.
+
+`klt erc` was also run ([`tile/antenna.sh`](tile/antenna.sh), spec [`tile/requests/erc-antenna.json`](tile/requests/erc-antenna.json), result [`tile/reports/erc-antenna-summary.json`](tile/reports/erc-antenna-summary.json)). It is a different check from the router's: it reports 171 of 79,167 gate nets over the IHP without-diode limit (`Ant_b`, 200), first exceeding it on Metal2 (49), Metal3 (89), Metal4 (20) or Metal5 (13); 15 of them carry a port label. It models no protection diode or driver diffusion, so these findings are not 171 violations of the PDK rules, and none is matched to the router's violation here.
+
+For [`ROADMAP.md`](../ROADMAP.md) open question 3: the router counts one violation after repair, on the net above. Nothing has been re-routed or changed.
+
+## Tile gate-level LVS (issue #246)
+
+[`tile/lvs.sh`](tile/lvs.sh) runs `klt extract` (`--abstract-cells "sg13g2_*" --def-net-names`) on the committed `tile/out/noc_tile.gds`, then `klt lvs` ([`tile/requests/lvs.json`](tile/requests/lvs.json), `reference.form: gate-level-verilog`) against the as-built netlist `tile/out/noc_tile.v`. It exits 0 only if `status` and `power_connectivity.status` are both `match`, 1 if either is not, and 2 if the run could not be made.
+
+**Where the netlist comes from.** It is the `verilog_path` file of the route that produced the committed GDS: job `klt-par-cc6ec3753857`, runner klt `0.10.0`, OpenROAD `26Q4-1310-g98c6045c72` (submitted by klt 0.10.9). The job's outputs were still retained on 2026-12-25 and were collected with `klt place-and-route --attach` under klt 0.10.9, using [`tile/reports/par-submit.json`](tile/reports/par-submit.json) as the manifest; no new route was run. The collected GDS has the committed sha256 (`cb91e642...c513d4`), and the response names the committed input netlist (`sha256:9fa4ba9f...`). `tile/run.sh --attach` could not be used for this, because that receipt predates the two digests it requires. From now on `tile/run.sh` installs `noc_tile.v` with the GDS and LEF and pins all three in `out/SHA256SUMS`. After a new route the committed LVS reports are stale and `tile/selftest.sh` fails until `tile/lvs.sh` is run again.
+
+**Result** ([`tile/reports/lvs.json`](tile/reports/lvs.json), klt 0.10.9, klayout 0.30.14): `status: match`, `power_connectivity.status: match` over 93,973 instances (`VDD`, `VSS`), `error_count: 0`. Standard cells are compared as black boxes, so nothing inside a cell is checked (`body_verification: unchecked`), and `power_connectivity` checks each instance's supply pins, not rail continuity or IR drop.
+
+**Warnings.** `lvs.json` has an empty `warnings` list and 142 entries of severity `warning` in `mismatches`:
+
+| count | category | meaning |
+|---|---|---|
+| 1 | `topology.power_only_pruned` | `sg13g2_fill_1` and `sg13g2_fill_2` have only supply pins and were removed from the layout side before comparing |
+| 140 | `topology.reference_port_alias_joined` | output ports the netlist drives with `assign <port> = <net>;` were joined to that net |
+| 1 | `topology.top_level_pins_anchored` | 352 top-level pins present on both sides were matched by name |
+
+`pin_set_difference` also lists 25,473 layout-only pins: with `--def-net-names` the extracted netlist declares named nets as pins, which the reference does not. [`tile/reports/extract.json`](tile/reports/extract.json) carries four warnings:
+
+- 695 hierarchical net names containing `.` were renamed with `_`.
+- 79,238 Metal1 (8/0) clusters join no extracted net. They were not examined individually.
+- The deck's `hv` MOS flavour marker layer (44/0) has no shapes.
+- 55 shapes on layers 134/2 and 189/4 are outside the deck's connectivity graph.
+
+**Negative control.** In a scratch copy of the netlist the nets on pins `A0` and `S` of the mux `\u_router/_4322_` were swapped. `tile/lvs.sh --reference <copy> --reuse-extract` exited 1 with `status: mismatch`, one error (that instance could not be matched). The hermetic verdict cases are in [`tile/selftest_driver.py`](tile/selftest_driver.py).
+
+**Cost** ([`tile/reports/lvs-run.json`](tile/reports/lvs-run.json)): extract 578 s wall and 1.18 GB peak RSS, LVS 28 s and 0.35 GB, on a shared 16-CPU worker with a one-minute load of 22 at the end. An earlier run the same day took 552 s and 47 s. Extraction dominates; the mesh has four copies of this tile, so expect several times this.
+
+The committed reports leave out the bulk lists: `net_correspondence` from `lvs.json`, `nets` and `dead_metal` from `extract.json` (each replaced by an `_omitted` count). The full envelopes and the extracted netlist (about 10 MB) stay under `tile/.klt/lvs/`; `extract.json` records that netlist's sha256 and `lvs.json` names the same one.
