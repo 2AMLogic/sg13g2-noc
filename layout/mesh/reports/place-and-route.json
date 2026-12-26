@@ -1,0 +1,6238 @@
+{
+  "clock_roots": [
+    {
+      "port": "clk",
+      "period_ns": 10,
+      "clocked_registers": 0
+    }
+  ],
+  "generated_clocks": [],
+  "timing_coverage": {
+    "unclocked_registers": 0,
+    "corner_sweep_excludes_unclocked_registers": false
+  },
+  "schema_version": 1,
+  "engine": "openroad",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "engine_logs": [
+    {
+      "invocation_id": "1ad49436c88b4ea2b09df2906eb0a71c",
+      "script_name": "pnr_noc_mesh_floorplan.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_floorplan.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "e92d5b8050159aa97d55b38187ca14a7ad945db4fe90bce31c5c4d2de7318eae",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_floorplan_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_floorplan_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_floorplan.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "1ad49436c88b4ea2b09df2906eb0a71c",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1ad49436c88b4ea2b09df2906eb0a71c/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1ad49436c88b4ea2b09df2906eb0a71c",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1ad49436c88b4ea2b09df2906eb0a71c/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1ad49436c88b4ea2b09df2906eb0a71c/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1ad49436c88b4ea2b09df2906eb0a71c/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "54936fe633e642cda77cd8ceb8a1c476",
+      "script_name": "pnr_noc_mesh_place.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_place.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "113b1cf1e1c8113f3dd4e15309eaea58d357b02c0f34086af13b0c82aa0d6b9f",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_place_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_place_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_place.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "54936fe633e642cda77cd8ceb8a1c476",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/54936fe633e642cda77cd8ceb8a1c476/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/54936fe633e642cda77cd8ceb8a1c476",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/54936fe633e642cda77cd8ceb8a1c476/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/54936fe633e642cda77cd8ceb8a1c476/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/54936fe633e642cda77cd8ceb8a1c476/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "1592266f0b534e17a148ccf35afb73e4",
+      "script_name": "pnr_noc_mesh_cts.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_cts.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "aecc98615121decb08efcb7210b97cf1e6f16cea03c7009516494ef05e8b3f39",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_cts_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_cts_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_cts.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "1592266f0b534e17a148ccf35afb73e4",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1592266f0b534e17a148ccf35afb73e4/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1592266f0b534e17a148ccf35afb73e4",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1592266f0b534e17a148ccf35afb73e4/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1592266f0b534e17a148ccf35afb73e4/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/1592266f0b534e17a148ccf35afb73e4/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "714da8ea9e53452c92efc6c19e5c0325",
+      "script_name": "pnr_noc_mesh_route.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "923802bf55919f5639fd8d40ceae89886229553a0abf519ff9580bef22096481",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "714da8ea9e53452c92efc6c19e5c0325",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/714da8ea9e53452c92efc6c19e5c0325/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/714da8ea9e53452c92efc6c19e5c0325",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/714da8ea9e53452c92efc6c19e5c0325/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/714da8ea9e53452c92efc6c19e5c0325/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/714da8ea9e53452c92efc6c19e5c0325/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "c617fa77e02d4a7cad7dd0430b43689f",
+      "script_name": "pnr_noc_mesh_route_corners.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corners.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "6340ea00cf17007e486cbd014dfa905c8f308023ac8d4a956083e6d2329a9119",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corners_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corners_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corners.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "c617fa77e02d4a7cad7dd0430b43689f",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/c617fa77e02d4a7cad7dd0430b43689f/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/c617fa77e02d4a7cad7dd0430b43689f",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/c617fa77e02d4a7cad7dd0430b43689f/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/c617fa77e02d4a7cad7dd0430b43689f/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/c617fa77e02d4a7cad7dd0430b43689f/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "be0cf273ecfa416b8f2ee572d7b6b225",
+      "script_name": "pnr_noc_mesh_route_corner_fast_1p32V_m40C.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_fast_1p32V_m40C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "f002501233a32917f39eaf05dcd19246456405d0d771550c7234de303ef8c056",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_fast_1p32V_m40C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_fast_1p32V_m40C_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_fast_1p32V_m40C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "be0cf273ecfa416b8f2ee572d7b6b225",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/be0cf273ecfa416b8f2ee572d7b6b225/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/be0cf273ecfa416b8f2ee572d7b6b225",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/be0cf273ecfa416b8f2ee572d7b6b225/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/be0cf273ecfa416b8f2ee572d7b6b225/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/be0cf273ecfa416b8f2ee572d7b6b225/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "4bd339a128b844288b86e3c7765558f3",
+      "script_name": "pnr_noc_mesh_route_corner_fast_1p65V_m40C.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_fast_1p65V_m40C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "8dcd575e17642245e781cf49969546394732999b583a8575a156f0ad84f6d00f",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_fast_1p65V_m40C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_fast_1p65V_m40C_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_fast_1p65V_m40C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "4bd339a128b844288b86e3c7765558f3",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/4bd339a128b844288b86e3c7765558f3/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/4bd339a128b844288b86e3c7765558f3",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/4bd339a128b844288b86e3c7765558f3/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/4bd339a128b844288b86e3c7765558f3/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/4bd339a128b844288b86e3c7765558f3/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "45cd761b92a245c6b53497da50a4f095",
+      "script_name": "pnr_noc_mesh_route_corner_slow_1p08V_125C.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_slow_1p08V_125C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "22ca0acc71061a6f0cd394231930ca5823d60bf8adaee44c81ec9a44fd7cc765",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_slow_1p08V_125C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_slow_1p08V_125C_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_slow_1p08V_125C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "45cd761b92a245c6b53497da50a4f095",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/45cd761b92a245c6b53497da50a4f095/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/45cd761b92a245c6b53497da50a4f095",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/45cd761b92a245c6b53497da50a4f095/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/45cd761b92a245c6b53497da50a4f095/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/45cd761b92a245c6b53497da50a4f095/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "85d74b74ce0046038eba76f74a8234e2",
+      "script_name": "pnr_noc_mesh_route_corner_slow_1p35V_125C.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_slow_1p35V_125C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "6508fc836a9b15e4c949a4879ae42dcff666be972cc902654b08d6f14bcfec10",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_slow_1p35V_125C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_slow_1p35V_125C_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_slow_1p35V_125C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "85d74b74ce0046038eba76f74a8234e2",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/85d74b74ce0046038eba76f74a8234e2/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/85d74b74ce0046038eba76f74a8234e2",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/85d74b74ce0046038eba76f74a8234e2/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/85d74b74ce0046038eba76f74a8234e2/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/85d74b74ce0046038eba76f74a8234e2/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "f3670d025f204b30a082d2ad9184e8fc",
+      "script_name": "pnr_noc_mesh_route_corner_typ_1p20V_25C.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_typ_1p20V_25C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "f04fa6b21e16189bd40ee28ef3a93708524adb15a4a1f28a6be56a48f8c43c54",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_typ_1p20V_25C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_typ_1p20V_25C_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_typ_1p20V_25C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "f3670d025f204b30a082d2ad9184e8fc",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/f3670d025f204b30a082d2ad9184e8fc/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/f3670d025f204b30a082d2ad9184e8fc",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/f3670d025f204b30a082d2ad9184e8fc/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/f3670d025f204b30a082d2ad9184e8fc/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/f3670d025f204b30a082d2ad9184e8fc/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "94cf15bd567a4725b896082740e847c7",
+      "script_name": "pnr_noc_mesh_route_corner_typ_1p50V_25C.tcl",
+      "script_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_typ_1p50V_25C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "2409008f05e8550460211ae6e48ec95a03ada6e836cd43a4106ec2e91a9a9f15",
+      "metrics_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_typ_1p50V_25C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "8",
+        "-metrics",
+        "layout/mesh/requests/.klt/place-and-route/noc_mesh_route_corner_typ_1p50V_25C_metrics.json",
+        "layout/mesh/requests/.klt/place-and-route/pnr_noc_mesh_route_corner_typ_1p50V_25C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "94cf15bd567a4725b896082740e847c7",
+        "KLT_OPENROAD_CIDFILE": "layout/mesh/requests/.klt/place-and-route/openroad-logs/94cf15bd567a4725b896082740e847c7/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/94cf15bd567a4725b896082740e847c7",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/94cf15bd567a4725b896082740e847c7/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/94cf15bd567a4725b896082740e847c7/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/mesh/requests/.klt/place-and-route/openroad-logs/94cf15bd567a4725b896082740e847c7/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    }
+  ],
+  "hdl_toplevel": "noc_mesh",
+  "netlist": {
+    "path": null,
+    "scope": "external"
+  },
+  "status": "failed",
+  "stage_reached": "route",
+  "environment": {
+    "threads": 8
+  },
+  "seed": 1,
+  "power_basis": {
+    "activity_source": "engine_default",
+    "activity": null,
+    "duty": null,
+    "parasitics": "estimate_only"
+  },
+  "timing_repair": {
+    "setup_margin_ns": null,
+    "hold_margin_ns": null,
+    "parasitic_basis": "placement"
+  },
+  "applied": {
+    "placement_density": 0.6,
+    "route_congestion_iterations": null,
+    "route_allow_congestion": false,
+    "signal_layers": "Metal2-TopMetal2"
+  },
+  "coverage": {
+    "metal_density_fill": {
+      "status": "unsupported",
+      "inserted": false,
+      "reason": "no metal density fill is inserted at any stage; standard-cell gap fillers are not metal fill"
+    },
+    "density_compliance": {
+      "status": "unsupported",
+      "evaluated": false,
+      "reason": "metal density rules are not evaluated by place-and-route; a zero route_drc_violation_count does not imply density compliance"
+    }
+  },
+  "interconnect_corner": "nom",
+  "die_area_um2": 3052710.0,
+  "core_area_um2": 3003220.0,
+  "utilization_pct": 94.0508,
+  "wirelength_um": 302298,
+  "worst_slack_ns": 1e+39,
+  "total_negative_slack_ns": 0,
+  "fmax_mhz": null,
+  "setup_violation_count": 0,
+  "hold_violation_count": 0,
+  "nominal_hold_slack_ns": 1e+39,
+  "antenna_violation_count": 0,
+  "route_drc_violation_count": 0,
+  "estimated_power_mw": 0.0072,
+  "clock_skew_ns": 0,
+  "worst_setup_slack_ns": 1e+39,
+  "worst_hold_slack_ns": 1e+39,
+  "corners": [
+    {
+      "name": "fast_1p32V_m40C",
+      "setup_slack_ns": 1e+39,
+      "hold_slack_ns": 1e+39,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "fast_1p65V_m40C",
+      "setup_slack_ns": 1e+39,
+      "hold_slack_ns": 1e+39,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "slow_1p08V_125C",
+      "setup_slack_ns": 1e+39,
+      "hold_slack_ns": 1e+39,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "slow_1p35V_125C",
+      "setup_slack_ns": 1e+39,
+      "hold_slack_ns": 1e+39,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "typ_1p20V_25C",
+      "setup_slack_ns": 1e+39,
+      "hold_slack_ns": 1e+39,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "typ_1p50V_25C",
+      "setup_slack_ns": 1e+39,
+      "hold_slack_ns": 1e+39,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    }
+  ],
+  "congestion": {
+    "global_route": {
+      "total_overflow": 0,
+      "max_horizontal_overflow": 0,
+      "max_vertical_overflow": 0,
+      "usage_pct": 2.0,
+      "max_layer_usage_pct": 3.85,
+      "overflow_per_layer": {
+        "Metal1": {
+          "resource": 0,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal2": {
+          "resource": 75575,
+          "demand": 1368,
+          "usage_pct": 1.81,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal3": {
+          "resource": 316614,
+          "demand": 3253,
+          "usage_pct": 1.03,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal4": {
+          "resource": 677833,
+          "demand": 26081,
+          "usage_pct": 3.85,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal5": {
+          "resource": 868070,
+          "demand": 10356,
+          "usage_pct": 1.19,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "TopMetal1": {
+          "resource": 83367,
+          "demand": 447,
+          "usage_pct": 0.54,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "TopMetal2": {
+          "resource": 54803,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        }
+      },
+      "routed_net_count": 999,
+      "overflow_regions": null,
+      "overflow_by_region": null,
+      "blocked_gcell_segments": null,
+      "max_gcell_usage_pct": null
+    },
+    "detailed_route": {
+      "first_iteration_drc_violation_count": 248,
+      "iteration_count": 3,
+      "drc_violations_per_iteration": [
+        248,
+        5,
+        0
+      ],
+      "converged": true
+    },
+    "completeness": {
+      "signal_net_count": 1278,
+      "unrouted_net_count": 280,
+      "partially_routed_net_count": 0,
+      "pin_connectivity": {
+        "status": "checked",
+        "checked_net_count": 999,
+        "open_nets": [],
+        "def_wired_signal_net_count": 998
+      }
+    },
+    "placement": {
+      "total_routing_overflow": 5.2088,
+      "overflowed_tile_count": 89,
+      "final_weighted_congestion": 1.005
+    },
+    "null_reasons": {
+      "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+      "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+      "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+      "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell"
+    }
+  },
+  "max_transition_violation_count": 0,
+  "max_capacitance_violation_count": 0,
+  "max_transition_violation_count_vs_library": 0,
+  "max_capacitance_violation_count_vs_library": 0,
+  "library_limit_report_path": null,
+  "timing_status": "unconstrained",
+  "stages": [
+    {
+      "name": "floorplan",
+      "die_area_um2": 3052710.0,
+      "core_area_um2": 3003220.0,
+      "utilization_pct": 94.0508,
+      "worst_slack_ns": 1e+39,
+      "total_negative_slack_ns": 0,
+      "timing_status": "unconstrained",
+      "threads": 8,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 10,
+          "clocked_registers": 0
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 0
+    },
+    {
+      "name": "place",
+      "die_area_um2": 3052710.0,
+      "core_area_um2": 3003220.0,
+      "utilization_pct": 94.0508,
+      "worst_slack_ns": 1e+39,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 255814,
+      "fmax_mhz": null,
+      "estimated_power_mw": 0.0,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 1e+39,
+      "timing_status": "unconstrained",
+      "threads": 8,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 10,
+          "clocked_registers": 0
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 0
+    },
+    {
+      "name": "cts",
+      "die_area_um2": 3052710.0,
+      "core_area_um2": 3003220.0,
+      "utilization_pct": 94.0508,
+      "worst_slack_ns": 1e+39,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 255814,
+      "fmax_mhz": null,
+      "estimated_power_mw": 0.0,
+      "clock_skew_ns": 0,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 1e+39,
+      "timing_status": "unconstrained",
+      "threads": 8,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 10,
+          "clocked_registers": 0
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 0
+    },
+    {
+      "name": "route",
+      "die_area_um2": 3052710.0,
+      "core_area_um2": 3003220.0,
+      "utilization_pct": 94.0508,
+      "worst_slack_ns": 1e+39,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 302298,
+      "fmax_mhz": null,
+      "estimated_power_mw": 0.0072,
+      "clock_skew_ns": 0,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 1e+39,
+      "antenna_violation_count": 0,
+      "route_drc_violation_count": 0,
+      "worst_setup_slack_ns": 1e+39,
+      "worst_hold_slack_ns": 1e+39,
+      "corners": [
+        {
+          "name": "fast_1p32V_m40C",
+          "setup_slack_ns": 1e+39,
+          "hold_slack_ns": 1e+39,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "unconstrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "fast_1p65V_m40C",
+          "setup_slack_ns": 1e+39,
+          "hold_slack_ns": 1e+39,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "unconstrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "slow_1p08V_125C",
+          "setup_slack_ns": 1e+39,
+          "hold_slack_ns": 1e+39,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "unconstrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "slow_1p35V_125C",
+          "setup_slack_ns": 1e+39,
+          "hold_slack_ns": 1e+39,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "unconstrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "typ_1p20V_25C",
+          "setup_slack_ns": 1e+39,
+          "hold_slack_ns": 1e+39,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "unconstrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "typ_1p50V_25C",
+          "setup_slack_ns": 1e+39,
+          "hold_slack_ns": 1e+39,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "unconstrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        }
+      ],
+      "library_limit_report_path": null,
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "congestion": {
+        "global_route": {
+          "total_overflow": 0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "usage_pct": 2.0,
+          "max_layer_usage_pct": 3.85,
+          "overflow_per_layer": {
+            "Metal1": {
+              "resource": 0,
+              "demand": 0,
+              "usage_pct": 0.0,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal2": {
+              "resource": 75575,
+              "demand": 1368,
+              "usage_pct": 1.81,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal3": {
+              "resource": 316614,
+              "demand": 3253,
+              "usage_pct": 1.03,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal4": {
+              "resource": 677833,
+              "demand": 26081,
+              "usage_pct": 3.85,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal5": {
+              "resource": 868070,
+              "demand": 10356,
+              "usage_pct": 1.19,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "TopMetal1": {
+              "resource": 83367,
+              "demand": 447,
+              "usage_pct": 0.54,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "TopMetal2": {
+              "resource": 54803,
+              "demand": 0,
+              "usage_pct": 0.0,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            }
+          },
+          "routed_net_count": 999,
+          "overflow_regions": null,
+          "overflow_by_region": null,
+          "blocked_gcell_segments": null,
+          "max_gcell_usage_pct": null
+        },
+        "detailed_route": {
+          "first_iteration_drc_violation_count": 248,
+          "iteration_count": 3,
+          "drc_violations_per_iteration": [
+            248,
+            5,
+            0
+          ],
+          "converged": true
+        },
+        "completeness": {
+          "signal_net_count": 1278,
+          "unrouted_net_count": 280,
+          "partially_routed_net_count": 0,
+          "pin_connectivity": {
+            "status": "checked",
+            "checked_net_count": 999,
+            "open_nets": [],
+            "def_wired_signal_net_count": 998
+          }
+        },
+        "placement": {
+          "total_routing_overflow": 5.2088,
+          "overflowed_tile_count": 89,
+          "final_weighted_congestion": 1.005
+        },
+        "null_reasons": {
+          "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+          "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+          "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+          "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell"
+        }
+      },
+      "timing_status": "unconstrained",
+      "threads": 8,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 10,
+          "clocked_registers": 0
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 0
+    }
+  ],
+  "macros": [
+    {
+      "instance": "u_tile0",
+      "lef": "layout/tile/out/noc_tile.lef",
+      "x_um": 33.6,
+      "y_um": 33.6,
+      "orientation": "R0",
+      "cell": "noc_tile",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    },
+    {
+      "instance": "u_tile1",
+      "lef": "layout/tile/out/noc_tile.lef",
+      "x_um": 873.6,
+      "y_um": 33.6,
+      "orientation": "R0",
+      "cell": "noc_tile",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    },
+    {
+      "instance": "u_tile2",
+      "lef": "layout/tile/out/noc_tile.lef",
+      "x_um": 33.6,
+      "y_um": 873.6,
+      "orientation": "R0",
+      "cell": "noc_tile",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    },
+    {
+      "instance": "u_tile3",
+      "lef": "layout/tile/out/noc_tile.lef",
+      "x_um": 873.6,
+      "y_um": 873.6,
+      "orientation": "R0",
+      "cell": "noc_tile",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    }
+  ],
+  "def_path": "layout/mesh/requests/.klt/place-and-route/noc_mesh.def",
+  "pins": [
+    {
+      "name": "VDD",
+      "edge": "north",
+      "x_um": 871.68,
+      "y_um": 1690.56,
+      "layer": "TopMetal2"
+    },
+    {
+      "name": "VSS",
+      "edge": "north",
+      "x_um": 871.68,
+      "y_um": 1684.36,
+      "layer": "TopMetal2"
+    },
+    {
+      "name": "cfg_check_dst",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1357.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1356.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1355.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1354.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1353.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1352.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1351.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1351.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_len[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1350.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1349.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1348.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1347.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1346.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1346.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1345.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1344.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_npkts[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1343.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_pattern[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1342.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_pattern[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1341.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_run",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1341.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_stall_max[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1340.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_stall_max[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1339.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_stall_max[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1338.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_stall_max[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1337.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1336.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1336.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1335.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1334.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1333.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1332.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1331.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[16]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1330.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1330.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1329.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1328.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1327.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1326.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1325.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1189.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1187.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "cfg_thresh[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1188.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "clk",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1186.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "done[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 481.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "done[1]",
+      "edge": "south",
+      "x_um": 952.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "done[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1321.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "done[3]",
+      "edge": "north",
+      "x_um": 952.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_dest[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 480.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_dest[1]",
+      "edge": "south",
+      "x_um": 913.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_dest[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1320.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_dest[3]",
+      "edge": "north",
+      "x_um": 874.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_dup[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 480.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_dup[1]",
+      "edge": "south",
+      "x_um": 873.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_dup[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1320.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_dup[3]",
+      "edge": "north",
+      "x_um": 812.64,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_frame[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 479.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_frame[1]",
+      "edge": "south",
+      "x_um": 872.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_frame[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1319.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_frame[3]",
+      "edge": "north",
+      "x_um": 833.76,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_loss[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 478.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_loss[1]",
+      "edge": "south",
+      "x_um": 935.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_loss[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1318.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_loss[3]",
+      "edge": "north",
+      "x_um": 876.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_payload[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 477.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_payload[1]",
+      "edge": "south",
+      "x_um": 875.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "e_payload[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1317.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_payload[3]",
+      "edge": "north",
+      "x_um": 876.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 476.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err[1]",
+      "edge": "south",
+      "x_um": 914.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1316.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err[3]",
+      "edge": "north",
+      "x_um": 877.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 475.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 475.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 474.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 473.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 472.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 471.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 470.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[16]",
+      "edge": "south",
+      "x_um": 945.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[17]",
+      "edge": "south",
+      "x_um": 868.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[18]",
+      "edge": "south",
+      "x_um": 876.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[19]",
+      "edge": "south",
+      "x_um": 867.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 469.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[20]",
+      "edge": "south",
+      "x_um": 915.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[21]",
+      "edge": "south",
+      "x_um": 865.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[22]",
+      "edge": "south",
+      "x_um": 876.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[23]",
+      "edge": "south",
+      "x_um": 888.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[24]",
+      "edge": "south",
+      "x_um": 863.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[25]",
+      "edge": "south",
+      "x_um": 916.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[26]",
+      "edge": "south",
+      "x_um": 936.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[27]",
+      "edge": "south",
+      "x_um": 893.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[28]",
+      "edge": "south",
+      "x_um": 879.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[29]",
+      "edge": "south",
+      "x_um": 859.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 469.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[30]",
+      "edge": "south",
+      "x_um": 917.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[31]",
+      "edge": "south",
+      "x_um": 858.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[32]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1315.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[33]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1309.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[34]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1309.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[35]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1308.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[36]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1307.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[37]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1306.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[38]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1305.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[39]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1304.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 468.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[40]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1304.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[41]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1303.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[42]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1315.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[43]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1314.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[44]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1313.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[45]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1312.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[46]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1311.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[47]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1310.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[48]",
+      "edge": "north",
+      "x_um": 872.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[49]",
+      "edge": "north",
+      "x_um": 832.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 467.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[50]",
+      "edge": "north",
+      "x_um": 879.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[51]",
+      "edge": "north",
+      "x_um": 880.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[52]",
+      "edge": "north",
+      "x_um": 798.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[53]",
+      "edge": "north",
+      "x_um": 811.68,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[54]",
+      "edge": "north",
+      "x_um": 831.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[55]",
+      "edge": "north",
+      "x_um": 883.68,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[56]",
+      "edge": "north",
+      "x_um": 802.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[57]",
+      "edge": "north",
+      "x_um": 858.72,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[58]",
+      "edge": "north",
+      "x_um": 885.6,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[59]",
+      "edge": "north",
+      "x_um": 830.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 466.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[60]",
+      "edge": "north",
+      "x_um": 869.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[61]",
+      "edge": "north",
+      "x_um": 887.52,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[62]",
+      "edge": "north",
+      "x_um": 888.48,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[63]",
+      "edge": "north",
+      "x_um": 889.44,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "err_count[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 465.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 464.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 464.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "err_count[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 463.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 462.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 461.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 460.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 459.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 459.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 458.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 457.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[16]",
+      "edge": "south",
+      "x_um": 857.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[17]",
+      "edge": "south",
+      "x_um": 856.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[18]",
+      "edge": "south",
+      "x_um": 884.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[19]",
+      "edge": "south",
+      "x_um": 918.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 456.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[20]",
+      "edge": "south",
+      "x_um": 854.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[21]",
+      "edge": "south",
+      "x_um": 853.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[22]",
+      "edge": "south",
+      "x_um": 937.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[23]",
+      "edge": "south",
+      "x_um": 852.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[24]",
+      "edge": "south",
+      "x_um": 919.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[25]",
+      "edge": "south",
+      "x_um": 949.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[26]",
+      "edge": "south",
+      "x_um": 881.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[27]",
+      "edge": "south",
+      "x_um": 946.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[28]",
+      "edge": "south",
+      "x_um": 849.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[29]",
+      "edge": "south",
+      "x_um": 920.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 455.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[30]",
+      "edge": "south",
+      "x_um": 882.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[31]",
+      "edge": "south",
+      "x_um": 851.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[32]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1302.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[33]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1296.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[34]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1295.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[35]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1294.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[36]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1294.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[37]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1293.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[38]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1292.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[39]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1291.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 454.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[40]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1290.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[41]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1289.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[42]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1301.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[43]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1300.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[44]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1299.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[45]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1299.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[46]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1298.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[47]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1297.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[48]",
+      "edge": "north",
+      "x_um": 829.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[49]",
+      "edge": "north",
+      "x_um": 890.4,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 454.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[50]",
+      "edge": "north",
+      "x_um": 810.72,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[51]",
+      "edge": "north",
+      "x_um": 892.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[52]",
+      "edge": "north",
+      "x_um": 867.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[53]",
+      "edge": "north",
+      "x_um": 828.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[54]",
+      "edge": "north",
+      "x_um": 894.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[55]",
+      "edge": "north",
+      "x_um": 895.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[56]",
+      "edge": "north",
+      "x_um": 866.4,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[57]",
+      "edge": "north",
+      "x_um": 796.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[58]",
+      "edge": "north",
+      "x_um": 828.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[59]",
+      "edge": "north",
+      "x_um": 898.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 453.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[60]",
+      "edge": "north",
+      "x_um": 865.44,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[61]",
+      "edge": "north",
+      "x_um": 809.76,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[62]",
+      "edge": "north",
+      "x_um": 900.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[63]",
+      "edge": "north",
+      "x_um": 827.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_count[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 452.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 451.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 450.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_count[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 449.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 448.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1287.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1286.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[12]",
+      "edge": "north",
+      "x_um": 864.48,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[13]",
+      "edge": "north",
+      "x_um": 901.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[14]",
+      "edge": "north",
+      "x_um": 902.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[15]",
+      "edge": "north",
+      "x_um": 801.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 448.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 447.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 446.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[4]",
+      "edge": "south",
+      "x_um": 878.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[5]",
+      "edge": "south",
+      "x_um": 845.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[6]",
+      "edge": "south",
+      "x_um": 921.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[7]",
+      "edge": "south",
+      "x_um": 938.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_dst[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1288.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_dst[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1288.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 445.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 444.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 443.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 443.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 442.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 441.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 440.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[16]",
+      "edge": "south",
+      "x_um": 843.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[17]",
+      "edge": "south",
+      "x_um": 842.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[18]",
+      "edge": "south",
+      "x_um": 898.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[19]",
+      "edge": "south",
+      "x_um": 922.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 439.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[20]",
+      "edge": "south",
+      "x_um": 840.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[21]",
+      "edge": "south",
+      "x_um": 850.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[22]",
+      "edge": "south",
+      "x_um": 885.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[23]",
+      "edge": "south",
+      "x_um": 838.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[24]",
+      "edge": "south",
+      "x_um": 923.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[25]",
+      "edge": "south",
+      "x_um": 836.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[26]",
+      "edge": "south",
+      "x_um": 886.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[27]",
+      "edge": "south",
+      "x_um": 835.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[28]",
+      "edge": "south",
+      "x_um": 834.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[29]",
+      "edge": "south",
+      "x_um": 924.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 438.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[30]",
+      "edge": "south",
+      "x_um": 887.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[31]",
+      "edge": "south",
+      "x_um": 939.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[32]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1285.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[33]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1279.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[34]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1278.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[35]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1278.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[36]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1277.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[37]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1276.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[38]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1275.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[39]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1274.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 438.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[40]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1273.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[41]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1273.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[42]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1284.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[43]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1283.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[44]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1283.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[45]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1282.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[46]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1281.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[47]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1280.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[48]",
+      "edge": "north",
+      "x_um": 826.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[49]",
+      "edge": "north",
+      "x_um": 904.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 437.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[50]",
+      "edge": "north",
+      "x_um": 905.76,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[51]",
+      "edge": "north",
+      "x_um": 882.72,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[52]",
+      "edge": "north",
+      "x_um": 862.56,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[53]",
+      "edge": "north",
+      "x_um": 825.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[54]",
+      "edge": "north",
+      "x_um": 808.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[55]",
+      "edge": "north",
+      "x_um": 909.6,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[56]",
+      "edge": "north",
+      "x_um": 861.6,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[57]",
+      "edge": "north",
+      "x_um": 907.68,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[58]",
+      "edge": "north",
+      "x_um": 824.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[59]",
+      "edge": "north",
+      "x_um": 912.48,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 436.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[60]",
+      "edge": "north",
+      "x_um": 860.64,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[61]",
+      "edge": "north",
+      "x_um": 913.44,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[62]",
+      "edge": "north",
+      "x_um": 908.64,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[63]",
+      "edge": "north",
+      "x_um": 823.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_seq[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 435.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 434.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 433.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_seq[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 433.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_valid[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 432.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_valid[1]",
+      "edge": "south",
+      "x_um": 831.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "gen_valid[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1272.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "gen_valid[3]",
+      "edge": "north",
+      "x_um": 859.68,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rst_n",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1185.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 427.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1265.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1264.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[12]",
+      "edge": "north",
+      "x_um": 916.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[13]",
+      "edge": "north",
+      "x_um": 917.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[14]",
+      "edge": "north",
+      "x_um": 918.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[15]",
+      "edge": "north",
+      "x_um": 822.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 426.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 425.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 424.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[4]",
+      "edge": "south",
+      "x_um": 947.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[5]",
+      "edge": "south",
+      "x_um": 924.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[6]",
+      "edge": "south",
+      "x_um": 844.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[7]",
+      "edge": "south",
+      "x_um": 869.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_dst[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1267.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_dst[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1266.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 423.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[100]",
+      "edge": "north",
+      "x_um": 807.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[101]",
+      "edge": "north",
+      "x_um": 920.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[102]",
+      "edge": "north",
+      "x_um": 921.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[103]",
+      "edge": "north",
+      "x_um": 857.76,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[104]",
+      "edge": "north",
+      "x_um": 871.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[105]",
+      "edge": "north",
+      "x_um": 821.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[106]",
+      "edge": "north",
+      "x_um": 891.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[107]",
+      "edge": "north",
+      "x_um": 856.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[108]",
+      "edge": "north",
+      "x_um": 899.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[109]",
+      "edge": "north",
+      "x_um": 925.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 422.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[110]",
+      "edge": "north",
+      "x_um": 926.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[111]",
+      "edge": "north",
+      "x_um": 855.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[112]",
+      "edge": "north",
+      "x_um": 797.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[113]",
+      "edge": "north",
+      "x_um": 928.8,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[114]",
+      "edge": "north",
+      "x_um": 806.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[115]",
+      "edge": "north",
+      "x_um": 854.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[116]",
+      "edge": "north",
+      "x_um": 800.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[117]",
+      "edge": "north",
+      "x_um": 820.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[118]",
+      "edge": "north",
+      "x_um": 870.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[119]",
+      "edge": "north",
+      "x_um": 853.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 422.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[120]",
+      "edge": "north",
+      "x_um": 915.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[121]",
+      "edge": "north",
+      "x_um": 841.44,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[122]",
+      "edge": "north",
+      "x_um": 845.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[123]",
+      "edge": "north",
+      "x_um": 852.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[124]",
+      "edge": "north",
+      "x_um": 932.64,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[125]",
+      "edge": "north",
+      "x_um": 805.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[126]",
+      "edge": "north",
+      "x_um": 819.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[127]",
+      "edge": "north",
+      "x_um": 852.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 421.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 420.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 419.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 418.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[16]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 417.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[17]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 417.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[18]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 416.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[19]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 415.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 414.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[20]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 413.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[21]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 412.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[22]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 412.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[23]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 411.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[24]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 410.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[25]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 409.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[26]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 408.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[27]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 407.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[28]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 406.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[29]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 406.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 405.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[30]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 404.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[31]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 403.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[32]",
+      "edge": "south",
+      "x_um": 828.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[33]",
+      "edge": "south",
+      "x_um": 889.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[34]",
+      "edge": "south",
+      "x_um": 827.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[35]",
+      "edge": "south",
+      "x_um": 925.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[36]",
+      "edge": "south",
+      "x_um": 940.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[37]",
+      "edge": "south",
+      "x_um": 890.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[38]",
+      "edge": "south",
+      "x_um": 899.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[39]",
+      "edge": "south",
+      "x_um": 823.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 402.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[40]",
+      "edge": "south",
+      "x_um": 822.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[41]",
+      "edge": "south",
+      "x_um": 891.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[42]",
+      "edge": "south",
+      "x_um": 926.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[43]",
+      "edge": "south",
+      "x_um": 821.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[44]",
+      "edge": "south",
+      "x_um": 820.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[45]",
+      "edge": "south",
+      "x_um": 892.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[46]",
+      "edge": "south",
+      "x_um": 819.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[47]",
+      "edge": "south",
+      "x_um": 826.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[48]",
+      "edge": "south",
+      "x_um": 871.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[49]",
+      "edge": "south",
+      "x_um": 941.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 401.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[50]",
+      "edge": "south",
+      "x_um": 929.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[51]",
+      "edge": "south",
+      "x_um": 816.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[52]",
+      "edge": "south",
+      "x_um": 927.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[53]",
+      "edge": "south",
+      "x_um": 894.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[54]",
+      "edge": "south",
+      "x_um": 815.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[55]",
+      "edge": "south",
+      "x_um": 837.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[56]",
+      "edge": "south",
+      "x_um": 814.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[57]",
+      "edge": "south",
+      "x_um": 895.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[58]",
+      "edge": "south",
+      "x_um": 841.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[59]",
+      "edge": "south",
+      "x_um": 813.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 401.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[60]",
+      "edge": "south",
+      "x_um": 812.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[61]",
+      "edge": "south",
+      "x_um": 896.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[62]",
+      "edge": "south",
+      "x_um": 848.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[63]",
+      "edge": "south",
+      "x_um": 824.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[64]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1263.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[65]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1254.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[66]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1245.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[67]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1242.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[68]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1241.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[69]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1241.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 400.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[70]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1240.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[71]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1239.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[72]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1238.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[73]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1237.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[74]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1262.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[75]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1262.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[76]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1261.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[77]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1260.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[78]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1259.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[79]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1258.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 399.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[80]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1257.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[81]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1257.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[82]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1256.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[83]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1255.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[84]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1253.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[85]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1252.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[86]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1252.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[87]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1251.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[88]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1250.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[89]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1249.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 398.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[90]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1248.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[91]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1247.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[92]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1246.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[93]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1246.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[94]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1244.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[95]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1243.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_flits[96]",
+      "edge": "north",
+      "x_um": 933.6,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[97]",
+      "edge": "north",
+      "x_um": 900.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[98]",
+      "edge": "north",
+      "x_um": 934.56,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[99]",
+      "edge": "north",
+      "x_um": 851.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_flits[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 397.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkt_valid[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 396.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkt_valid[1]",
+      "edge": "south",
+      "x_um": 928.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkt_valid[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1236.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkt_valid[3]",
+      "edge": "north",
+      "x_um": 897.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 396.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[100]",
+      "edge": "north",
+      "x_um": 935.52,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[101]",
+      "edge": "north",
+      "x_um": 893.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[102]",
+      "edge": "north",
+      "x_um": 850.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[103]",
+      "edge": "north",
+      "x_um": 922.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[104]",
+      "edge": "north",
+      "x_um": 818.4,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[105]",
+      "edge": "north",
+      "x_um": 886.56,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[106]",
+      "edge": "north",
+      "x_um": 849.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[107]",
+      "edge": "north",
+      "x_um": 937.44,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[108]",
+      "edge": "north",
+      "x_um": 848.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[109]",
+      "edge": "north",
+      "x_um": 938.4,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 395.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[110]",
+      "edge": "north",
+      "x_um": 846.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[111]",
+      "edge": "north",
+      "x_um": 878.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[112]",
+      "edge": "north",
+      "x_um": 939.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[113]",
+      "edge": "north",
+      "x_um": 817.44,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[114]",
+      "edge": "north",
+      "x_um": 847.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[115]",
+      "edge": "north",
+      "x_um": 911.52,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[116]",
+      "edge": "north",
+      "x_um": 873.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[117]",
+      "edge": "north",
+      "x_um": 804.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[118]",
+      "edge": "north",
+      "x_um": 839.52,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[119]",
+      "edge": "north",
+      "x_um": 942.24,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 394.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[120]",
+      "edge": "north",
+      "x_um": 795.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[121]",
+      "edge": "north",
+      "x_um": 927.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[122]",
+      "edge": "north",
+      "x_um": 816.48,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[123]",
+      "edge": "north",
+      "x_um": 943.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[124]",
+      "edge": "north",
+      "x_um": 941.28,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[125]",
+      "edge": "north",
+      "x_um": 923.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[126]",
+      "edge": "north",
+      "x_um": 844.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[127]",
+      "edge": "north",
+      "x_um": 944.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 393.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 392.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 391.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 391.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[16]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 390.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[17]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 389.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[18]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 388.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[19]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 387.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 386.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[20]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 385.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[21]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 385.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[22]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 384.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[23]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 383.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[24]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 382.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[25]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 381.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[26]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 380.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[27]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 380.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[28]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 379.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[29]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 378.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 377.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[30]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 376.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[31]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 375.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[32]",
+      "edge": "south",
+      "x_um": 897.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[33]",
+      "edge": "south",
+      "x_um": 811.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[34]",
+      "edge": "south",
+      "x_um": 855.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[35]",
+      "edge": "south",
+      "x_um": 948.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[36]",
+      "edge": "south",
+      "x_um": 942.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[37]",
+      "edge": "south",
+      "x_um": 877.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[38]",
+      "edge": "south",
+      "x_um": 862.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[39]",
+      "edge": "south",
+      "x_um": 908.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 375.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[40]",
+      "edge": "south",
+      "x_um": 950.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[41]",
+      "edge": "south",
+      "x_um": 951.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[42]",
+      "edge": "south",
+      "x_um": 808.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[43]",
+      "edge": "south",
+      "x_um": 870.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[44]",
+      "edge": "south",
+      "x_um": 900.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[45]",
+      "edge": "south",
+      "x_um": 833.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[46]",
+      "edge": "south",
+      "x_um": 874.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[47]",
+      "edge": "south",
+      "x_um": 810.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[48]",
+      "edge": "south",
+      "x_um": 900.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[49]",
+      "edge": "south",
+      "x_um": 880.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 374.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[50]",
+      "edge": "south",
+      "x_um": 930.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[51]",
+      "edge": "south",
+      "x_um": 943.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[52]",
+      "edge": "south",
+      "x_um": 901.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[53]",
+      "edge": "south",
+      "x_um": 806.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[54]",
+      "edge": "south",
+      "x_um": 828.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[55]",
+      "edge": "south",
+      "x_um": 804.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[56]",
+      "edge": "south",
+      "x_um": 902.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[57]",
+      "edge": "south",
+      "x_um": 817.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[58]",
+      "edge": "south",
+      "x_um": 818.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[59]",
+      "edge": "south",
+      "x_um": 846.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 373.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[60]",
+      "edge": "south",
+      "x_um": 903.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[61]",
+      "edge": "south",
+      "x_um": 804.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[62]",
+      "edge": "south",
+      "x_um": 801.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[63]",
+      "edge": "south",
+      "x_um": 931.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[64]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1236.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[65]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1226.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[66]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1217.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[67]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1215.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[68]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1214.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[69]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1213.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 372.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[70]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1212.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[71]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1211.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[72]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1210.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[73]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1210.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[74]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1235.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[75]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1234.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[76]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1233.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[77]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1232.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[78]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1231.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[79]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1231.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 371.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[80]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1230.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[81]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1229.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[82]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1228.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[83]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1227.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[84]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1225.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[85]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1225.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[86]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1224.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[87]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1223.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[88]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1222.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[89]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1221.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 370.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[90]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1220.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[91]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1220.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[92]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1219.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[93]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1218.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[94]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1216.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[95]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1215.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_pkts[96]",
+      "edge": "north",
+      "x_um": 929.76,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[97]",
+      "edge": "north",
+      "x_um": 946.08,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[98]",
+      "edge": "north",
+      "x_um": 843.36,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[99]",
+      "edge": "north",
+      "x_um": 804.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_pkts[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 370.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 369.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 368.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 367.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 366.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 365.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 364.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 364.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[16]",
+      "edge": "south",
+      "x_um": 904.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[17]",
+      "edge": "south",
+      "x_um": 861.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[18]",
+      "edge": "south",
+      "x_um": 832.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[19]",
+      "edge": "south",
+      "x_um": 803.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 363.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[20]",
+      "edge": "south",
+      "x_um": 905.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[21]",
+      "edge": "south",
+      "x_um": 948.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[22]",
+      "edge": "south",
+      "x_um": 825.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[23]",
+      "edge": "south",
+      "x_um": 809.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[24]",
+      "edge": "south",
+      "x_um": 906.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[25]",
+      "edge": "south",
+      "x_um": 932.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[26]",
+      "edge": "south",
+      "x_um": 799.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[27]",
+      "edge": "south",
+      "x_um": 798.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[28]",
+      "edge": "south",
+      "x_um": 907.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[29]",
+      "edge": "south",
+      "x_um": 852.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 362.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[30]",
+      "edge": "south",
+      "x_um": 860.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[31]",
+      "edge": "south",
+      "x_um": 864.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[32]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1209.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[33]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1203.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[34]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1202.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[35]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1201.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[36]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1200.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[37]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1199.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[38]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1199.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[39]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1198.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 361.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[40]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1197.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[41]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1196.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[42]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1208.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[43]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1207.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[44]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1206.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[45]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1205.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[46]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1204.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[47]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1204.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[48]",
+      "edge": "north",
+      "x_um": 924.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[49]",
+      "edge": "north",
+      "x_um": 924.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 360.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[50]",
+      "edge": "north",
+      "x_um": 842.4,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[51]",
+      "edge": "north",
+      "x_um": 947.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[52]",
+      "edge": "north",
+      "x_um": 815.52,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[53]",
+      "edge": "north",
+      "x_um": 948.0,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[54]",
+      "edge": "north",
+      "x_um": 799.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[55]",
+      "edge": "north",
+      "x_um": 868.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[56]",
+      "edge": "north",
+      "x_um": 948.96,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[57]",
+      "edge": "north",
+      "x_um": 930.72,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[58]",
+      "edge": "north",
+      "x_um": 840.48,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[59]",
+      "edge": "north",
+      "x_um": 949.92,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 359.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[60]",
+      "edge": "north",
+      "x_um": 919.2,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[61]",
+      "edge": "north",
+      "x_um": 940.32,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[62]",
+      "edge": "north",
+      "x_um": 814.56,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[63]",
+      "edge": "north",
+      "x_um": 884.64,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_seq[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 359.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 358.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 357.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_seq[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 356.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 355.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1194.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1193.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[12]",
+      "edge": "north",
+      "x_um": 906.72,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[13]",
+      "edge": "north",
+      "x_um": 875.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[14]",
+      "edge": "north",
+      "x_um": 838.56,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[15]",
+      "edge": "north",
+      "x_um": 945.12,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 354.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 354.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 353.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[4]",
+      "edge": "south",
+      "x_um": 944.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[5]",
+      "edge": "south",
+      "x_um": 866.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[6]",
+      "edge": "south",
+      "x_um": 797.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[7]",
+      "edge": "south",
+      "x_um": 933.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "rx_src[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1195.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "rx_src[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1194.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 352.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 351.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 350.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 349.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 527.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 517.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 518.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[16]",
+      "edge": "south",
+      "x_um": 909.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[17]",
+      "edge": "south",
+      "x_um": 830.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[18]",
+      "edge": "south",
+      "x_um": 829.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[19]",
+      "edge": "south",
+      "x_um": 796.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 519.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[20]",
+      "edge": "south",
+      "x_um": 910.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[21]",
+      "edge": "south",
+      "x_um": 839.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[22]",
+      "edge": "south",
+      "x_um": 800.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[23]",
+      "edge": "south",
+      "x_um": 883.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[24]",
+      "edge": "south",
+      "x_um": 911.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[25]",
+      "edge": "south",
+      "x_um": 934.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[26]",
+      "edge": "south",
+      "x_um": 802.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[27]",
+      "edge": "south",
+      "x_um": 795.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[28]",
+      "edge": "south",
+      "x_um": 912.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[29]",
+      "edge": "south",
+      "x_um": 847.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 520.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[30]",
+      "edge": "south",
+      "x_um": 807.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[31]",
+      "edge": "south",
+      "x_um": 805.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[32]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1192.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[33]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1359.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[34]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1360.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[35]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1361.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[36]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1362.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[37]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1362.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[38]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1363.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[39]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1364.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 521.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[40]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1365.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[41]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1366.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[42]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1191.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[43]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1190.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[44]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1189.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[45]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1367.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[46]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1357.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[47]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 1358.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[48]",
+      "edge": "north",
+      "x_um": 903.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[49]",
+      "edge": "north",
+      "x_um": 931.68,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 522.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[50]",
+      "edge": "north",
+      "x_um": 837.6,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[51]",
+      "edge": "north",
+      "x_um": 803.04,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[52]",
+      "edge": "north",
+      "x_um": 881.76,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[53]",
+      "edge": "north",
+      "x_um": 936.48,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[54]",
+      "edge": "north",
+      "x_um": 836.64,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[55]",
+      "edge": "north",
+      "x_um": 813.6,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[56]",
+      "edge": "north",
+      "x_um": 950.88,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[57]",
+      "edge": "north",
+      "x_um": 863.52,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[58]",
+      "edge": "north",
+      "x_um": 835.68,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[59]",
+      "edge": "north",
+      "x_um": 914.4,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 522.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[60]",
+      "edge": "north",
+      "x_um": 910.56,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[61]",
+      "edge": "north",
+      "x_um": 951.84,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[62]",
+      "edge": "north",
+      "x_um": 834.72,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[63]",
+      "edge": "north",
+      "x_um": 896.16,
+      "y_um": 1746.84,
+      "layer": "Metal2"
+    },
+    {
+      "name": "sent_pkts[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 523.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 524.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 525.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "sent_pkts[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 526.26,
+      "layer": "Metal3"
+    }
+  ],
+  "pin_abutment": [],
+  "instance_groups": [],
+  "unrouted_def_path": null,
+  "gds_path": "layout/mesh/requests/.klt/place-and-route/noc_mesh.gds",
+  "layer_map": {
+    "path": "$PDK_ROOT/ihp-sg13g2/libs.tech/klayout/tech/sg13g2.map",
+    "resolution": "family"
+  },
+  "def_net_names": {
+    "single_pin_markers": 280,
+    "unresolved_single_pin_nets": []
+  },
+  "min_area_repair": {
+    "status": "skipped",
+    "reason": "the curated deck for PDK variant 'ihp-sg13g2' carries no plain minimum-area rule on any routed-net layer",
+    "patches": 0,
+    "repaired": 0,
+    "remaining": 0,
+    "rules": [],
+    "unrepaired": []
+  },
+  "via_pad_trim": {
+    "status": "skipped",
+    "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+    "cells_touched": 0,
+    "pads_trimmed": 0,
+    "pads_shrunk": 0,
+    "pads_left": 0,
+    "layers": [],
+    "tip_check": {
+      "status": "skipped",
+      "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+      "violations": 0,
+      "via_pad_violations": 0,
+      "router_fill_violations": 0,
+      "rules": [],
+      "router_fill_scan": null
+    }
+  },
+  "power_stack_repair": {
+    "status": "skipped",
+    "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+    "patches": 0,
+    "v4_m4_enclosure": {
+      "targets": 0,
+      "repaired": 0,
+      "left": 0
+    },
+    "v4_m5_enclosure": {
+      "targets": 0,
+      "repaired": 0,
+      "left": 0
+    },
+    "m3_stub_spacing": {
+      "targets": 0,
+      "repaired": 0,
+      "left": 0
+    }
+  },
+  "m4_grid_repair": {
+    "status": "skipped",
+    "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+    "patches": 0,
+    "targets": 0,
+    "repaired": 0,
+    "left": 0
+  },
+  "pin_conductor": {
+    "status": "unchanged",
+    "layers": []
+  },
+  "gds_dbu_um": 0.001,
+  "verilog_path": "layout/mesh/requests/.klt/place-and-route/noc_mesh.v",
+  "spef_sta": null,
+  "power": {
+    "preset": null,
+    "connects_overridden": false,
+    "pdn": false,
+    "global_connect": false,
+    "power_net": null,
+    "ground_net": null,
+    "tapcell_master": null,
+    "tapless": false,
+    "endcap_master": null,
+    "tapcell_distance_um": null,
+    "filler_masters": [],
+    "straps": [],
+    "connects": [],
+    "row_rail": {
+      "emitted": false,
+      "layer": null,
+      "power_net": null,
+      "ground_net": null,
+      "filler_masters": []
+    },
+    "placed": {
+      "evidence": "def",
+      "def_path": "layout/mesh/requests/.klt/place-and-route/noc_mesh.def",
+      "unavailable_reason": null,
+      "status": "partial",
+      "missing": [
+        "fillers"
+      ],
+      "components": 300,
+      "tapcells": 0,
+      "endcaps": 0,
+      "fillers": 0,
+      "special_nets": [
+        {
+          "name": "VDD",
+          "use": "POWER",
+          "followpin_segments": 452,
+          "stripe_segments": 4057,
+          "other_segments": 586,
+          "stripe_layers": [
+            "TopMetal1",
+            "TopMetal2",
+            "Metal5",
+            "Metal4",
+            "Metal3",
+            "Metal2",
+            "Metal1"
+          ],
+          "vias": 4010
+        },
+        {
+          "name": "VSS",
+          "use": "GROUND",
+          "followpin_segments": 452,
+          "stripe_segments": 4276,
+          "other_segments": 630,
+          "stripe_layers": [
+            "TopMetal1",
+            "TopMetal2",
+            "Metal5",
+            "Metal4",
+            "Metal3",
+            "Metal2",
+            "Metal1"
+          ],
+          "vias": 4229
+        }
+      ]
+    },
+    "split_cuts_drc": null
+  },
+  "warnings": [
+    "request.power was omitted: no power delivery was requested for this run, and the produced DEF has no filler-cell instances (0 tapcell(s), 0 endcap(s), 0 filler cell(s), 2 power special net(s), 904 FOLLOWPIN rail segment(s), 8333 STRIPE strap segment(s), 8239 PDN via(s)). What it does carry (the cell library's row-rail fallback, issue #1442) is not a power grid on its own, so this run's area, timing and DRC numbers are not a signoff result. Supply request.power (see docs/cli/place-and-route.md, 'Power delivery') to build one."
+  ],
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-11-23T06:50:35Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": {
+      "name": "sg13g2_stdcell__typ_1p20V_25C",
+      "content_hash": "sha256:7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+      "released": false,
+      "path": {
+        "path": null,
+        "scope": "external"
+      }
+    },
+    "input": {
+      "content_hash": "sha256:c01a9ff286bf0f20ade3e9bee3bf294c4cc8cdda52f4b21b9a37df7fa7b0b0d4",
+      "role": "netlist"
+    }
+  }
+}

@@ -15,21 +15,27 @@
 # Usage:  layout/mesh/run.sh            regenerate and overwrite the committed files
 #         layout/mesh/run.sh --check    re-synthesize into scratch and compare; exit 3 if stale
 #         layout/mesh/run.sh --sta      pre-route STA of the committed netlist; no synthesis
+#         layout/mesh/run.sh --pnr      route the hierarchical mesh and install verified artifacts
+#         layout/mesh/run.sh --pnr-check  rebuild in scratch and compare to committed artifacts
 # Needs:  yosys at the version in layout/tools.json; uvx (klt is fetched at the pinned version, never
 #         installed); jq. --sta additionally needs openroad at its pinned version, the pinned PDK
-#         under PDK_ROOT and python3, but not yosys. PDK_ROOT defaults to ~/share/pdk.
+#         under PDK_ROOT and python3, but not yosys. --pnr and --pnr-check need all of them, plus
+#         the committed tile views in layout/tile/out/. PDK_ROOT defaults to ~/share/pdk.
 #         A synthesis takes minutes.
 # For the fast hash-only freshness test see layout/mesh/check.sh.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MESH="$ROOT/layout/mesh"
+case "${1:-}" in
+  --pnr|--pnr-check) exec bash "$MESH/pnr.sh" "$@" ;;
+esac
 . "$ROOT/layout/lib.sh"
 
 require_klt
 
 mode=write
-case "${1:-}" in "") ;; --check) mode=check ;; --sta) mode=sta ;; *) die "usage: run.sh [--check|--sta]" ;; esac
+case "${1:-}" in "") ;; --check) mode=check ;; --sta) mode=sta ;; *) die "usage: run.sh [--check|--sta|--pnr|--pnr-check]" ;; esac
 
 if [ "$mode" = sta ]; then
   # A netlist-level estimate, not a post-route number: klt sta's verilog mode links the
@@ -74,7 +80,7 @@ fi
 check_pin yosys "$(jq -r .yosys.version_prefix "$ROOT/layout/tools.json")" "$(yosys -V 2>&1 | head -1)"
 
 cd "$ROOT" || exit 2
-rm -rf "$MESH/requests/.klt"
+rm -rf "$MESH/requests/.klt/synthesize"
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
 klt synthesize "$MESH/requests/synthesize.json" --format json > "$tmp" || { cat "$tmp" >&2; die "klt synthesize failed"; }
 net="$MESH/requests/.klt/synthesize/mesh/noc_mesh_synth.v"

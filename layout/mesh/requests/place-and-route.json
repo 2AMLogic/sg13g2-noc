@@ -1,0 +1,58 @@
+{
+  "schema": "klt.place_and_route.request/1",
+  "engine": "openroad",
+  "netlist": ".klt/macro-mesh.v",
+  "hdl_toplevel": "noc_mesh",
+  "pdk": {
+    "cell_library": "sg13g2_stdcell"
+  },
+  "floorplan": {
+    "method": "def",
+    "def_path": ".klt/ring.def"
+  },
+  "io": {
+    "layer_h": "Metal3",
+    "layer_v": "Metal2"
+  },
+  "constraints": {
+    "clock_port": "clk",
+    "clock_period_ns": 10.0
+  },
+  "seed": 1,
+  "target_stage": "route",
+  "threads": 8,
+  "macros": [
+    {
+      "instance": "u_tile0",
+      "lef": "../../tile/out/noc_tile.lef",
+      "gds": "../../tile/out/noc_tile.gds",
+      "x_um": 33.6,
+      "y_um": 33.6,
+      "orientation": "R0"
+    },
+    {
+      "instance": "u_tile1",
+      "lef": "../../tile/out/noc_tile.lef",
+      "gds": "../../tile/out/noc_tile.gds",
+      "x_um": 873.6,
+      "y_um": 33.6,
+      "orientation": "R0"
+    },
+    {
+      "instance": "u_tile2",
+      "lef": "../../tile/out/noc_tile.lef",
+      "gds": "../../tile/out/noc_tile.gds",
+      "x_um": 33.6,
+      "y_um": 873.6,
+      "orientation": "R0"
+    },
+    {
+      "instance": "u_tile3",
+      "lef": "../../tile/out/noc_tile.lef",
+      "gds": "../../tile/out/noc_tile.gds",
+      "x_um": 873.6,
+      "y_um": 873.6,
+      "orientation": "R0"
+    }
+  ]
+}
