@@ -3,7 +3,7 @@
 The [project roadmap](ROADMAP.md) describes the T1 milestones. The Guide generates the backlog snapshot between the markers below from GitHub labels.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-25T13:15:38Z (snapshot; compare against live labels)_
+_Generated: 2026-12-27T12:12:13Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -21,6 +21,9 @@ _None._
 `loom:important`; taken before unlabelled work.
 
 - **#26**: T1 item 2 (layout): hierarchical place-and-route of the tile, stepped into the 2 x 2 mesh, committed routed GDS *(held)*
+- **#27**: T1 item 3 (DRC clean): klt drc clean on the routed tile and the assembled mesh, coverage quoted *(held)*
+- **#28**: T1 item 4 (LVS clean): klt lvs match of the routed mesh against its gate-level netlist, power_connectivity checked *(held)*
+- **#29**: T1 item 5 (corner verification): klt sta at the three ratified corners at 100 MHz, plus the mesh functional suite as a klt functional-verification report *(held)*
 - **#46**: T1 item 2 (layout) part c: 2 x 2 mesh from tile macros, mesh GDS, item-2 envelope, signoff
 
 ## Ready
@@ -74,10 +77,10 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 2 |
+| Important | 5 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 1 |
-| Held, no other bucket | 7 |
+| Held, no other bucket | 4 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 2 |
