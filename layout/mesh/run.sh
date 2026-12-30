@@ -28,7 +28,7 @@ MESH="$ROOT/layout/mesh"
 
 require_klt
 
-mode=write
+mode="write"
 case "${1:-}" in "") ;; --check) mode=check ;; --sta) mode=sta ;; *) die "usage: run.sh [--check|--sta]" ;; esac
 
 if [ "$mode" = sta ]; then
@@ -90,8 +90,10 @@ if [ "$mode" = check ]; then
   exit $rc
 fi
 
-mkdir -p "$MESH/reports" "$MESH/netlist"
-cp "$tmp" "$MESH/reports/synthesize.json"
-cp "$net" "$MESH/netlist/noc_mesh.v"
-( cd "$ROOT" && sha256sum rtl/noc_mesh.v rtl/noc_tile.v rtl/noc_router.v rtl/noc_tgen.v rtl/noc_tchk.v rtl/noc_payload.vh ) > "$MESH/netlist/sources.sha256"
+sources="$MESH/requests/.klt/sources.sha256"
+"$MESH/check.sh" --emit-sources > "$sources" || die "could not stage source checksums"
+mkdir -p "$MESH/reports" "$MESH/netlist" || die "could not create synthesis output directories"
+cp "$tmp" "$MESH/reports/synthesize.json" || die "could not write synthesis report"
+cp "$net" "$MESH/netlist/noc_mesh.v" || die "could not write mesh netlist"
+mv "$sources" "$MESH/netlist/sources.sha256" || die "could not write source checksums"
 jq -r '"synthesize: \(.status) cells=\(.instance_count) area_um2=\(.area_um2)"' "$MESH/reports/synthesize.json"
