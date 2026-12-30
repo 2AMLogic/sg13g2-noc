@@ -66,6 +66,9 @@ check python3 -I verification/check_fv_requests.py
 # (issue #161).
 check bash layout/tile/selftest.sh
 
+# The fast mesh gate must catch a missing source row as well as changed file bytes.
+check bash layout/mesh/selftest_check.sh
+
 # Mesh netlist comparator regression controls hold. Hermetic: the comparator
 # and its fixtures are Python only. Guards compare_netlists.py, the check
 # behind the isomorphism claim in layout/README.md; until issue #237 nothing
