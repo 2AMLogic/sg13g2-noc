@@ -77,6 +77,7 @@ def lef_pins(path):
                     edges = [e for e, touches in zip(EDGES, (y2 == size[1], x2 == size[0], y1 == 0, x1 == 0))
                              if touches]
                     pins[name] = {"name": name, "edge": "/".join(edges), "layer": layer,
+                                  "rect_um": (x1, y1, x2, y2),
                                   "x_um": (x1 + x2) / 2, "y_um": (y1 + y2) / 2}
                     name = None
     return pins

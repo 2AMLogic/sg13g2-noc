@@ -118,7 +118,9 @@ class TileDriverTest(unittest.TestCase):
             shutil.copyfile(TILE / name, self.tile / name)
         for name in ("tools.json", "pdk.json", "sanitize.py", "lib.sh"):
             shutil.copyfile(TILE.parent / name, self.tile.parent / name)
-        for name in ("par-submit.json", "synthesize-klt0.10.9-src-only.json"):
+        (self.root / "rtl").mkdir()
+        shutil.copyfile(TILE.parents[1] / "rtl/noc_payload.vh", self.root / "rtl/noc_payload.vh")
+        for name in ("par-submit.json", "synthesize-klt0.10.9-src-only.json", "synthesis-headers.sha256"):
             shutil.copyfile(TILE / "reports" / name, self.rep / name)
         shutil.copyfile(TILE / "requests/synthesize.json", self.req / "synthesize.json")
         with (self.tile.parent / "lib.sh").open("a") as lib:
@@ -154,6 +156,12 @@ mv() {
             self.assertIn(error, result.stdout)
         else:
             self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_changed_header_rejects_tile(self):
+        header = self.root / "rtl/noc_payload.vh"
+        header.write_bytes(header.read_bytes() + b"\n// changed header\n")
+        self.driver("--submit", error="tile synthesis header differs")
+        self.assertFalse(self.man.exists())
 
     def test_submission_and_cross_host_collection(self):
         archive = self.rep / "par-submit.json"
