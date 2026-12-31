@@ -8,6 +8,11 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Entries
 
+### 2026-12-30
+
+- **PR #265**: fix: verify mesh source checksums against the item 1 inventory
+- **Issue #263** (closed): Generate the mesh RTL checksum list from the item 1 inventory
+
 ### 2026-12-29
 
 - **PR #261**: chore(loom): resync installed Loom to v0.20.203
