@@ -3,7 +3,7 @@
 The [project roadmap](ROADMAP.md) describes the T1 milestones. The Guide generates the backlog snapshot between the markers below from GitHub labels.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T08:13:33Z (snapshot; compare against live labels)_
+_Generated: 2026-12-31T10:45:14Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -66,7 +66,6 @@ Issues carrying `loom:curated`.
 ## Proposed (Architect / Hermit)
 
 - **#243**: Retire the throwaway layout/smoke runner once DRC/LVS have real tile and mesh runners *(hermit)* *(held)*
-- **#263**: Generate the mesh RTL checksum list from the item 1 inventory *(hermit)*
 
 ## Epics
 
@@ -85,6 +84,6 @@ _None._
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 2 |
-| Architect / Hermit proposals | 2 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
