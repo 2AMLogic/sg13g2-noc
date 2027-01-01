@@ -4,9 +4,15 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 
 ## Archives
 
+- [2026-11](work_log/WORK_LOG_2026-11.md)
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
 ## Entries
+
+### 2027-01-01
+
+- **PR #269**: Accept a store-held tile layout in the records and checks
+- **Issue #268** (closed): Accept a store-held layout where records and checks read a layout over 5 MB from the checkout
 
 ### 2026-12-30
 
@@ -228,8 +234,4 @@ Chronological record of merged PRs and closed issues. Maintained by the Guide ro
 - **Issue #64** (closed): Record the mesh regression as a klt functional-verification envelope (item 5, functional half)
 - **PR #65**: fix(layout): resolve pinned klt by git commit and fail closed in runners
 - **Issue #63** (closed): Resolve the pinned klt by git commit, not by PyPI version, in the layout runners
-
-### 2026-11-01
-
-- **PR #59**: Bump Repo Skills 0.24.7 -> 0.25.1
 
