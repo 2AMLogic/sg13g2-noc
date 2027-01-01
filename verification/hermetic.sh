@@ -8,7 +8,7 @@
 # fails, and the exit status is 1 if any did.
 #
 # Usage:  verification/hermetic.sh
-# Needs:  python3, flock, jq, sed, sha256sum.
+# Needs:  python3, flock, git, jq, sed, sha256sum.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -63,7 +63,11 @@ check python3 -I verification/check_fv_requests.py
 # Tile netlist gate self-test holds. Hermetic: jq, sed, and sha256sum only --
 # no synthesis, klt, yosys, or PDK. Guards shared netlist_body_sha256 /
 # netlist_gate helpers in layout/lib.sh and committed tile synthesis metadata
-# (issue #161).
+# (issue #161). Also the tile's revision records (issue #268): each output is
+# bound once, by out/SHA256SUMS or by the selected artifact manifest, and the
+# committed reports are of the bound outputs. A store-held output is checked
+# by digest alone, so this passes with no store access; it is not custody
+# (layout/tile/custody.sh, which needs the broker).
 check bash layout/tile/selftest.sh
 
 # The fast mesh gate must catch a missing source row as well as changed file bytes.

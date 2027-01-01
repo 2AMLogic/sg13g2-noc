@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Gate-level LVS of the routed tile (issue #246): klt extract on the committed GDS, then
-# klt lvs against the as-built netlist of the same route, out/noc_tile.v.
+# klt lvs against the as-built netlist of the same route, out/noc_tile.v. Both are the
+# selected revision's (layout/tile/revision.py): a store-held one is fetched with
+# `klt artifact get` and the file under out/ is not read in its place (issue #268).
 # Writes:
 #   layout/tile/reports/extract.json   klt envelope without its per-net and dead-metal lists
 #   layout/tile/reports/lvs.json       klt envelope without net_correspondence
@@ -18,6 +20,7 @@
 #         2  the run could not be made
 # Needs:  jq; python3; sha256sum; /usr/bin/time; klt through uvx at the version in
 #         layout/tools.json; the IHP-Open-PDK pinned in layout/pdk.json under $PDK_ROOT/ihp-sg13g2.
+#         A store-held output: KLT_ARTIFACT_BROKER.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -27,6 +30,7 @@ REP="$TILE/reports"
 WORK="$TILE/.klt/lvs"
 SPICE="$WORK/noc_tile.gate.spice"
 . "$ROOT/layout/lib.sh"
+. "$TILE/selected.sh"
 
 reference=""
 reuse=0
@@ -47,8 +51,12 @@ require_klt
 stamp="$(klt pdk find --pdk "$PDK" 2>&1 | sed -n 's/^version: //p')"
 check_pin pdk "$(jq -r .klt_pdk_version_stamp "$ROOT/layout/pdk.json")" "$stamp"
 
-( cd "$OUT" && sha256sum --quiet -c SHA256SUMS ) || die "layout/tile/out does not match its SHA256SUMS"
-gds_sha="$(sha256sum "$OUT/noc_tile.gds" | cut -d' ' -f1)"
+# Every Git output against its row; the list is empty only if all three are store-held.
+( cd "$OUT" && { [ ! -s SHA256SUMS ] || sha256sum --quiet -c SHA256SUMS; } ) || die "layout/tile/out does not match its SHA256SUMS"
+select_output noc_tile.v "$WORK/selected"
+netlist="$SEL_PATH" netlist_kind="$SEL_KIND"
+select_output noc_tile.gds "$WORK/selected"
+gds="$SEL_PATH" gds_sha="$SEL_SHA"
 cd "$ROOT"
 mkdir -p "$WORK" "$REP"
 
@@ -70,16 +78,19 @@ if [ "$reuse" = 1 ] && extract_is_current; then
 else
   echo "== extract"
   rm -f "$SPICE"
-  measured extract extract "$OUT/noc_tile.gds" --deck sg13g2 --pdk "$PDK" \
+  measured extract extract "$gds" --deck sg13g2 --pdk "$PDK" \
     --abstract-cells "sg13g2_*" --def-net-names -o "$SPICE" || { cat "$WORK/extract.json" >&2; die "klt extract failed"; }
   extract_is_current || die "extraction is not of the committed GDS; see $WORK/extract.json"
 fi
 
-# A request's netlist paths resolve against its own directory.
+# A request's netlist paths resolve against its own directory. The committed request
+# names out/noc_tile.v, so a scratch reference or a fetched netlist needs its own request.
 request="$TILE/requests/lvs.json"
-if [ -n "$reference" ]; then
+against="$reference"
+[ -n "$against" ] || [ "$netlist_kind" = git ] || against="$netlist"
+if [ -n "$against" ]; then
   request="$WORK/lvs-scratch-request.json"
-  jq --arg spice "$SPICE" --arg ref "$reference" '.layout.netlist = $spice | .reference.netlist = $ref' \
+  jq --arg spice "$SPICE" --arg ref "$against" '.layout.netlist = $spice | .reference.netlist = $ref' \
     "$TILE/requests/lvs.json" > "$request"
 fi
 echo "== lvs"
