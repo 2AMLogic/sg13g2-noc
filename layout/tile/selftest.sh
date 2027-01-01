@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Hermetic self-tests of the tile batch driver, LEF checker and netlist gate (issue #161).
+# Hermetic self-tests of the tile batch driver, LEF checker and netlist gate (issue #161),
+# and of the tile revision records and the checks that read them (issue #268).
 # The gate cases exercise netlist_body_sha256 and
 # netlist_gate in layout/lib.sh, over small fixtures in a temp dir. No synthesis, klt,
 # yosys or PDK. A case that does not produce the verdict named in its line stops the
@@ -7,7 +8,7 @@
 # mistaken for a gate failure. Run it after touching lib.sh or the sidecar.
 #
 # Usage:  layout/tile/selftest.sh
-# Needs:  python3, flock, jq, sed, sha256sum.
+# Needs:  python3, flock, git, jq, sed, sha256sum.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -106,6 +107,6 @@ expect_fail "gate fails a bannerless netlist against a bannered sidecar" "netlis
 expect_fail "no netlist at the path is named, not reported as a hash mismatch" "no synthesized netlist" \
   "$T/missing.v" "$T/env-ok.json" "$T/env-ok.json" "$T/body-ok.sha256"
 
-assert "committed artifact digests and LVS reports, driver submit and attach, artifact writes, LEF pin checks, LVS verdicts" python3 -I "$ROOT/layout/tile/selftest_driver.py"
+assert "committed artifact digests and LVS reports, driver submit and attach, artifact writes, LEF pin checks, LVS verdicts, store-held revision records, regeneration, custody and replay (issue #268)" python3 -I "$ROOT/layout/tile/selftest_driver.py"
 
 if [ "$fails" = 0 ]; then echo "selftest: all cases passed"; else echo "selftest: $fails case(s) failed" >&2; exit 3; fi

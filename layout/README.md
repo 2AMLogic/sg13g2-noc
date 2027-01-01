@@ -4,6 +4,7 @@
 - [`tile/`](tile/requests/synthesize.json) holds the per-tile synthesis request and report behind decision 0005.
 - [`smoke/`](smoke/README.md) is a throwaway toolchain smoke fixture (synth, P&R, DRC, LVS, STA on a placeholder counter). It is not design.
 - [`mesh/`](mesh/run.sh) holds the 2 x 2 mesh synthesis request, the committed gate-level netlist and its pre-route timing estimate.
+- [`tile/revision.py`](tile/revision.py) binds each routed-tile output to one digest, in Git or in the fleet artifact store: see [Store-held tile outputs](#store-held-tile-outputs-issue-268).
 
 Design layout lands here later. See the repo README for scope.
 
@@ -176,3 +177,88 @@ For [`ROADMAP.md`](../ROADMAP.md) open question 3: the router counts one violati
 **Cost** ([`tile/reports/lvs-run.json`](tile/reports/lvs-run.json)): extract 578 s wall and 1.18 GB peak RSS, LVS 28 s and 0.35 GB, on a shared 16-CPU worker with a one-minute load of 22 at the end. An earlier run the same day took 552 s and 47 s. Extraction dominates; the mesh has four copies of this tile, so expect several times this.
 
 The committed reports leave out the bulk lists: `net_correspondence` from `lvs.json`, `nets` and `dead_metal` from `extract.json` (each replaced by an `_omitted` count). The full envelopes and the extracted netlist (about 10 MB) stay under `tile/.klt/lvs/`; `extract.json` records that netlist's sha256 and `lvs.json` names the same one.
+
+## Store-held tile outputs (issue #268)
+
+From 2027-01-01 the fleet requires a generated file over 5 MB **as produced** to go to the fleet artifact store instead of Git; compressing it, splitting it or Git LFS does not get it under the limit. Read 5 MB as 5,000,000 bytes: the limit may only be lowered, and that is the lower of the two readings. Of the tile outputs, `noc_tile.gds` (29,957,298 bytes) and `noc_tile.lef` (58,777,840 bytes) are over it and `noc_tile.v` (3,595,311 bytes) is not.
+
+**Nothing has been stored or moved.** The three outputs of the December 21 route stay tracked, all three are pinned by `tile/out/SHA256SUMS`, and every check reads them as before. No `tile/out/REVISION` and no `tile/revisions/` exist yet. This section is what the next route over the limit lands in: the checks already accept a tile whose GDS and LEF are in the store, whether the tracked paths are then empty or still hold the older files.
+
+### One binding per output
+
+[`tile/revision.py`](tile/revision.py) says which bytes are the tile. Each of `noc_tile.gds`, `noc_tile.lef` and `noc_tile.v` is bound to one sha256 in exactly one place:
+
+| | bound by | the checks read |
+|---|---|---|
+| Git output | its row in `tile/out/SHA256SUMS` | the tracked file, which must hash to the row |
+| store-held output | the entry of the selected manifest whose `name` is the output's repository path (`layout/tile/out/noc_tile.gds`) | offline: the entry's digest, and no file. With the store: bytes fetched by `klt artifact get`. Never the file under `tile/out/`, which if present is an older revision |
+
+The selected revision is the one line of `tile/out/REVISION`, naming a directory `tile/revisions/<id>/`. A revision gets a new directory and earlier ones are kept. It holds:
+
+- `manifest.json`, the `klt artifact` manifest as `klt artifact put --manifest` writes it, with `name`, `sha256` and `media_type` on every entry;
+- `summary.json` (`revision.py summary`): the design revision, `tools.json` and `pdk.json` as they were, the producing command, the checks run, and each output's digest and where it is held;
+- `noc_tile.pins.lef`, if the LEF is store-held: the LEF up to its obstructions, which is every `PIN` block (106 kB for the current LEF). The hermetic driver and pin tests read it in place of a LEF they cannot open.
+
+`revision.py` refuses the record (exit 2) rather than guess: an output bound by both `SHA256SUMS` and the manifest, by two rows or two entries, or by neither; an entry for an output under any other name (a bare `noc_tile.gds`, a `..` path, an absolute path); a digest that is not 64 lowercase hex digits or that the entry's `uri` does not end in; an entry without `media_type`; a `REVISION` naming no record; a summary that is absent, lacks a required field or disagrees with the bindings; a PIN cut that is absent, altered, or recorded for another LEF digest. Whether a consistently recorded cut really is the stored LEF's is not an offline question; `tile/pins.sh` answers it from the stored bytes.
+
+### Four questions, four commands
+
+| question | command | needs | does not show |
+|---|---|---|---|
+| Do the committed records agree? Git outputs hash to their rows; `reports/lef-abstract.json` and `reports/extract.json` are of the bound GDS; `reports/lvs.json` compares that extraction with the bound `noc_tile.v` | `python3 -I layout/tile/revision.py check`, run by [`tile/selftest.sh`](tile/selftest.sh) and so by CI | nothing: no klt, no store | that the store holds anything |
+| Is a regenerated layout the committed one? | `python3 -I layout/tile/revision.py regen DIR [REF]` | git | custody |
+| Does the store hold the bytes the manifest names (**custody**)? | [`layout/tile/custody.sh`](tile/custody.sh) | the broker (`KLT_ARTIFACT_BROKER`) | |
+| Do the checks pass on those bytes? | [`tile/drc.sh`](tile/drc.sh), [`tile/lvs.sh`](tile/lvs.sh), [`tile/antenna.sh`](tile/antenna.sh), [`tile/pins.sh`](tile/pins.sh) | the broker, klt, the PDK | |
+
+**Offline.** `revision.py check` is what hosted CI runs. For a store-held output it compares digests only, so it passes with the file absent and with an older file at the path, and it fails on a report that names another GDS or another netlist. It never reads a store-held output from the checkout. A missing or altered Git output fails as before.
+
+**Regeneration.** `revision.py regen DIR` hashes `DIR/noc_tile.{gds,lef,v}` and compares each with the binding **committed at `REF`** (default `HEAD`): the manifest entry for a store-held output, the `SHA256SUMS` row for a Git output, both read with `git cat-file` and not from the working tree. `tile/run.sh` writes a fresh `SHA256SUMS` beside what it installs, so after a re-run the working tree agrees with itself whatever came out; the commit does not move. Exit 0 if all three match, 1 if any differs or is absent. On today's tree `revision.py regen layout/tile/out` matches all three.
+
+**Custody.** A store-held output counts as committed only when the broker-backed `klt artifact verify MANIFEST` (stat, fetch and re-hash; never `--local`) exits 0 and reports `ok` for that output's exact entry: same name, sha256 and size, in a report for the selected manifest. `custody.sh` runs it and exits 1 on anything else: a refusal, an unreachable or unconfigured broker, another object, missing bytes, a digest mismatch. It exits 4 when nothing is store-held, as today, because nothing was verified. It writes no file. Nothing offline stands in for it: not `revision.py check`, not `klt artifact verify --local`, not the summary, not a layout regenerated to the same digest, not a release download.
+
+**Replay.** Each check opens its inputs through `select_output` in [`tile/selected.sh`](tile/selected.sh). A Git output is the tracked file, hash-gated against its row as before. A store-held output is fetched on every run with `klt artifact get MANIFEST#NAME`, which writes only bytes that verify against the entry, into scratch space, and is hashed again against the binding. If the fetch is refused or fails, or the bytes do not hash to the binding, the check exits 2: it does not fall back to the file under `tile/out/`. `drc.sh` stages a fetched GDS at its manifest name in a scratch git checkout, so the report names `layout/tile/out/noc_tile.gds` as it does for the tracked file and `--batch` has a tracked file to upload; the `--gds` hash gate, the report's input-hash check and the negative control are unchanged. `lvs.sh` still checks every row of `SHA256SUMS`, extracts from the selected GDS, reuses an extraction only if it is of that GDS, and decides on `status` and `power_connectivity.status`; a store-held `noc_tile.v` is fetched and named in a scratch request. `antenna.sh` now also requires the envelope's input hash to be the selected GDS. `pins.sh` fetches a store-held LEF, requires its cut to equal the committed `noc_tile.pins.lef` byte for byte and runs `check_abut.py` on the whole LEF. [`tile/antenna_router.sh`](tile/antenna_router.sh) compares the GDS it re-collects with the binding, not with a checkout file.
+
+### Recording a revision
+
+After `tile/run.sh` has installed a route in `tile/out/`, with `klt` the pinned one (`uvx --from "klayout-tools==$(jq -r .klayout_tools.version layout/tools.json)" klt`) on a host the broker admits:
+
+```
+id=2027-02-03-klt-par-0123456789ab          # a new directory per revision
+rec=layout/tile/revisions/$id && mkdir -p "$rec"
+# 1. every output over the limit as produced, under its repository path
+klt artifact put layout/tile/out/noc_tile.gds --name layout/tile/out/noc_tile.gds --media-type application/octet-stream --manifest "$rec/manifest.json"
+klt artifact put layout/tile/out/noc_tile.lef --name layout/tile/out/noc_tile.lef --media-type text/plain --manifest "$rec/manifest.json"
+# 2. the PIN blocks of a store-held LEF stay in Git
+python3 -I layout/tile/revision.py pins layout/tile/out/noc_tile.lef > "$rec/noc_tile.pins.lef"
+# 3. SHA256SUMS keeps the Git outputs only; REVISION selects the record
+(cd layout/tile/out && sha256sum noc_tile.v > SHA256SUMS)
+echo "$id" > layout/tile/out/REVISION
+# 4. the summary: design revision, producing command, checks run
+python3 -I layout/tile/revision.py summary "<commit routed>, job <id>" "layout/tile/run.sh" layout/tile/lvs.sh layout/tile/drc.sh layout/tile/antenna.sh > "$rec/summary.json"
+# 5. the store-held bytes do not enter Git: put the tracked files back, or `git rm` them
+git restore layout/tile/out/noc_tile.gds layout/tile/out/noc_tile.lef
+# 6. custody, then the checks on the fetched bytes, then the records
+layout/tile/custody.sh && layout/tile/lvs.sh && layout/tile/drc.sh && layout/tile/antenna.sh && layout/tile/pins.sh
+python3 -I layout/tile/revision.py check
+```
+
+Commit `tile/revisions/$id/`, `tile/out/SHA256SUMS`, `tile/out/REVISION` and the regenerated reports together. Step 5 either way leaves the checks passing; the files of the December 21 route already in Git are not rewritten.
+
+### Publication, with the first stored layout
+
+The change that first stores a layout also publishes its GDS, because the store is private and the manifest resolves only for callers the broker admits:
+
+1. Attach the GDS to a GitHub release of this repository, as produced or compressed (`gzip -k`; compression is fine here, it is not a way around the limit).
+2. State the **uncompressed** SHA-256 in the release notes and beside the link. It is the manifest entry's `sha256`; check it on the downloaded asset (`gzip -dc noc_tile.gds.gz | sha256sum`).
+3. Link the asset from the top-level [`README.md`](../README.md), which today mentions the GDS without a link. That file is in item 10's hygiene inventory, so the same commit regenerates `evidence/item10.json` ([`CLAUDE.md`](../CLAUDE.md)).
+4. Render any layout preview from the release asset's bytes, not from a checkout file.
+
+A release download is a copy for readers. It establishes no custody; `custody.sh` does.
+
+### What has been run
+
+[`tile/selftest_driver.py`](tile/selftest_driver.py), part of `tile/selftest.sh` and of `verification/hermetic.sh`, covers all of the above on fixtures, with a stand-in for klt and for the store: tracked outputs missing or altered; store-held GDS and LEF absent and with older copies; each refusal listed above; each stale report hash; regeneration of a Git output and of a store-held output (a match, a one-byte change, and the change with fresh checksums or a fresh manifest written beside it); custody under a refusal, an unreachable broker, another object, missing bytes, a digest mismatch, a `--local` report and an `ok` for some other entry; DRC, its negative control, LVS, antenna ERC and the pin check on fetched bytes with an older GDS left in `tile/out/`; and the same checks stopping, with nothing run, when the fetch fails or yields other bytes.
+
+With the real tools, on 2027-01-01 (crew-12 dispatch worker, klt 0.10.9, klayout 0.30.14, PDK stamp `fetched:0.3.0`), on the tracked tile: `tile/antenna.sh` reproduced the committed `erc-antenna-summary.json` byte for byte; `tile/drc.sh --negative-control` tripped (`klt drc` exit 3, `topmetal1.space.1`, 11 s); `tile/lvs.sh` exited 0 (`status: match`, `power_connectivity.status: match`, 0 errors; extract 508 s, LVS 23 s) and extracted a netlist with the committed sha256 (`e87a2ba8...`), its reports differing from the committed ones only in the PDK `synced` stamp and the timings; `tile/pins.sh` checked 280 pairs with 0 problems on the tracked LEF. None of these reports was re-committed. One `klt drc --rules topmetal1.space.1` on the tracked GDS staged in a scratch git checkout at `layout/tile/out/noc_tile.gds` reported that path with `scope: repo` and the tracked digest, which is the staging `drc.sh` uses for a fetched GDS.
+
+With the real broker, only the failing side could be run, because **no object of this repository is in the store**: on a fixture record whose objects were never uploaded, `custody.sh` exited 1 (`klt artifact verify` exit 3, both entries `missing`), and again exit 1 with the broker unreachable; `antenna.sh` and `drc.sh` exited 2 on the refused `klt artifact get` (HTTP 404) with an older GDS sitting at the checkout path, unread. `custody.sh` exiting 0 and a replay from fetched bytes have been run against the stand-in only, and are first run for real by the change that stores a layout.

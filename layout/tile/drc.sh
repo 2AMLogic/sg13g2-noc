@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# DRC of the committed routed tile, noc_tile.gds (issue #245): check the GDS against
-# out/SHA256SUMS, then `klt drc --deck sg13g2` at the pinned klt. The mesh is issue #27.
+# DRC of the committed routed tile, noc_tile.gds (issue #245): check the GDS against the
+# sha256 the selected revision binds it at (layout/tile/revision.py: its out/SHA256SUMS
+# row, or for a store-held GDS its manifest entry, in which case the bytes are fetched
+# with `klt artifact get` and out/noc_tile.gds is not read, issue #268), then
+# `klt drc --deck sg13g2` at the pinned klt. The mesh is issue #27.
 # Writes:
 #   layout/tile/reports/drc.json                    klt envelope for the committed GDS
 #   layout/tile/reports/drc-negative-control.json   the same path on a scratch copy with
@@ -15,12 +18,13 @@
 #                    sg13g2 deck bytes (it did on 2026-12-25, after 34 min).
 #         The default is this host, at the pinned klt: one single-threaded process, tens
 #         of minutes on the full tile.
-#         --gds P    check P in place of out/noc_tile.gds. The hash gate still applies.
+#         --gds P    check P in place of the selected GDS. The hash gate still applies.
 # Exit:   klt drc's own for the committed GDS (0 clean or clean_partial, 3 violations,
 #         4 nothing checked, 1 run failure); 2 on a refused input or pin mismatch.
 #         --negative-control exits 0 only if the control trips as described.
 # Needs:  git, jq, python3, sha256sum; klt: uvx at the pinned PyPI version
 #         (layout/tools.json). --batch: KLT_BATCH_PROVISION_SCRIPT or batch-fleet.env.
+#         A store-held GDS: KLT_ARTIFACT_BROKER.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -28,8 +32,9 @@ TILE="$ROOT/layout/tile"
 OUT="$TILE/reports"
 RULE=topmetal1.space.1
 . "$ROOT/layout/lib.sh"
+. "$TILE/selected.sh"
 
-backend=local control=0 gds="$TILE/out/noc_tile.gds"
+backend=local control=0 gds=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --batch) backend=batch ;;
@@ -40,23 +45,35 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-pinned_sha256() { awk '$2 == "noc_tile.gds" {print $1}' "$TILE/out/SHA256SUMS"; }
-hash_gate() { # gds: refuse anything but the pinned tile
+pinned_sha256() { python3 -I "$TILE/revision.py" binding noc_tile.gds | cut -d' ' -f2; }
+hash_gate() { # gds: refuse anything but the tile the selected revision binds
   local got want
   want="$(pinned_sha256)"
   got="$(sha256sum "$1" | cut -d' ' -f1)"
-  [ -n "$want" ] && [ "$got" = "$want" ] || die "$1 hashes to $got, out/SHA256SUMS pins noc_tile.gds at ${want:-nothing}; refusing to run DRC on it"
+  [ -n "$want" ] && [ "$got" = "$want" ] || die "$1 hashes to $got, the selected revision binds noc_tile.gds at ${want:-nothing}; refusing to run DRC on it"
 }
 
-[ -f "$gds" ] || die "no GDS at $gds"
-gds="$(cd "$(dirname "$gds")" && pwd)/$(basename "$gds")"
-[ "$control" = 1 ] || hash_gate "$gds"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+root="$ROOT"
+if [ -n "$gds" ]; then
+  [ -f "$gds" ] || die "no GDS at $gds"
+  gds="$(cd "$(dirname "$gds")" && pwd)/$(basename "$gds")"
+  [ "$control" = 1 ] || hash_gate "$gds"
+else
+  # A store-held GDS is fetched at its manifest name into a scratch git checkout (the
+  # batch backend uploads git-tracked files only), so the report names the same path.
+  select_output noc_tile.gds "$T/selected/layout/tile/out"
+  gds="$SEL_PATH"
+  if [ "$SEL_KIND" = store ]; then
+    root="$T/selected"
+    git -C "$root" init -q && git -C "$root" add layout/tile/out/noc_tile.gds || die "could not track the fetched GDS"
+  fi
+fi
 
 require_klt
 stamp="$(klt pdk find --pdk "$PDK" 2>&1 | sed -n 's/^version: //p')"
 check_pin pdk "$(jq -r .klt_pdk_version_stamp "$ROOT/layout/pdk.json")" "$stamp"
 
-T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 
 # The deck hash of the pinned klt, from a run on a one-shape layout, so that a --batch
 # runner, which has its own klt, must run the same deck bytes.
@@ -101,8 +118,8 @@ input_matches() { # report gds: DRC read the bytes we hashed
 }
 
 if [ "$control" = 0 ]; then
-  case "$gds" in "$ROOT"/*) ;; *) die "--gds must be inside the checkout" ;; esac
-  run_drc "$ROOT" "${gds#"$ROOT"/}" "$T/drc.json"; rc=$?
+  case "$gds" in "$root"/*) ;; *) die "--gds must be inside the checkout" ;; esac
+  run_drc "$root" "${gds#"$root"/}" "$T/drc.json"; rc=$?
   [ -s "$T/drc.json" ] && jq -e .coverage "$T/drc.json" >/dev/null 2>&1 || exit "$rc"
   input_matches "$T/drc.json" "$gds"
   install_report "$T/drc.json" "$OUT/drc.json"

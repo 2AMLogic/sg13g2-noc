@@ -24,8 +24,10 @@ mkdir "$T/requests" && cp "$TILE/requests/place-and-route.json" "$T/requests/" &
 (cd "$T" && klt place-and-route requests/place-and-route.json --pdk "$PDK" --backend batch \
     --attach par-submit.json --format json > resp.json) || die "could not collect the route job"
 JOB="$T/requests/.klt/place-and-route"
-[ "$(sha256sum "$JOB/noc_tile.gds" | cut -d' ' -f1)" = "$(awk '$2 == "noc_tile.gds" {print $1}' "$TILE/out/SHA256SUMS")" ] \
-  || die "the collected GDS is not the tile out/SHA256SUMS pins"
+# The re-collected bytes against the selected revision's binding (its out/SHA256SUMS row,
+# or its manifest entry for a store-held GDS); the checkout GDS is not read (issue #268).
+[ "$(sha256sum "$JOB/noc_tile.gds" | cut -d' ' -f1)" = "$(python3 -I "$TILE/revision.py" binding noc_tile.gds | cut -d' ' -f2)" ] \
+  || die "the collected GDS is not the tile the selected revision binds"
 
 lef="$PDK_ROOT/$PDK/libs.ref/sg13g2_stdcell/lef"
 cat > "$T/check.tcl" <<TCL
